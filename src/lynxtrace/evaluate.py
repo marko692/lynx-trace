@@ -1,0 +1,457 @@
+"""Evaluation against ground truth (spec section 10).
+
+This is the only lynxtrace module that reads ground-truth files (rule R8). The extractor
+modules never import it.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import statistics
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .orientation import north_angle
+
+CLASSES = ("synthetic", "authored", "public")
+CLASS_LETTER = {"synthetic": "S", "authored": "A", "public": "P"}
+
+# Synthetic tolerances (spec 9.1). EPS absorbs the six-decimal formatting of the ground truth.
+TOL_LENGTH = 0.001
+TOL_ANGLE = 0.01
+TOL_AREA = 0.01
+EPS = 1e-6
+MATCH_DIST = 0.5  # facade segments and columns are matched within 0.5 m (spec 10)
+
+KIND = {  # parameter -> kind of comparison
+    "building.height": "length", "building.storey_count": "count",
+    "building.footprint.length": "length", "building.footprint.width": "length",
+    "building.footprint.rotation": "axis",
+    "project.true_north.angle": "angle",
+    "site.latitude": "latlon", "site.longitude": "latlon", "site.elevation": "length",
+    "site.map_conversion.eastings": "length", "site.map_conversion.northings": "length",
+    "site.map_conversion.orthogonal_height": "length", "site.map_conversion.rotation": "angle",
+    "site.map_conversion.scale": "ratio", "site.map_conversion.crs": "text",
+    "storey.elevation": "length", "storey.floor_to_floor": "length",
+    "slab.area": "area", "slab.gross_area": "area", "slab.length": "length", "slab.width": "length",
+    "slab.thickness": "length", "slab.holes.count": "count", "slab.holes.area": "area",
+    "facade.segment": "segment", "facade.azimuth": "angle", "facade.height": "length",
+    "facade.wall_coverage": "coverage", "facade.offset": "length",
+    "column": "position", "column.base_z": "length", "column.top_z": "length",
+    "column.section.0": "length", "column.section.1": "length", "column.shape": "text",
+    "column.spans_storeys": "count", "column.inclined.bottom": "point", "column.inclined.top": "point",
+}
+GROUP = {  # parameter prefix -> report group
+    "building": "building", "project": "building", "site": "site", "storey": "storey", "slab": "slab",
+    "facade": "facade", "column": "column",
+}
+REQUIRED_SELF_DECLARED = [  # required values for the self-declared completeness (spec 10)
+    ("building", "height"), ("building", "storey_count"), ("building", "footprint", "length"),
+    ("building", "footprint", "width"), ("building", "footprint", "rotation"), ("project", "true_north"),
+    ("site", "latitude"), ("site", "longitude"), ("site", "elevation"),
+]
+REQUIRED_PER_STOREY = [("elevation",), ("floor_to_floor",), ("slab", "outline"), ("slab", "area"),
+                       ("slab", "gross_area"), ("slab", "length"), ("slab", "width"), ("slab", "thickness"),
+                       ("slab", "holes")]
+
+
+@dataclass
+class Check:
+    parameter: str
+    storey: str
+    key: str
+    expected: object
+    actual: object
+    deviation: float | None  # mm for lengths and positions, degrees for angles, m2 for areas
+    dev_unit: str
+    passed: bool
+    cause: str = ""
+
+
+def read_ground_truth(path: Path) -> list[dict]:
+    with open(path, newline="", encoding="utf-8") as fh:
+        return [r for r in csv.DictReader(fh) if r.get("parameter")]
+
+
+def _f(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def _get(doc, *path):
+    node = doc
+    for p in path:
+        if node is None:
+            return None
+        node = node.get(p) if isinstance(node, dict) else None
+    return node
+
+
+def _vo(vo):
+    if vo is None:
+        return None
+    return vo.get("value")
+
+
+def scalar_value(doc: dict, parameter: str, storey: str):
+    """Value in the result for a non-positional parameter, or None."""
+    b = doc.get("building", {})
+    if parameter == "building.height":
+        return _vo(b.get("height"))
+    if parameter == "building.storey_count":
+        return _vo(b.get("storey_count"))
+    if parameter.startswith("building.footprint."):
+        return _vo(_get(b, "footprint", parameter.split(".")[-1]))
+    if parameter == "project.true_north.angle":
+        v = _vo(_get(doc, "project", "true_north"))
+        return None if v is None else north_angle(v)
+    if parameter in ("site.latitude", "site.longitude", "site.elevation"):
+        return _vo(_get(doc, "site", parameter.split(".")[1]))
+    if parameter.startswith("site.map_conversion."):
+        v = _vo(_get(doc, "site", "map_conversion"))
+        return None if v is None else v.get(parameter.split(".")[-1])
+    st = _storey(doc, storey)
+    if st is None:
+        return None
+    if parameter == "storey.elevation":
+        return _vo(st.get("elevation"))
+    if parameter == "storey.floor_to_floor":
+        return _vo(st.get("floor_to_floor"))
+    sl = st.get("slab", {})
+    if parameter in ("slab.area", "slab.gross_area", "slab.length", "slab.width", "slab.thickness"):
+        return _vo(sl.get(parameter.split(".")[1]))
+    if parameter in ("slab.holes.count", "slab.holes.area"):
+        v = _vo(sl.get("holes"))
+        return None if v is None else v.get(parameter.split(".")[-1])
+    return None
+
+
+def _storey(doc, storey):
+    try:
+        i = int(storey)
+    except (TypeError, ValueError):
+        return None
+    for st in doc.get("storeys", []):
+        if st.get("index") == i:
+            return st
+    sts = doc.get("storeys", [])
+    return sts[i - 1] if 0 < i <= len(sts) else None
+
+
+def _compare_number(kind, expected, actual, tolerance_scale=1.0, length=None):
+    """Return (deviation, unit, passed)."""
+    if kind == "length":
+        d = abs(actual - expected)
+        return d * 1000.0, "mm", d <= TOL_LENGTH * tolerance_scale + EPS
+    if kind == "area":
+        d = abs(actual - expected)
+        return d, "m2", d <= TOL_AREA * tolerance_scale + EPS
+    if kind == "angle":
+        d = abs((actual - expected + 180.0) % 360.0 - 180.0)
+        return d, "deg", d <= TOL_ANGLE * tolerance_scale + EPS
+    if kind == "axis":
+        d = abs((actual - expected + 90.0) % 180.0 - 90.0)
+        return d, "deg", d <= TOL_ANGLE * tolerance_scale + EPS
+    if kind == "latlon":
+        d = abs(actual - expected)
+        return d, "deg", d <= 1e-7 + EPS
+    if kind == "count":
+        d = abs(actual - expected)
+        return d, "", d == 0
+    if kind == "ratio":
+        d = abs(actual - expected)
+        return d, "", d <= 1e-6
+    if kind == "coverage":
+        # a coverage ratio is checked as the covered length: within 1 mm of the segment length
+        d = abs(actual - expected) * (length or 1.0)
+        return d * 1000.0, "mm", d <= TOL_LENGTH * tolerance_scale + EPS
+    raise ValueError(kind)
+
+
+def _match(gt_items, res_items, key_gt, key_res):
+    """Greedy nearest-first matching within MATCH_DIST. Returns dict gt_index -> res_index."""
+    pairs = []
+    for i, g in enumerate(gt_items):
+        gx, gy = key_gt(g)
+        for j, r in enumerate(res_items):
+            rx, ry = key_res(r)
+            d = math.hypot(gx - rx, gy - ry)
+            if d <= MATCH_DIST:
+                pairs.append((d, i, j))
+    pairs.sort()
+    used_g, used_r, out = set(), set(), {}
+    for d, i, j in pairs:
+        if i in used_g or j in used_r:
+            continue
+        used_g.add(i)
+        used_r.add(j)
+        out[i] = j
+    return out
+
+
+def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[list[Check], dict]:
+    """Compare one result document with its ground-truth rows. Returns (checks, unmatched counts)."""
+    checks: list[Check] = []
+    seg_rows: dict[str, dict[tuple, list]] = {}
+    col_rows: dict[str, dict[tuple, list]] = {}
+    for r in rows:
+        p = r["parameter"]
+        if p.startswith("facade."):
+            seg_rows.setdefault(r["storey"], {}).setdefault(
+                tuple(_f(r[k]) for k in ("x1", "y1", "x2", "y2")), []).append(r)
+            continue
+        if p == "column" or p.startswith("column."):
+            col_rows.setdefault(r["storey"], {}).setdefault((_f(r["x1"]), _f(r["y1"])), []).append(r)
+            continue
+        checks.append(_check_scalar(doc, r, tolerance_scale))
+
+    unmatched = {"gt_segments": 0, "result_segments": 0, "gt_columns": 0, "result_columns": 0}
+    storey_keys = sorted(set(seg_rows) | set(col_rows) | {str(s.get("index")) for s in doc.get("storeys", [])},
+                         key=lambda s: int(s) if s.isdigit() else 0)
+    for sk in storey_keys:
+        st = _storey(doc, sk)
+        segs = st.get("facade_segments", []) if st else []
+        gsegs = list(seg_rows.get(sk, {}).items())
+        if gsegs or segs:
+            m = _match(gsegs, segs, lambda g: ((g[0][0] + g[0][2]) / 2, (g[0][1] + g[0][3]) / 2),
+                       lambda s: ((s["start"][0] + s["end"][0]) / 2, (s["start"][1] + s["end"][1]) / 2))
+            for i, (key, grs) in enumerate(gsegs):
+                seg = segs[m[i]] if i in m else None
+                for r in grs:
+                    checks.append(_check_segment(r, key, seg, tolerance_scale))
+            unmatched["gt_segments"] += len(gsegs) - len(m)
+            extra = [s for j, s in enumerate(segs) if j not in set(m.values())]
+            unmatched["result_segments"] += len(extra) if gsegs else 0
+            if gsegs:
+                for s in extra:
+                    checks.append(Check("facade.segment", sk, _seg_key(s), None, s["length"], None, "", False,
+                                        "segment in the result has no ground-truth segment within 0.5 m"))
+        cols = st.get("columns", []) if st else []
+        gcols = list(col_rows.get(sk, {}).items())
+        if gcols or cols:
+            m = _match(gcols, cols, lambda g: g[0], lambda c: tuple(c["position"]))
+            for i, (key, grs) in enumerate(gcols):
+                col = cols[m[i]] if i in m else None
+                for r in grs:
+                    checks.append(_check_column(r, key, col, tolerance_scale))
+            unmatched["gt_columns"] += len(gcols) - len(m)
+            extra = [c for j, c in enumerate(cols) if j not in set(m.values())]
+            if gcols or col_rows:
+                unmatched["result_columns"] += len(extra)
+                for c in extra:
+                    checks.append(Check("column", sk, f"({c['position'][0]:.3f}, {c['position'][1]:.3f})", None,
+                                        c["position"], None, "", False,
+                                        "column in the result has no ground-truth column within 0.5 m"))
+    return checks, unmatched
+
+
+def _seg_key(s):
+    return f"({s['start'][0]:.3f}, {s['start'][1]:.3f})-({s['end'][0]:.3f}, {s['end'][1]:.3f})"
+
+
+def _expected(r):
+    v = r["value"]
+    if v == "null":
+        return "null"
+    kind = KIND.get(r["parameter"], "length")
+    if kind == "text":
+        return v
+    return _f(v)
+
+
+def _check_scalar(doc, r, ts) -> Check:
+    p, sk = r["parameter"], r["storey"]
+    kind = KIND.get(p)
+    exp = _expected(r)
+    act = scalar_value(doc, p, sk)
+    if kind is None:
+        return Check(p, sk, "", exp, act, None, "", False, f"unknown parameter {p!r} in ground truth")
+    return _judge(p, sk, "", kind, exp, act, ts)
+
+
+def _judge(p, sk, key, kind, exp, act, ts, length=None) -> Check:
+    if exp == "null":
+        ok = act is None
+        return Check(p, sk, key, "null", act, None, "", ok, "" if ok else "a value was returned where null is expected")
+    if act is None:
+        return Check(p, sk, key, exp, None, None, "", False, "no value in the result (null or missing)")
+    if exp is None:
+        return Check(p, sk, key, None, act, None, "", False, "ground-truth value is empty")
+    if kind == "text":
+        ok = str(act) == str(exp)
+        return Check(p, sk, key, exp, act, None, "", ok, "" if ok else "different text")
+    dev, unit, ok = _compare_number(kind, float(exp), float(act), ts, length)
+    return Check(p, sk, key, exp, act, dev, unit, ok, "" if ok else f"outside tolerance ({dev:.4g} {unit})")
+
+
+def _check_segment(r, key, seg, ts) -> Check:
+    p, sk = r["parameter"], r["storey"]
+    k = f"({key[0]:.3f}, {key[1]:.3f})-({key[2]:.3f}, {key[3]:.3f})"
+    if seg is None:
+        return Check(p, sk, k, _expected(r), None, None, "", False, "no result segment within 0.5 m of the midpoint")
+    exp = _expected(r)
+    L = math.hypot(key[2] - key[0], key[3] - key[1])
+    if p == "facade.segment":
+        # length, and the position of both end points
+        d_len = abs(seg["length"] - exp) if exp not in (None, "null") else None
+        d_pos = max(math.hypot(seg["start"][0] - key[0], seg["start"][1] - key[1]),
+                    math.hypot(seg["end"][0] - key[2], seg["end"][1] - key[3]))
+        dev = max(d_len or 0.0, d_pos)
+        ok = dev <= TOL_LENGTH * ts + EPS
+        cause = "" if ok else (f"end point off by {d_pos * 1000:.2f} mm" if d_pos > (d_len or 0) else
+                               f"length off by {d_len * 1000:.2f} mm")
+        return Check(p, sk, k, exp, seg["length"], dev * 1000.0, "mm", ok, cause)
+    act = {"facade.azimuth": seg.get("azimuth"), "facade.height": seg.get("height"),
+           "facade.wall_coverage": seg.get("wall_coverage"), "facade.offset": seg.get("offset_slab_to_wall")}[p]
+    return _judge(p, sk, k, KIND[p], exp, act, ts, L)
+
+
+def _check_column(r, key, col, ts) -> Check:
+    p, sk = r["parameter"], r["storey"]
+    k = f"({key[0]:.3f}, {key[1]:.3f})"
+    exp = _expected(r)
+    if col is None:
+        return Check(p, sk, k, exp, None, None, "", False, "no result column within 0.5 m")
+    if p == "column":
+        d = math.hypot(col["position"][0] - key[0], col["position"][1] - key[1])
+        ok = d <= TOL_LENGTH * ts + EPS
+        return Check(p, sk, k, list(key), col["position"], d * 1000.0, "mm", ok,
+                     "" if ok else f"position off by {d * 1000:.2f} mm")
+    if p in ("column.inclined.bottom", "column.inclined.top"):
+        pt = col.get("bottom_point" if p.endswith("bottom") else "top_point")
+        tx, ty = _f(r["x2"]), _f(r["y2"])
+        if pt is None:
+            return Check(p, sk, k, [tx, ty], None, None, "", False, "the column is not reported as inclined")
+        d = math.hypot(pt[0] - tx, pt[1] - ty)
+        ok = d <= TOL_LENGTH * ts + EPS
+        return Check(p, sk, k, [tx, ty], pt[:2], d * 1000.0, "mm", ok, "" if ok else f"off by {d * 1000:.2f} mm")
+    act = {"column.base_z": col.get("base_z"), "column.top_z": col.get("top_z"),
+           "column.section.0": col["section"][0] if col.get("section") else None,
+           "column.section.1": col["section"][1] if col.get("section") else None,
+           "column.shape": col.get("shape"),
+           "column.spans_storeys": len(col.get("spans_storeys", [])) or 1}[p]
+    return _judge(p, sk, k, KIND[p], exp, act, ts)
+
+
+# ------------------------------------------------------------------------------------------
+# KPIs
+# ------------------------------------------------------------------------------------------
+@dataclass
+class ModelEval:
+    id: str
+    cls: str
+    has_ground_truth: bool
+    checks: list = field(default_factory=list)
+    unmatched: dict = field(default_factory=dict)
+    completeness: float | None = None
+    completeness_kind: str = ""
+    traceability: float | None = None
+    deviations_mm: list = field(default_factory=list)
+    deviations_deg: list = field(default_factory=list)
+    note: str = ""
+
+
+def non_null_values(doc: dict):
+    """Yield (path, evidence list) for every non-null value in a result (for traceability)."""
+    def walk(node, path):
+        if isinstance(node, dict):
+            if "value" in node and "evidence" in node:
+                if node["value"] is not None:
+                    yield path, node["evidence"]
+                return
+            if "evidence" in node and ("start" in node or "position" in node):
+                yield path, node["evidence"]
+                return
+            for k, v in node.items():
+                if k == "log":
+                    continue
+                yield from walk(v, f"{path}.{k}")
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                yield from walk(v, f"{path}[{i}]")
+    yield from walk(doc, "$")
+
+
+def traceability(doc: dict, ifc_file) -> tuple[float | None, int, int]:
+    total = ok = 0
+    for _, ev in non_null_values(doc):
+        total += 1
+        good = False
+        for g in ev or []:
+            try:
+                ifc_file.by_guid(g)
+                good = True
+                break
+            except Exception:
+                continue
+        ok += good
+    return (ok / total if total else None), ok, total
+
+
+def self_declared_completeness(doc: dict) -> tuple[float, int, int]:
+    req = got = 0
+    for path in REQUIRED_SELF_DECLARED:
+        req += 1
+        got += _vo(_get(doc, *path)) is not None
+    for st in doc.get("storeys", []):
+        for path in REQUIRED_PER_STOREY:
+            req += 1
+            got += _vo(_get(st, *path)) is not None
+    return got / req if req else 0.0, got, req
+
+
+def ground_truth_completeness(checks: list[Check]) -> tuple[float | None, int, int]:
+    rows = [c for c in checks if c.expected != "null" and not c.cause.startswith("segment in the result")
+            and not c.cause.startswith("column in the result")]
+    if not rows:
+        return None, 0, 0
+    got = sum(1 for c in rows if c.actual is not None)
+    return got / len(rows), got, len(rows)
+
+
+def percentile(values, q):
+    if not values:
+        return None
+    v = sorted(values)
+    k = (len(v) - 1) * q
+    lo, hi = math.floor(k), math.ceil(k)
+    return v[lo] + (v[hi] - v[lo]) * (k - lo)
+
+
+def evaluate_model(model_id: str, cls: str, doc: dict, rows: list[dict] | None, ifc_file=None) -> ModelEval:
+    me = ModelEval(model_id, cls, bool(rows))
+    if rows:
+        me.checks, me.unmatched = compare(doc, rows)
+        me.completeness, _, _ = ground_truth_completeness(me.checks)
+        me.completeness_kind = "ground truth"
+        for c in me.checks:
+            if c.deviation is None:
+                continue
+            if c.dev_unit == "mm":
+                me.deviations_mm.append(c.deviation)
+            elif c.dev_unit == "deg" and KIND.get(c.parameter) != "latlon":
+                me.deviations_deg.append(c.deviation)
+    else:
+        me.completeness, _, _ = self_declared_completeness(doc)
+        me.completeness_kind = "self-declared"
+    if ifc_file is not None:
+        me.traceability, _, _ = traceability(doc, ifc_file)
+    return me
+
+
+def load_result(path: Path) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def summary_stats(values):
+    if not values:
+        return None, None, None
+    return statistics.median(values), percentile(values, 0.95), max(values)
+
+
+def evaluate(results: Path, ground_truth: Path, out: Path, timings: Path | None = None) -> dict:
+    from .report_results import write_results
+    return write_results(Path(results), Path(ground_truth), Path(out), timings)

@@ -12,7 +12,7 @@ from . import tolerances as T
 SCHEMA_ID = "lynxtrace/0.1"
 _SCHEMA_PATH = Path(__file__).resolve().parents[2] / "schema" / "lynxtrace-0.1.schema.json"
 
-ROUND_RATIO = 4
+ROUND_RATIO = 6
 
 
 def schema() -> dict:

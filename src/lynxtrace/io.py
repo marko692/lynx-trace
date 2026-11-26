@@ -44,6 +44,13 @@ def _sniff(path: Path) -> None:
         raise LynxError(EXIT_UNREADABLE, f"{path} is empty")
     if b"ISO-10303-21" not in head:
         raise LynxError(EXIT_UNREADABLE, f"{path} is not an IFC-SPF file (no ISO-10303-21 header)")
+    with open(path, "rb") as fh:
+        fh.seek(0, 2)
+        size = fh.tell()
+        fh.seek(max(0, size - 4096))
+        tail = fh.read()
+    if b"END-ISO-10303-21" not in tail:
+        raise LynxError(EXIT_UNREADABLE, f"{path} is truncated or incomplete (no END-ISO-10303-21 terminator)")
 
 
 def _schema_of(path: Path) -> str:
