@@ -1,0 +1,115 @@
+# Open questions and the choices made
+
+Rule R13: where the specification is ambiguous, the conservative reading is applied, the question is recorded here, and work continues. Every item needs a human decision before the results are quoted. Items are numbered so that code comments and documents can refer to them (for example "see Q7").
+
+Status: **open** = a human should confirm the choice. **closed** = settled by documentation or by a test.
+
+## Environment and repository
+
+**Q1. Where does the repository live?** (open)
+The specification assumes its own repository. The working folder `C:\Users\hozja\Lynxcraft` holds unrelated company files and is not a git repository.
+Choice: the proof of concept lives in its own folder `C:\Users\hozja\Lynxcraft\lynx-trace`, with its own git repository on branch `main`. Nothing outside that folder is changed.
+
+**Q2. Which IfcOpenShell version?** (closed)
+R12 mentions the 0.7 to 0.8 change. PyPI now serves 0.9.0.post1.
+Choice: pin 0.9.0.post1. Its documentation (docs.ifcopenshell.org, built for 0.9.0post1) and the installed docstrings were checked. `ifcopenshell.api.run` is deprecated in this version; the direct call style is used.
+
+**Q3. Platforms.** (open)
+The specification asks for Windows, macOS and Linux. Only Windows 11 with Python 3.12 is available here.
+Choice: code avoids platform-specific paths and calls. Tests ran on Windows only. REPORT.md says so.
+
+## Units and geometry
+
+**Q4. Snapping and precision.** (open)
+Section 7 asks for a 0.0005 m coordinate snap before any 2D union. Snapping a rotated or non-orthogonal outline to a 0.5 mm grid moves each vertex by up to 0.25 mm per axis. On a 24 m by 12 m slab that changes the area by up to about 0.02 m², which is more than the 0.01 m² synthetic tolerance, and it tilts a 1 m edge by up to 0.03 degrees.
+Choice: snap before every union, as specified, so that the union is topologically robust. After the union, each output vertex is replaced by the original (unsnapped) vertex nearest to it, if one lies within the snap distance. Vertices created by the union itself (intersections) keep their snapped position. This keeps full precision internally, as section 6 asks.
+
+**Q5. Unit of the geometry engine.** (closed)
+Checked in the 0.9 documentation ("Internally IfcOpenShell uses meters", `convert-back-units` default false) and proven by a probe: a slab in a millimetre project returns vertices in metres. A test on the `S2_mm` fixture keeps this proven.
+
+## Storeys and height
+
+**Q6. Unassigned elements, "nearest storey at or below it within 0.5 m".** (open)
+Reading A: candidate storeys have an elevation at most 0.5 m above the element's base Z; the highest candidate wins. Reading B: the nearest storey below the base Z, and only if it is within 0.5 m.
+Choice: reading A. Under reading B a floor slab whose top is at storey level (so its base is one slab thickness below) would never be assigned. If no storey qualifies, the element is left unassigned with a warning and appears only in building-level values.
+
+**Q7. Elements contained in a space, building or site.** (open)
+Choice: an element contained in an IfcSpace is assigned to the storey above that space in the spatial tree. An element that is a part of an aggregate (for example a slab inside an IfcRoof) takes the container of the aggregate. An element contained directly in an IfcBuilding or IfcSite has no storey container and is assigned by base Z (Q6), with a warning.
+
+**Q8. Z_base when no slab is typed FLOOR or BASESLAB.** (open)
+Section 7.2 takes Z_base from the lowest slab of type FLOOR or BASESLAB. In the `untyped` variant every slab is NOTDEFINED.
+Choice: if no FLOOR or BASESLAB slab exists, use the lowest slab whose type is missing or NOTDEFINED, lower the confidence to medium, and say so in the method text. This mirrors the rule of section 7.3. Slabs typed ROOF, LANDING or anything else never set Z_base.
+
+**Q9. "Lowest" slab for Z_base.** (open)
+Choice: the eligible slab with the lowest top Z. Z_base is that top Z.
+
+**Q10. Which elements set Z_top.** (open)
+Choice: every IfcSlab of any type, every IfcRoof with its own body geometry, and the parts of every IfcRoof (parts are usually IfcSlab ROOF). Z_top is the highest vertex Z of their meshes.
+
+**Q11. `storey_count`.** (open)
+"Storeys that contain at least one slab." Choice: slabs that enter the section 7.3 slab union, so a storey holding only a LANDING slab is not counted.
+
+**Q12. Roof slabs hosted on a floor storey.** (open)
+Section 7.3 takes every IfcSlab in the storey except LANDING. A roof slab contained in the top floor storey is therefore merged into that storey's outline and thickness statistics.
+Choice: follow the specification literally. The synthetic fixtures model roofs as IfcRoof elements, so they do not exercise this case; real models may. Listed in `docs/known-limits.md`.
+
+## Slabs
+
+**Q13. Which quantity names are cross-checked.** (open until M3)
+Section 7.3 asks for the buildingSMART names. To be looked up per schema in M3 and recorded here.
+
+**Q14. Per-slab cross-check against storey values.** (open)
+Quantity sets describe one slab; `area` and `thickness` describe the storey union.
+Choice: the cross-check runs per slab: the slab's own projected area against its quantity, and its own mesh thickness against its quantity. A disagreement on any slab lowers the storey value's confidence to low and adds a warning that names the slab.
+
+**Q15. Thickness tie-break.** (open)
+"Area-weighted most common value." Choice: group slab thicknesses that agree within 0.001 m, sum the plan area per group, pick the group with the largest area; on an exact tie, the thinner value. Deterministic.
+
+## Façades
+
+**Q16. "Overlaps at least half of its span".** (open)
+Choice: "its" is the wall's span. A wall supports a segment when (a) every vertex of its plan footprint lies within 0.5 m of the segment's infinite line, and (b) at least half of the wall's projected length on that line falls inside the segment. Condition (a) keeps perpendicular walls of the neighbouring façade out without an extra angle tolerance. Reading "its" as the segment's span would mean no short wall could ever support a long segment.
+
+**Q17. Walls with no IsExternal property.** (open)
+Section 7.4 uses walls whose `Pset_WallCommon.IsExternal` is true. R2 says geometry comes first.
+Choice: walls with IsExternal true are used with high confidence. Walls with IsExternal explicitly false are never used. Walls with no IsExternal value are used only if they meet the geometric support test of Q16; the segment's confidence drops to medium and a warning names them. The `noext` variant measures this.
+
+**Q18. Sign and statistic of `offset_slab_to_wall`.** (open)
+Choice: signed distance along the outward normal from the slab edge to the outer face of each supporting wall; positive means the wall face is outside the slab edge (a curtain wall hung in front). The outer face position is the largest signed distance of the wall footprint's vertices. The value is the median over supporting walls. With no supporting wall the value is `null` with a reason, and `wall_coverage` is 0.0 (a measured zero, with a reason in the method text).
+
+**Q19. Façade plane origin and segment order.** (open)
+Choice: `plane.origin` is the segment start at the storey's elevation. Segments start at the outline vertex with the lowest Y, then the lowest X, and run counter-clockwise. The evaluation matches by midpoint, so the order does not affect results.
+
+**Q20. Curtain walls without their own geometry.** (open)
+Real exporters often give IfcCurtainWall no body and put the geometry on its parts (IfcPlate, IfcMember). Choice: if an IfcCurtainWall has no body geometry, its footprint is the union of its parts' footprints, and the parts' GlobalIds are added to the evidence.
+
+**Q21. Footprint rotation for a square or near-square.** (open)
+`rotation` is the azimuth of the long axis of a minimum rotated rectangle. If the two sides differ by less than 0.001 m, the axis is ambiguous. Choice: report the rotation of the first rectangle edge in shapely's output, set confidence low, and add a warning.
+
+## Columns
+
+**Q22. Curtain wall mullions and the proxy rule.** (open)
+Vertical mullions (IfcMember) meet every condition of the proxy rule and would be reported as columns.
+Choice: an IfcMember is not considered for the proxy rule if its predefined type is MULLION or PLATE, or if it is a part of an IfcCurtainWall. A warning counts how many were excluded.
+
+**Q23. Section of an inclined column.** (open)
+The plan footprint of an inclined column is stretched by the lean. Choice: for an inclined column, `section` comes from the bottom footprint, and the method text says so. `position` stays the centroid of the plan footprint as specified, and both end points are reported.
+
+**Q24. `spans_storeys`.** (open)
+Choice: a list of the GlobalIds of every storey whose elevation lies at or above the column's base Z minus 0.01 m and below its top Z minus 0.01 m. The field is present only when the list has more than one storey.
+
+## Orientation and geolocation
+
+**Q25. Rotation of the `rot17` variant.** (open)
+Choice: the building is rotated 17 degrees anticlockwise in plan about the project origin and then moved by (462000, 101000). The rotation and translation sit in the IfcSite placement, as many exporters write it. True north stays the project Y axis, so façade azimuths change by minus 17 degrees and the ground truth says so. All lengths, areas and heights must match the base.
+
+**Q26. S4 geometry: "two non-orthogonal façade planes at 12 and 25 degrees".** (open)
+Choice: one façade is rotated 12 degrees and another 25 degrees from the orthogonal grid of the rest of the plan. The exact vertices are written in `tools/make_fixtures.py` and in the ground-truth metadata.
+
+**Q27. Units in value objects.** (open)
+Choice: `m`, `m2`, `deg` and `1` (dimensionless, for counts and unit vectors). Unit vectors round to 7 decimals.
+
+## Evaluation
+
+**Q28. Processing time.** (open)
+Choice: three separate runs of `lynxtrace extract` per model, each in its own process, timed from process start to the JSON file being written; the median is reported. Because three runs triple the time, `benchmark run` accepts `--runs` with default 3.

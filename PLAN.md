@@ -1,0 +1,91 @@
+# LYNX TRACE v0.1: plan and progress
+
+Specification: `SPEC.md`. Rules: `CLAUDE.md`. Open questions: `QUESTIONS.md`.
+
+## Environment (checked in M0, 26 November 2026)
+
+| Item | Value |
+|---|---|
+| OS | Windows 11 Home 10.0.26300, 8 logical CPUs |
+| Python | 3.12.10 (`.venv`) |
+| ifcopenshell | 0.9.0.post1 |
+| shapely | 2.2.0 |
+| numpy | 2.5.5 |
+| jsonschema | 4.26.0 |
+| pytest | 9.2.0 |
+| rhino3dm | 8.35.0 |
+| git | 2.54.0 |
+
+Not available: macOS, Linux, Rhino, Grasshopper.
+
+## Documentation checked (R12)
+
+IfcOpenShell (docs.ifcopenshell.org, 0.9.0post1 build, plus installed docstrings):
+
+- `ifcopenshell.api.run` is deprecated ("Do not use this function"). Use `ifcopenshell.api.<module>.<function>(file, ...)`. Signatures of every authoring function used were printed from the installed package.
+- Geometry settings use string names: `settings.set("use-world-coords", True)`. The page says "Internally IfcOpenShell uses meters"; `convert-back-units` (default false) would multiply results back into project units.
+- `ifcopenshell.util.unit.calculate_unit_scale(file)` returns the factor from project units to SI (0.001 for millimetres).
+- `ifcopenshell.util.geolocation.get_true_north` returns an angle, anticlockwise positive; `get_grid_north` likewise; `get_crs` returns the IfcProjectedCRS (IFC4) or the `ePSet_ProjectedCRS` property set (IFC2X3). `dms2dd(d, m, s, us)` converts compound angles.
+- `ifcopenshell.api.georeference.edit_true_north` writes TrueNorth on every IfcGeometricRepresentationContext, not only the main one.
+- Iterator result order is not documented as stable. Results are keyed and sorted by GlobalId.
+
+Probe results (scratch script, then fixed as tests in M1 and M2):
+
+- A slab 0.25 m thick in a millimetre project stores `Depth=250.0`; the engine returns a 0.25 m extent. Geometry output is in metres.
+- With `use-world-coords` true, the placement is baked into the vertices and the shape matrix is identity.
+- `ifcopenshell.api.unit.assign_unit(file)` with no arguments assigns millimetres. Fixtures always pass explicit units.
+
+Rhino 8 (developer.rhino3d.com):
+
+- Script component: inputs and outputs are added with the zoomable interface; outputs are set by assigning variables of the same name; Item, List and Tree access; `# env: <folder>` adds a folder to `sys.path`.
+- RhinoCommon constructors confirmed: `Point3d(x, y, z)`, `Line(Point3d, Point3d)`, `Plane(origin, normal)`, `Rectangle3d(plane, w, h)`, `PolylineCurve(points)`.
+- Not confirmed: how a definition re-reads a changed file (the docs.mcneel.com File Path page refused the request). To be researched again in M6; until then nothing is claimed.
+
+## Milestones
+
+| | Content | Status |
+|---|---|---|
+| M0 | PLAN.md, CLAUDE.md, QUESTIONS.md, environment check, documentation read, repository skeleton | done |
+| M1 | Fixture generator with analytical ground truth for S1 and S2, JSON Schema, output skeleton | |
+| M2 | Units, storeys, building height, orientation, geolocation | |
+| M3 | Slabs and façade segments. Fixtures S3 and S4 and all variants | |
+| M4 | Columns and the proxy rule | |
+| M5 | Evaluate, compare and benchmark run. Public models fetched and extracted | |
+| M6 | Grasshopper reader, `.3dm` export, documents | |
+| M7 | Should: static HTML plan report | |
+| M8 | Hardening, README, REPORT.md | |
+
+## Design outline
+
+- `io` opens the file, checks the schema, maps failures to exit codes 2 and 3.
+- `geometry` runs the IfcOpenShell iterator once for the classes that matter (IfcSlab, IfcRoof, IfcWall, IfcCurtainWall, IfcPlate, IfcMember, IfcColumn, IfcBuildingElementProxy) in world coordinates, and keeps per-element meshes keyed by GlobalId. Plan projection, snapping, union and minimum rotated rectangles live here.
+- `storeys`, `slabs`, `facades`, `columns`, `orientation`, `geolocation` each turn meshes and attributes into value objects.
+- `evidence` builds value objects and checks that every GlobalId resolves. `confidence` holds the trigger rules.
+- `output` assembles the document, rounds on output only, and validates against the schema.
+- `evaluate` is the only module that reads ground truth (R8).
+- `tools/make_fixtures.py` imports `ifcopenshell` only, never `lynxtrace` (R7). A test enforces this by scanning its imports.
+
+## Synthetic fixture design (to be confirmed in M1 and M3)
+
+- Storey elevation = top of that storey's floor slab. Slabs hang below the storey elevation by their thickness.
+- Roofs are IfcRoof elements with their own body, contained in the top storey. Building height = roof top minus top of the lowest floor slab.
+- S2: curtain walls on the two long façades (south and north), solid external walls on the two short façades, so that the `noext` variant has something to measure. Columns at x = 6, 12, 18 and y = 0.3, 6.0, 11.7, 0.4 m square, as in the specification's example.
+- S3: L-shape, five storeys, a slab opening (hole), one double-height column (spans two storeys), one circular column.
+- S4: six storeys, façades at 12 and 25 degrees, one inclined column.
+
+## Risks
+
+| Risk | Effect | Mitigation |
+|---|---|---|
+| Snapping to 0.5 mm breaks the 0.01 m² and 0.01 degree tolerances on rotated plans | Variant failures caused by our own method | Restore original vertices after the union (Q4); tests on `rot17` and S4 |
+| OpenCASCADE triangulation or booleans at large coordinates (462000, 101000) lose precision | `rot17` fails | Measured, not hidden; if it fails it stays in FAILURES.md with the cause |
+| Public model links have moved (WBDG Duplex page is old) | P07 or P08 missing | Stop and report, no substitutes (spec 9.3) |
+| Quantity-set names differ between IFC2X3 and IFC4 | False cross-check disagreements | Look up names in the buildingSMART templates shipped with IfcOpenShell and in the IFC2X3 base-quantity agreement; record in Q13 |
+| Grasshopper script cannot be run here | Untested component | Keep it under 80 lines, put all logic in `grasshopper/core.py` with unit tests, say plainly in REPORT.md that a human must test it |
+| Real models carry roofs, stairs, mullions and proxies that the synthetic set does not | Unexpected values on P models | Known limits listed; no accuracy claim on real models (R10) |
+| Only Windows available | Cross-platform claim unproven | Say so in REPORT.md |
+| Processing-time median needs three runs per model | Benchmark takes longer | `--runs` option, default 3 |
+
+## Progress log
+
+- M0 (26 Nov 2026): environment checked, documentation read, skeleton, CLAUDE.md, QUESTIONS.md, PLAN.md.

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lynxtrace"
+version = "0.1.0"
+description = "LYNX TRACE proof of concept: building parameters for parametric facade design, extracted from IFC geometry with evidence."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Lynxcraft d.o.o." }]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "ifcopenshell==0.9.0.post1",
+    "shapely==2.2.0",
+    "numpy==2.5.5",
+    "jsonschema==4.26.0",
+    "rhino3dm==8.35.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+lynxtrace = "lynxtrace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lynxtrace = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

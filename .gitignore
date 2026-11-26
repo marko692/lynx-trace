@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Public models are downloaded, never committed (spec 9.3). SOURCES.md is committed.
+benchmark/public/*
+!benchmark/public/SOURCES.md
+!benchmark/public/README.md
+# Scratch output of tests
+tests/_tmp/

@@ -1,0 +1,42 @@
+"""Shared tolerances (spec section 7). Every module takes its tolerances from here."""
+
+# Coordinate snap before any 2D union, metres.
+SNAP = 0.0005
+# Collinear merge: angle in degrees and distance in metres.
+COLLINEAR_ANGLE_DEG = 0.1
+COLLINEAR_DIST = 0.001
+# Shortest facade segment kept, metres.
+MIN_FACADE_SEGMENT = 0.02
+# Distance from a facade segment within which walls are searched, metres.
+WALL_SEARCH_DIST = 0.5
+
+# Unassigned elements: storeys up to this far above the element's base Z qualify (spec 7.1, Q6).
+STOREY_ASSIGN_DIST = 0.5
+# Slab thickness spread that triggers a warning (spec 7.3).
+THICKNESS_SPREAD_WARN = 0.005
+# Slab thicknesses that agree within this are one group (Q15).
+THICKNESS_GROUP = 0.001
+# Quantity-set cross-check: disagreement thresholds (spec 7.3).
+QTO_LENGTH_TOL = 0.010
+QTO_AREA_REL_TOL = 0.01
+# Column shape labels (spec 7.5).
+RECT_FILL_MIN = 0.98
+CIRC_FILL_MIN = 0.74
+CIRC_FILL_MAX = 0.80
+# Column lean limit, degrees (spec 7.5).
+LEAN_LIMIT_DEG = 1.0
+# Proxy rule (spec 7.5).
+PROXY_MIN_HEIGHT = 2.0
+PROXY_MIN_SLENDERNESS = 4.0
+PROXY_MAX_FOOTPRINT = 1.5
+# Storey span test for columns (Q24).
+SPAN_TOL = 0.01
+# Footprint long axis is ambiguous when the sides differ by less than this (Q21).
+AXIS_AMBIGUITY = 0.001
+
+# Output rounding (spec 6): decimals.
+ROUND_LENGTH = 3
+ROUND_AREA = 2
+ROUND_ANGLE = 2
+ROUND_LATLON = 7
+ROUND_UNITLESS = 7
