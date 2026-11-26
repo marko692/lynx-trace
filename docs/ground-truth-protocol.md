@@ -1,0 +1,80 @@
+# Ground-truth protocol for architects
+
+This protocol tells you how to measure the reference values ("ground truth") for the authored models A01 to A04 and the public models P05 to P08. LYNX TRACE will later be compared with your values. The comparison is only worth something if your values are independent.
+
+## The one rule you must not break
+
+**Do not look at any LYNX TRACE output for a model before you have finished measuring it.** That means no result JSON, no RESULTS.md, no `.3dm` export and no Grasshopper preview of that model. If you saw any of them, say so in the metadata file (`"blind": "no"`); the values are then reported as not blind.
+
+## What you hand in
+
+For each building, two files in `benchmark/ground_truth/authored/` (or `public/`):
+
+1. `<ID>.csv`: the template, filled in. Keep the header line. Delete the template rows you do not use and add one row per storey, segment or column as needed.
+2. `<ID>.meta.json`: who measured (`measured_by`), the date (`date`), the tool and version you measured with (`tool`), the IFC file name (`ifc_file`), its SHA-256 (`sha256`; on Windows: `certutil -hashfile FILE.ifc SHA256`), and `"blind": "yes"`.
+
+CSV columns: `parameter,storey,x1,y1,x2,y2,value,unit,note`. Use a full stop as the decimal sign. Write `null` in `value` when the model does not contain the information (for example no latitude). Example:
+
+```
+parameter,storey,x1,y1,x2,y2,value,unit,note
+building.height,,,,,,13.200,m,
+slab.area,1,,,,,288.000,m2,
+facade.segment,1,0.000,0.000,24.000,0.000,24.000,m,
+facade.azimuth,1,0.000,0.000,24.000,0.000,180.00,deg,
+column,1,6.000,0.300,,,,m,
+column.section.0,1,6.000,0.300,,,0.400,m,
+site.latitude,,,,,,46.0569000,deg,
+```
+
+## Coordinates
+
+Measure all positions in the coordinate system **stored in the IFC file** (the project coordinate system), in metres, Z up. Do not use a survey, shared or site coordinate system that your tool may show instead. If your tool can only show another system, write down how the two relate in the `notes` of the metadata file.
+
+Façade segments and columns are matched to the extractor's results by position (within 0.5 m), so a wrong coordinate system means every segment and column fails to match.
+
+## Storeys
+
+Number storeys from the lowest (`1`) upwards, in order of elevation, including every storey in the file.
+
+## The values, in plain words
+
+All lengths in metres, areas in square metres, angles in degrees.
+
+| Parameter | What to measure |
+|---|---|
+| `building.height` | From the top of the lowest floor slab (ground floor or base slab) to the highest point of any slab or roof. |
+| `building.storey_count` | Storeys that contain at least one slab (stair landings do not count). |
+| `building.footprint.length`, `.width` | Lay all floor-slab outlines on top of each other. Draw the smallest rectangle, at any angle, that encloses them. Its long and short sides. |
+| `building.footprint.rotation` | The direction of that rectangle's long side, as a compass bearing from true north, 0 to 180 degrees. |
+| `project.true_north.angle` | The angle from the project's Y axis to true north, anticlockwise positive. Write `0` if the model has no true north, and say so in the note. |
+| `site.latitude`, `.longitude` | The site's reference latitude and longitude in decimal degrees (north and east positive). |
+| `site.elevation` | The site's reference elevation. |
+| `storey.elevation` | The storey's elevation as stated in the model. |
+| `storey.floor_to_floor` | The next storey's elevation minus this one. For the top storey: the highest point of any roof or slab minus this storey's elevation. |
+| `slab.gross_area` | The area inside the outer edge of the storey's floor slabs (all slabs of the storey together, stair landings excluded), without subtracting openings. |
+| `slab.area` | The same, minus the openings that lie inside the outline (stair and shaft openings). |
+| `slab.holes.count`, `.area` | Number of such openings and their total area. |
+| `slab.length`, `.width` | The smallest rectangle, at any angle, around the storey's slab outline: long side and short side. |
+| `slab.thickness` | The slab thickness that covers most of the storey's slab area. |
+| `facade.segment` | One row per straight edge of the storey's slab outline. `x1,y1` start, `x2,y2` end, walking anticlockwise seen from above; `value` = its length. Ignore edges shorter than 2 cm. |
+| `facade.azimuth` | For the same edge: the compass bearing (0 to 360, clockwise from true north) of the direction pointing **out of** the building, square to the edge. |
+| `facade.height` | For the same edge: the storey's floor-to-floor height. |
+| `column` | One row per column in the storey that contains it: `x1,y1` = centre of the column's plan footprint; leave `value` empty. A column that runs through several storeys is listed once, in the storey that contains it. |
+| `column.base_z`, `.top_z` | Lowest and highest point of the column. |
+| `column.section.0`, `.section.1` | The column's cross-section: larger side, then smaller side (for a round column: the diameter twice). |
+
+The full technical definitions are in `docs/definitions.md`. If a value is genuinely unclear for your building, measure your best reading, explain it in the `note` column, and do not change the definition.
+
+## How to read values
+
+Use the authoring tool the model came from, or any IFC viewer that shows element properties and lets you measure with vertex snapping. For each value:
+
+1. Snap to element corners; do not measure by eye.
+2. Read storey elevations from the storey properties, not from a section view.
+3. Read slab thickness from the slab's own geometry or type.
+4. Give lengths to the millimetre (three decimals) and angles to a hundredth of a degree.
+5. Note anything unusual in the `note` column: a slab you were unsure about, a wall that may or may not be external, a column that might be a proxy.
+
+## After measuring
+
+Save both files and tell the project lead. Only then may you look at the LYNX TRACE output. If you then find a mistake in your own measurement, do not silently correct it: add a new row with the corrected value and a note, and keep the original row with `note` "superseded after seeing extractor output".

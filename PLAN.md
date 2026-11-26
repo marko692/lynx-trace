@@ -39,7 +39,7 @@ Rhino 8 (developer.rhino3d.com):
 
 - Script component: inputs and outputs are added with the zoomable interface; outputs are set by assigning variables of the same name; Item, List and Tree access; `# env: <folder>` adds a folder to `sys.path`.
 - RhinoCommon constructors confirmed: `Point3d(x, y, z)`, `Line(Point3d, Point3d)`, `Plane(origin, normal)`, `Rectangle3d(plane, w, h)`, `PolylineCurve(points)`.
-- Not confirmed: how a definition re-reads a changed file (the docs.mcneel.com File Path page refused the request). To be researched again in M6; until then nothing is claimed.
+- Re-reading a changed file (M6): Grasshopper SDK `GH_FileWatcher.CreateFileWatcher(path, GH_FileWatcherEvents.Changed, FileChangedSimple)`, `GH_Document.ScheduleSolution`, `GH_DocumentObject.ExpireSolution(recompute)` and `RhinoApp.InvokeOnUiThread(Delegate, params object[])` read on developer.rhino3d.com. The docs.mcneel.com File Path help page could not be retrieved.
 
 ## Milestones
 
@@ -51,7 +51,7 @@ Rhino 8 (developer.rhino3d.com):
 | M3 | Slabs and façade segments. Fixtures S3 and S4 and all variants | done |
 | M4 | Columns and the proxy rule | done |
 | M5 | Evaluate, compare and benchmark run. Public models fetched and extracted | done, except the download (Q37) |
-| M6 | Grasshopper reader, `.3dm` export, documents | |
+| M6 | Grasshopper reader, `.3dm` export, documents | done (reader untested in Rhino) |
 | M7 | Should: static HTML plan report | |
 | M8 | Hardening, README, REPORT.md | |
 
@@ -93,3 +93,4 @@ Rhino 8 (developer.rhino3d.com):
 - M2 and M3 (26 Nov 2026, one commit): extraction pipeline and command line; units, storeys, building height, true north, geolocation, map conversion; slabs and façade segments with wall support; comparison with ground truth. All 24 synthetic fixtures meet the synthetic tolerances for building, site, storey, slab and façade values. Bad input (empty, text, truncated, binary, missing, unsupported schema) exits with code 2 or 3 and no traceback. Truncation is detected by the missing END-ISO-10303-21 terminator, because IfcOpenShell parses a truncated file without error.
 - M4 (26 Nov 2026): columns, proxy rule, mullion exclusion (Q22), inclined columns (Q23), storey spans (Q24). All 24 synthetic fixtures meet the synthetic tolerances in every parameter group.
 - M5 (26 Nov 2026): `evaluate`, `compare` and `benchmark run`; RESULTS.md, RESULTS.csv and FAILURES.md; empty ground-truth templates for A01 to A04 and P05 to P08; `benchmark/authored/README.md`; `tools/fetch_public_models.py` with sources and licences in `benchmark/public/SOURCES.md`. The source pages for P07 (WBDG, 404) and P08 (moved repository) had changed; see Q35 and Q36. The download itself was refused by the session's permission check, so no public model has been extracted yet (Q37). Class S: 24 of 24 models pass every check, 20 of 20 variants pass.
+- M6 (26 Nov 2026): `grasshopper/core.py` (pure Python, unit-tested), `grasshopper/lynxtrace_reader.py` (65 lines, untested in Rhino), `.3dm` export (`tools/export_3dm.py`, `extract --3dm`), documents: definitions, confidence, ground-truth protocol, Grasshopper guide, usability test, known limits. Re-reading a changed file: the component re-reads on every solution; the Grasshopper SDK's `GH_FileWatcher` (checked on developer.rhino3d.com) expires it when the file changes; the `reload` Button is the manual fallback. The McNeel help page for the File Path parameter could not be retrieved.

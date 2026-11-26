@@ -1,0 +1,66 @@
+# Grasshopper reader: wiring guide
+
+The reader turns a LYNX TRACE result (`result.json`) into Rhino geometry in Grasshopper: slab outlines, façade rectangles, façade panels of a chosen width, column axes, a north arrow and an information list.
+
+> **Untested inside Rhino.** The component script `grasshopper/lynxtrace_reader.py` was written without access to Rhino and has never run inside Grasshopper. Its logic lives in `grasshopper/core.py`, which is unit-tested outside Rhino. A person must carry out the checklist at the end of this page before anyone relies on the component.
+
+If you only want to look at a result in Rhino, without Grasshopper, use the `.3dm` export instead:
+
+```
+python tools/export_3dm.py results/synthetic/S2.json S2.3dm --module 1.5
+```
+
+Open `S2.3dm` in Rhino. The layers are Outlines, Facades, Panels 1.5 m, Columns, North and Info.
+
+## What you need
+
+- Rhino 8 (the Script component with Python 3 exists from Rhino 8 onwards).
+- The `lynx-trace` folder, including `grasshopper/core.py` and `grasshopper/lynxtrace_reader.py`.
+- A result file, for example `results/synthetic/S2.json`.
+
+## Wiring, step by step
+
+1. Start Rhino 8. Type `Grasshopper` in the command line and press Enter. The Grasshopper window opens.
+2. **Save first.** In Grasshopper choose File > Save Document As and save the empty definition as `lynxtrace.gh` **inside the `lynx-trace/grasshopper` folder**, next to `core.py`. The component finds `core.py` in the folder of the saved definition. (Alternative: set the Windows environment variable `LYNXTRACE_GH` to that folder and restart Rhino.)
+3. Add the Script component: double-click on the empty canvas, type `Script`, and pick the **Script** component from the search results. Double-click the component to open the editor. If it asks for a language, choose **Python 3**.
+4. In the editor, delete what is there, open `grasshopper/lynxtrace_reader.py` in a text editor, copy all of it, paste it into the script editor, and close the editor (the changes are kept).
+5. Set the **inputs**. Zoom into the component until small ⊕ and ⊖ signs appear on its left edge. Use them until there are five inputs. Right-click each input, click its name and rename it, in this order: `json_text`, `path`, `module`, `storey`, `reload`. Then right-click each input again and set the type hint: `json_text` str, `path` str, `module` float, `storey` int, `reload` bool. All five use Item Access (the default).
+6. Set the **outputs** the same way on the right edge: six outputs named `outlines`, `facades`, `panels`, `columns`, `north`, `info`.
+7. Connect the inputs:
+   - `path`: add a **Panel** (double-click the canvas, type `Panel`), type the full path of the result file into it, for example `C:\Users\you\lynx-trace\results\synthetic\S2.json`, and connect it to `path`. Use the full path, not a relative one.
+   - `json_text`: leave it unconnected (use it only when the JSON text itself comes from another component).
+   - `module`: add a **Number Slider**, set it from 0.5 to 3.0 (right-click > Edit), value 1.5, and connect it.
+   - `storey`: add a Number Slider with integers from −1 to 10 and value −1 (−1 means all storeys), and connect it.
+   - `reload`: add a **Button** and connect it.
+8. Connect the outputs to see them: add a **Panel** to `info` to read the summary. The geometry outputs preview in the Rhino viewport automatically.
+
+## How a changed file is re-read
+
+The component reads the JSON file again every time it runs. Three things make it run:
+
+1. **Any input changes**, for example the module slider or pressing the `reload` Button. Pressing the Button is the simple, reliable way to re-read the file after you have produced a new result.
+2. **The file changes on disk.** When `path` is used, the component starts a Grasshopper file watcher on that file (`GH_FileWatcher.CreateFileWatcher` with the event `Changed`, from the Grasshopper SDK on developer.rhino3d.com). When the file changes, the watcher calls back, and the component expires itself on Rhino's user-interface thread (`RhinoApp.InvokeOnUiThread`, then `ExpireSolution(True)`, which in the SDK's words means "the solution will be recomputed straight away"). This is the documented mechanism; it is untested here.
+3. Opening the definition or pressing F5 (recompute).
+
+If automatic re-reading does not work in your Rhino version, use the `reload` Button.
+
+The McNeel help page for the built-in File Path parameter could not be retrieved while this guide was written (HTTP 403 and "Access Denied"), so this guide does not describe that parameter's options.
+
+## Changing the module
+
+Move the `module` slider. The `panels` output is rebuilt at once: each façade segment is divided into panels of that width from its start point; the last panel of a segment takes the remainder (a remainder under 1 mm is dropped).
+
+## Checklist for S2 (what you should see)
+
+Use `results/synthetic/S2.json`, `module` = 1.5, `storey` = −1.
+
+- [ ] The `info` panel starts with `file: S2.ifc (IFC4)` and lists 4 storeys, height `13.2 m [high]`.
+- [ ] `outlines`: 4 closed rectangles, 24 m by 12 m, at heights 0, 3.3, 6.6 and 9.9 m. The first corner of each is at (0, 0).
+- [ ] `facades`: 16 vertical rectangles, 4 per storey, each 3.3 m high.
+- [ ] `panels`: 192 rectangles (per storey 16 on each long side and 8 on each short side). Move `module` to 2.0: 144 panels (12 + 6 per pair of sides per storey).
+- [ ] `columns`: 36 vertical lines, 3.3 m long, at x = 6, 12, 18 and y = 0.3, 6.0, 11.7 on every storey.
+- [ ] `north`: one line from the centre of the ground-floor outline pointing along +Y (true north is the project Y axis in S2).
+- [ ] Set `storey` to 2: one outline at 6.6 m, 4 façade rectangles, 9 columns.
+- [ ] With `results/synthetic/S2_north30.json` the north line turns 30 degrees anticlockwise.
+- [ ] Re-export S2 (`lynxtrace extract benchmark/synthetic/S2.ifc --out results/synthetic/S2.json --deterministic`) while Grasshopper is open: the geometry recomputes by itself (file watcher) or after pressing `reload`.
+- [ ] Record the Rhino version, and any error message the component shows (right-click the component > Errors), in `docs/usability-test.md` or in an issue note.

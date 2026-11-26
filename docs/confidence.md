@@ -1,0 +1,37 @@
+# Confidence rules
+
+Every computed value carries one of three confidence levels. The triggers are fixed; they are implemented in `src/lynxtrace/confidence.py` and applied in each module. When several triggers apply, the lowest level wins.
+
+## The three levels
+
+| Level | Meaning |
+|---|---|
+| **high** | Computed from the geometry of elements with the expected IFC class, and any available cross-check agrees. |
+| **medium** | Computed, but a class or type was inferred by rule, an attribute was missing and replaced from geometry, or no cross-check was available where one is defined. |
+| **low** | An assumption was used, a cross-check disagrees, or the geometry had to be repaired. |
+
+## Triggers, value by value
+
+| Value | Trigger | Level |
+|---|---|---|
+| `project.true_north` | TrueNorth absent; project +Y assumed | low |
+| any façade `azimuth`, `footprint.rotation` | true north was assumed | low |
+| `footprint.rotation` | rectangle sides differ by less than 1 mm (axis ambiguous) | low |
+| `storey.elevation` | Elevation attribute empty; placement Z used | medium |
+| top storey `floor_to_floor` | Elevation attribute disagrees with the storey placement | low |
+| `building.height` | Z_base taken from an untyped slab (no FLOOR or BASESLAB slab) | medium |
+| slab `outline`, `length`, `width`, `holes` | a slab of the storey has no type or NOTDEFINED | medium |
+| slab `thickness`, `area`, `gross_area` | a slab has no `Qto_SlabBaseQuantities` (or the file is IFC2X3) | medium |
+| slab `thickness` | quantity-set thickness differs by more than 10 mm | low |
+| slab `area`, `gross_area` | quantity-set area differs by more than 1 % | low |
+| slab values | restoring the original vertices would make the outline invalid; the snapped outline is used | low |
+| façade segment | supported by a wall without an IsExternal property | medium |
+| façade segment | inherits the lowest of: slab outline, floor-to-floor, true north | |
+| column | reported by the proxy rule (IfcBuildingElementProxy or IfcMember) | medium |
+| column | lean could not be measured | medium |
+| site and map values | as written in the file | high |
+| map conversion | a field is absent (left null) | medium |
+
+## What confidence is not
+
+Confidence describes how a value was obtained. It is not a measured accuracy. Accuracy on real models is only known once human ground truth exists for the authored and public models (rule R10).

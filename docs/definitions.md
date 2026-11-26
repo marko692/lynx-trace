@@ -1,0 +1,82 @@
+# Parameter definitions (LYNX TRACE v0.1)
+
+These are the definitions the extractor implements and the evaluation checks. The human ground-truth protocol (`ground-truth-protocol.md`) uses the same definitions in plainer words. Where the specification left a choice open, the choice is marked with its number in `QUESTIONS.md` (for example Q16).
+
+## General
+
+- **Units.** Metres, square metres, decimal degrees. Values are rounded only when written: 0.001 m, 0.01 m², 0.01 degrees, 7 decimals for latitude, longitude and unit vectors, 6 decimals for ratios. Internally full double precision is kept.
+- **Coordinates.** The IFC project coordinate system (the world coordinates of the model after all placements), Z up. Nothing is moved or rotated.
+- **Geometry engine.** IfcOpenShell 0.9.0.post1 with world coordinates. The engine returns metres whatever the project unit; this is proven by the `S2_mm` fixture. Attribute values (storey Elevation, RefElevation, quantity values) are in project units and are multiplied by the unit scale. Curved surfaces are tessellated with a linear deflection of 0.1 mm and an angular deflection of 0.1 rad (Q32).
+- **Plan projection.** An element's plan shape is the union of its triangles projected onto the XY plane. Coordinates are snapped to a 0.5 mm grid before every union; afterwards each vertex is put back to the nearest original vertex within 0.5 mm, so no precision is lost (Q4).
+- **Missing values.** A value that cannot be computed is `null` with a `reason`. A computed value always lists the GlobalIds of the IFC elements it came from (`evidence`).
+
+## Tolerances
+
+| Constant | Value | Used for |
+|---|---|---|
+| Coordinate snap before any 2D union | 0.0005 m | plan unions |
+| Collinear merge, angle | 0.1 degrees | outline clean-up, together with the distance (Q30) |
+| Collinear merge, distance | 0.001 m | outline clean-up, together with the angle (Q30) |
+| Minimum façade segment | 0.02 m | shorter edges are collapsed (Q29) |
+| Wall search distance | 0.5 m | wall support of a façade segment |
+
+All constants live in `src/lynxtrace/tolerances.py`.
+
+## 7.1 Storeys
+
+- The storeys are the IfcBuildingStorey entities, sorted by elevation; storey 1 is the lowest.
+- `elevation` is the Elevation attribute in metres. If it is missing, the Z of the storey's placement is used and the confidence is medium. If the attribute and the placement differ by more than 1 mm, a warning is written.
+- `floor_to_floor` is the next storey's elevation minus this storey's elevation. For the top storey it is the top of the highest roof or slab (Z_top, see 7.2) minus this storey's elevation, and the method text says so. If the attribute disagrees with the placement, the top storey's value has low confidence (Q31).
+- An element belongs to the storey that contains it. Containment through an aggregate (a slab inside an IfcRoof) or a space counts (Q7). An element with no storey container is assigned by the lowest Z of its geometry: the highest storey whose elevation is at most 0.5 m above that Z (Q6). A warning names each such element.
+
+## 7.2 Building height
+
+- `building.height` = Z_top − Z_base.
+- Z_top is the highest vertex Z of all IfcSlab elements (any type) and all IfcRoof elements and their parts (Q10).
+- Z_base is the top Z of the eligible slab whose top is lowest (Q9). Eligible: IfcSlab of type FLOOR or BASESLAB (type from the occurrence or its type object). If none exists, slabs with no type or NOTDEFINED are used and the confidence is medium (Q8).
+- Evidence: the element that sets Z_top and the element that sets Z_base.
+- `building.storey_count` is the number of storeys that contain at least one IfcSlab other than LANDING (Q11).
+
+## 7.3 Slab dimensions, per storey
+
+- The slabs of a storey are its IfcSlab elements except type LANDING. A slab with no type or NOTDEFINED is included and the confidence is medium. A roof slab contained in a floor storey is included, as the specification says (Q12).
+- The plan shapes of these slabs are united (see General). `outline` is the exterior ring of the largest resulting polygon, counter-clockwise, collinear vertices merged, starting at the vertex with the lowest Y and then the lowest X. Other polygons are listed in `outlines_other`.
+- `gross_area` is the area inside the exterior ring. `area` is that minus the holes. `holes` gives their count and total area (`{"count": n, "area": a}`, Q34).
+- `length` and `width` are the long and short sides of the minimum-area rotated rectangle of the outline.
+- `thickness`: each slab's vertical extent. Thicknesses that agree within 1 mm form a group; the group with the largest plan area wins; its area-weighted mean is reported (Q15). If the slabs differ by more than 5 mm, a warning lists them.
+- Cross-check (Q13, Q14): for IFC4 files, each slab's `Qto_SlabBaseQuantities` `Width` (thickness), `GrossArea` and `NetArea` are compared with that slab's own geometry. More than 10 mm or 1 % apart: low confidence and a warning. A slab without the quantity set: medium ("no cross-check available"). IFC2X3 files are not cross-checked yet, because the IFC2X3 quantity names could not be verified.
+- A storey without slabs returns `null` values with a reason.
+
+## 7.4 Façade segments, per storey
+
+- The façade line of v0.1 is the slab edge. The segments are the edges of the storey's outline, in counter-clockwise order.
+- `start`, `end`, `length`; `height` = the storey's `floor_to_floor`.
+- `azimuth`: direction of the outward normal, clockwise from true north, 0 to 360. For an edge direction d on a counter-clockwise ring the outward normal is (d.y, −d.x).
+- `plane`: origin = segment start at the storey elevation; normal = the outward normal (Q19).
+- **Wall support.** Candidates are IfcWall elements with `Pset_WallCommon.IsExternal` true, IfcWall elements without that property (they make the segment medium confidence, Q17), and every IfcCurtainWall. A curtain wall without its own body uses the footprints of its parts (Q20). Only candidates whose height range overlaps the storey's band (elevation to elevation + floor_to_floor) by more than 0.01 m are considered (Q33). A candidate supports a segment when every vertex of its plan footprint lies within 0.5 m of the segment's line and at least half of its own projected length falls inside the segment (Q16).
+- `wall_coverage`: share of the segment's length covered by the projections of the supporting walls.
+- `offset_slab_to_wall`: for each supporting wall, the largest signed distance of its footprint along the outward normal (its outer face); the median of these. Positive means outside the slab edge (Q18). With no supporting wall, `null` with a reason, and `wall_coverage` is 0.
+- `building.footprint.length` and `.width`: sides of the minimum-area rotated rectangle of the union of all storey outlines. `rotation`: azimuth of its long side, 0 to 180. If the sides differ by less than 1 mm the axis is ambiguous: low confidence and a warning (Q21).
+
+## 7.5 Columns, per storey
+
+- Every IfcColumn with geometry.
+- `position`: centroid of the plan footprint. `base_z`, `top_z`: the vertical extent of the mesh.
+- `section`: the two sides of the minimum-area rotated rectangle of the footprint, larger first. `shape`: `rectangular` when the footprint fills at least 98 % of that rectangle, `circular` between 74 % and 80 %, otherwise `other`. Informative only. `fill_ratio` is reported.
+- The bottom and top footprints are the flat faces at the lowest and highest Z. If the line between their centroids leans more than 1 degree from vertical, the column is `inclined`, `bottom_point` and `top_point` are reported, and `section` is taken from the bottom footprint (Q23). `lean` is the angle in degrees.
+- **Proxy rule.** An IfcBuildingElementProxy or IfcMember is reported as a column when it is at least 2.0 m high, its height is at least four times its largest plan dimension, its footprint is at most 1.5 m², and it leans less than 1 degree. Confidence medium; the method text names the rule. IfcMember elements typed MULLION or PLATE, or that are parts of an IfcCurtainWall, are not tested (Q22).
+- A column is reported once, at its containing storey. `spans_storeys` lists every storey whose elevation lies at or above base_z − 0.01 m and below top_z − 0.01 m, when there is more than one (Q24).
+
+## 7.6 Orientation
+
+- True north is the TrueNorth of the main 3D geometric representation context: the first context in `IfcProject.RepresentationContexts` with type `Model` and dimension 3 (never a sub-context).
+- `project.true_north.value` is the unit vector [x, y] in project coordinates, with `path` to the attribute and the IfcProject GlobalId as evidence.
+- The azimuth of a plan direction d is (atan2(d.x, d.y) − atan2(n.x, n.y)) in degrees, modulo 360, where n is true north.
+- If TrueNorth is absent, the IFC default applies: the project's positive Y axis, `"assumed": true`, confidence low. Every azimuth of that model then has low confidence.
+
+## 7.7 Geolocation
+
+- `site.latitude`, `site.longitude`: IfcSite RefLatitude and RefLongitude, compound angles (degrees, minutes, seconds, millionths of a second, one sign), converted to decimal degrees. Missing, mixed signs, or exactly 0 and 0 for both: `null` with a reason.
+- `site.elevation`: RefElevation in metres.
+- `site.map_conversion`: eastings, northings, orthogonal height (metres), rotation (degrees, anticlockwise, from XAxisAbscissa and XAxisOrdinate), scale and CRS name, as written. IFC4: `IfcMapConversion` on the main context with its `IfcProjectedCRS` (lengths in its MapUnit, or the project unit if none). IFC2X3: the `ePSet_MapConversion` and `ePSet_ProjectedCRS` property sets on IfcProject. A missing field stays `null`; no default is applied.
+- The map-conversion rotation is grid north. It is never mixed with true north.
