@@ -45,6 +45,30 @@ class Mesh:
     def empty(self) -> bool:
         return len(self.verts) == 0 or len(self.faces) == 0
 
+    def z_hits(self, x: float, y: float, eps: float = 1e-9) -> np.ndarray:
+        """Z values where the vertical line through (x, y) meets the mesh's triangles."""
+        if self.empty:
+            return np.zeros(0)
+        cache = self.__dict__.get("_ray")
+        if cache is None:
+            tri = self.verts[self.faces]
+            a = tri[:, 0]
+            e1 = tri[:, 1] - a
+            e2 = tri[:, 2] - a
+            den = e1[:, 0] * e2[:, 1] - e2[:, 0] * e1[:, 1]
+            keep = np.abs(den) > 1e-14
+            cache = (a[keep], e1[keep], e2[keep], den[keep], self.verts[:, 0].min(), self.verts[:, 0].max(),
+                     self.verts[:, 1].min(), self.verts[:, 1].max())
+            self.__dict__["_ray"] = cache
+        a, e1, e2, den, x0, x1, y0, y1 = cache
+        if x < x0 - eps or x > x1 + eps or y < y0 - eps or y > y1 + eps or len(a) == 0:
+            return np.zeros(0)
+        px, py = x - a[:, 0], y - a[:, 1]
+        u = (px * e2[:, 1] - e2[:, 0] * py) / den
+        v = (e1[:, 0] * py - px * e1[:, 1]) / den
+        inside = (u >= -eps) & (v >= -eps) & (u + v <= 1 + eps)
+        return (a[inside, 2] + u[inside] * e1[inside, 2] + v[inside] * e2[inside, 2])
+
 
 def make_settings():
     s = ifcopenshell.geom.settings()

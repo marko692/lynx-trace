@@ -87,6 +87,13 @@ def _dimensions(doc):
                                     if s["offset_slab_to_wall"] is not None)
         out[f"{i}.columns"] = sorted((round(c["base_z"], 3), round(c["top_z"], 3), tuple(c["section"]))
                                      for c in st["columns"])
+        out[f"{i}.clear"] = sorted(round(s["opening"]["clear_height"], 3) for s in st["facade_segments"])
+        out[f"{i}.opening_area"] = st["facade"]["total_opening_area"]["value"]
+        out[f"{i}.facade_length"] = st["facade"]["total_length"]["value"]
+    out["open_length"] = b["open_facade"]["total_length"]["value"]
+    out["open_area"] = b["open_facade"]["total_area"]["value"]
+    out["planes"] = sorted((round(p["length"], 3), round(p["height"], 3), len(p["segments"]),
+                            tuple(round(x, 3) for x in p["bays"])) for p in b["facade_planes"])
     return out
 
 

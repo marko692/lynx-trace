@@ -1,6 +1,6 @@
 # Grasshopper reader: wiring guide
 
-The reader turns a LYNX TRACE result (`result.json`) into Rhino geometry in Grasshopper: slab outlines, façade rectangles, façade panels of a chosen width, column axes, a north arrow and an information list.
+The reader turns a LYNX TRACE result (`result.json`) into Rhino geometry in Grasshopper: slab outlines, façade rectangles, façade panels of a chosen width, column axes, a north arrow and an information list, and, per façade plane of the open façade, one surface with its storey lines and column axes, and panels on one grid across the storeys.
 
 > **Untested inside Rhino.** The component script `grasshopper/lynxtrace_reader.py` was written without access to Rhino and has never run inside Grasshopper. Its logic lives in `grasshopper/core.py`, which is unit-tested outside Rhino. A person must carry out the checklist at the end of this page before anyone relies on the component.
 
@@ -10,7 +10,7 @@ If you only want to look at a result in Rhino, without Grasshopper, use the `.3d
 python tools/export_3dm.py results/synthetic/S2.json S2.3dm --module 1.5
 ```
 
-Open `S2.3dm` in Rhino. The layers are Outlines, Facades, Panels 1.5 m, Columns, North and Info.
+Open `S2.3dm` in Rhino. The layers are Outlines, Facades, Panels 1.5 m, Columns, North, Info, Facade planes (plane outlines), Plane lines (storey lines and column axes) and Plane panels 1.5 m.
 
 ## What you need
 
@@ -25,7 +25,7 @@ Open `S2.3dm` in Rhino. The layers are Outlines, Facades, Panels 1.5 m, Columns,
 3. Add the Script component: double-click on the empty canvas, type `Script`, and pick the **Script** component from the search results. Double-click the component to open the editor. If it asks for a language, choose **Python 3**.
 4. In the editor, delete what is there, open `grasshopper/lynxtrace_reader.py` in a text editor, copy all of it, paste it into the script editor, and close the editor (the changes are kept).
 5. Set the **inputs**. Zoom into the component until small ⊕ and ⊖ signs appear on its left edge. Use them until there are five inputs. Right-click each input, click its name and rename it, in this order: `json_text`, `path`, `module`, `storey`, `reload`. Then right-click each input again and set the type hint: `json_text` str, `path` str, `module` float, `storey` int, `reload` bool. All five use Item Access (the default).
-6. Set the **outputs** the same way on the right edge: six outputs named `outlines`, `facades`, `panels`, `columns`, `north`, `info`.
+6. Set the **outputs** the same way on the right edge: nine outputs named `outlines`, `facades`, `panels`, `columns`, `north`, `info`, `planes`, `plane_lines`, `plane_panels`. The first six are per storey and per segment; the last three are per façade plane.
 7. Connect the inputs:
    - `path`: add a **Panel** (double-click the canvas, type `Panel`), type the full path of the result file into it, for example `C:\Users\you\lynx-trace\results\synthetic\S2.json`, and connect it to `path`. Use the full path, not a relative one.
    - `json_text`: leave it unconnected (use it only when the JSON text itself comes from another component).
@@ -48,7 +48,7 @@ The McNeel help page for the built-in File Path parameter could not be retrieved
 
 ## Changing the module
 
-Move the `module` slider. The `panels` output is rebuilt at once: each façade segment is divided into panels of that width from its start point; the last panel of a segment takes the remainder (a remainder under 1 mm is dropped).
+Move the `module` slider. The `panels` and `plane_panels` outputs are rebuilt at once. `panels` divides each façade segment into panels of that width from its start point; the last panel of a segment takes the remainder (a remainder under 1 mm is dropped). `plane_panels` uses one grid per façade plane, starting at the plane's first point, so joints line up across storeys; a set-back storey starts with a part panel.
 
 ## Checklist for S2 (what you should see)
 
@@ -60,6 +60,8 @@ Use `results/synthetic/S2.json`, `module` = 1.5, `storey` = −1.
 - [ ] `panels`: 192 rectangles (per storey 16 on each long side and 8 on each short side). Move `module` to 2.0: 144 panels (12 + 6 per pair of sides per storey).
 - [ ] `columns`: 36 vertical lines, 3.3 m long, at x = 6, 12, 18 and y = 0.3, 6.0, 11.7 on every storey.
 - [ ] `north`: one line from the centre of the ground-floor outline pointing along +Y (true north is the project Y axis in S2).
+- [ ] `planes`: 4 vertical surfaces, 24 m or 12 m long and 13.2 m high. `plane_lines`: 22 lines (4 storey lines on each plane, and 3 column axes on each long plane). `plane_panels`: 192 panels at 1.5 m.
+- [ ] With `results/synthetic/S4_setback.json`: 5 plane surfaces; on the south plane the two top storeys' panels start at x = 4 m and then follow the joints of the storeys below.
 - [ ] Set `storey` to 2: one outline at 6.6 m, 4 façade rectangles, 9 columns.
 - [ ] With `results/synthetic/S2_north30.json` the north line turns 30 degrees anticlockwise.
 - [ ] Re-export S2 (`lynxtrace extract benchmark/synthetic/S2.ifc --out results/synthetic/S2.json --deterministic`) while Grasshopper is open: the geometry recomputes by itself (file watcher) or after pressing `reload`.

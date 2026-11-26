@@ -14,6 +14,11 @@ from . import geometry as G
 from . import tolerances as T
 from .evidence import null, value
 from .orientation import azimuth
+from .storeys import slab_type
+
+SAMPLE_INSET = 0.25  # addendum A1: samples 0.25 m inside the outline
+SAMPLE_T = (0.25, 0.5, 0.75)  # quarter points and midpoint
+ABOVE_TOL = 0.001
 
 
 @dataclass
@@ -152,12 +157,109 @@ def storey_segments(ctx, st, res):
                        "that overlap at least half of their own span"),
             "evidence": _uniq(ev), "confidence": conf,
         }
+        seg["opening"] = opening(ctx, st, res, p, q, L, f2f, conf)
         if reasons:
             seg["reasons"] = reasons
         if warnings:
             seg["warnings"] = warnings
         out.append(seg)
     return out
+
+
+def ceiling_candidates(ctx):
+    """Elements that can be 'the slab above' (Q41): IfcSlab other than LANDING, IfcRoof and roof parts. Cached."""
+    cached = getattr(ctx, "_ceilings", None)
+    if cached is not None:
+        return cached
+    els = [e for e in ctx.elements["slab"] if slab_type(e) != "LANDING"]
+    els += ctx.elements["roof"] + [e for e in ctx.elements["roof_part"] if slab_type(e) != "LANDING"]
+    seen, out = set(), []
+    for e in els:
+        m = ctx.meshes.get(e.GlobalId)
+        if m is None or m.empty or e.GlobalId in seen:
+            continue
+        seen.add(e.GlobalId)
+        out.append((e.GlobalId, e.is_a(), m))
+    out.sort(key=lambda t: t[0])
+    ctx._ceilings = out
+    return out
+
+
+def opening(ctx, st, res, p, q, L, f2f, seg_conf):
+    """Façade opening of one segment (addendum A1, Q41, Q42)."""
+    ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+    inx, iny = -uy, ux  # inward normal of a counter-clockwise ring
+    poly = Polygon(res.ring)
+    own = [(g, ctx.meshes[g]) for g in res.guids]
+    cands = ceiling_candidates(ctx)
+    best = None  # (clear, top, underside, lower guid, upper guid, upper class)
+    valid = missing_above = 0
+    for t in SAMPLE_T:
+        x = p[0] + ux * L * t + inx * SAMPLE_INSET
+        y = p[1] + uy * L * t + iny * SAMPLE_INSET
+        if not poly.contains(shapely.Point(x, y)):
+            continue
+        tops = [(float(h.max()), g) for g, m in own for h in [m.z_hits(x, y)] if len(h)]
+        if not tops:
+            continue
+        top, low_g = max(tops)
+        valid += 1
+        above = []
+        for g, cls, m in cands:
+            h = m.z_hits(x, y)
+            if len(h) and float(h.min()) > top + ABOVE_TOL:
+                above.append((float(h.min()), g, cls))
+        if not above:
+            missing_above += 1
+            continue
+        under, up_g, up_cls = min(above)
+        c = under - top
+        if best is None or c < best[0] - 1e-12:
+            best = (c, top, under, low_g, up_g, up_cls)
+    out = {"length": L, "clear_height": None, "floor_to_floor": f2f, "area": None, "slab_top": None}
+    method = ("clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, "
+              "smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; "
+              "area = length x clear_height")
+    if best is None:
+        reason = ("no sample point 0.25 m inside the outline lies on this storey's slab" if valid == 0 else
+                  "no IfcSlab or IfcRoof lies above this storey's slab at the sample points")
+        out.update({"method": method, "evidence": list(res.guids[:1]), "confidence": seg_conf,
+                    "reasons": {"clear_height": reason, "area": reason}})
+        return out
+    c, top, under, low_g, up_g, up_cls = best
+    conf = seg_conf
+    warnings = []
+    if missing_above:
+        conf = C.worst(conf, C.MEDIUM)
+        warnings.append(f"{missing_above} of {valid} sample points have nothing above; the others decide")
+    if up_cls != "IfcSlab":
+        method += f"; the element above is an {up_cls}"
+    out.update({"clear_height": c, "area": L * c, "slab_top": top, "method": method, "evidence": [low_g, up_g],
+                "confidence": conf})
+    if warnings:
+        out["warnings"] = warnings
+    return out
+
+
+def storey_totals(st, segs, res) -> dict:
+    """facade.total_length and facade.total_opening_area of one storey (addendum A1, Q43)."""
+    if res is None or not segs:
+        reason = "the storey has no slab outline, so it has no façade segments"
+        return {"total_length": null(reason, [st.guid]), "total_opening_area": null(reason, [st.guid])}
+    ev = _uniq([g for s in segs for g in s["evidence"]])
+    conf = C.worst(*(s["confidence"] for s in segs))
+    total = value(sum(s["length"] for s in segs), "m", "sum of the lengths of this storey's façade segments",
+                  ev, conf)
+    missing = [i for i, s in enumerate(segs) if s["opening"]["area"] is None]
+    if missing:
+        area = null(f"the clear height of {len(missing)} of {len(segs)} segments is null, so no total is given",
+                    ev)
+    else:
+        oev = _uniq(ev + [g for s in segs for g in s["opening"]["evidence"]])
+        area = value(sum(s["opening"]["area"] for s in segs), "m2", "sum of the opening areas (length x clear "
+                     "height) of this storey's façade segments", oev,
+                     C.worst(conf, *(s["opening"]["confidence"] for s in segs)))
+    return {"total_length": total, "total_opening_area": area}
 
 
 def _north_assumed(ctx) -> bool:

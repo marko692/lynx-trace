@@ -161,3 +161,86 @@ def info(doc: dict) -> list[str]:
         lines.append(f"storey {i}: {st.get('name')} at {val(st.get('elevation'), ' m')}, "
                      f"{len(st.get('facade_segments', []))} facade segments, {len(st.get('columns', []))} columns")
     return lines
+
+
+# ------------------------------------------------------------------------------------------
+# Façade planes (addendum 1, A2)
+# ------------------------------------------------------------------------------------------
+def _planes(doc: dict) -> list[dict]:
+    return [p for p in doc.get("building", {}).get("facade_planes", []) if p.get("height") is not None]
+
+
+def _plane_point(pl: dict, t: float, z: float) -> tuple:
+    (x0, y0), (dx, dy) = pl["extent"]["start"], pl["direction"]
+    return (x0 + dx * t, y0 + dy * t, z)
+
+
+def _plane_span(pl: dict) -> float:
+    (x0, y0), (x1, y1) = pl["extent"]["start"], pl["extent"]["end"]
+    return math.hypot(x1 - x0, y1 - y0)
+
+
+def plane_surfaces(doc: dict) -> list[list[tuple]]:
+    """One rectangle per façade plane: its plan extent, from the lowest slab top up by its height.
+    Four corners: start-bottom, end-bottom, end-top, start-top."""
+    out = []
+    for pl in _planes(doc):
+        z0 = pl["origin"][2]
+        z1 = z0 + pl["height"]
+        L = _plane_span(pl)
+        out.append([_plane_point(pl, 0.0, z0), _plane_point(pl, L, z0), _plane_point(pl, L, z1),
+                    _plane_point(pl, 0.0, z1)])
+    return out
+
+
+def plane_lines(doc: dict) -> list[tuple]:
+    """Storey lines (one horizontal line per storey level, across the plane) and column axes
+    (one vertical line per column position along the plane), as (start, end) pairs."""
+    out = []
+    for pl in _planes(doc):
+        z0 = pl["origin"][2]
+        z1 = z0 + pl["height"]
+        L = _plane_span(pl)
+        for z in pl.get("storey_levels", []):
+            out.append((_plane_point(pl, 0.0, z), _plane_point(pl, L, z)))
+        seen = []
+        for c in pl.get("columns_along", []):
+            t = c["distance"]
+            if any(abs(t - s) <= 0.001 for s in seen):
+                continue
+            seen.append(t)
+            out.append((_plane_point(pl, t, z0), _plane_point(pl, t, z1)))
+    return out
+
+
+def plane_panels(doc: dict, module: float) -> list[list[tuple]]:
+    """Panels per façade plane on one grid: joints at multiples of `module` from the plane's start,
+    so they line up across storeys. Each member segment gets the panels that fall on it, from its
+    slab level up by its floor-to-floor height."""
+    module = float(module)
+    if not module > 0:
+        raise ValueError("module (panel width) must be greater than 0")
+    sts = {st.get("index"): st for st in doc.get("storeys", [])}
+    out = []
+    for pl in _planes(doc):
+        (x0, y0), (dx, dy) = pl["extent"]["start"], pl["direction"]
+        for ref in pl["segments"]:
+            st = sts.get(ref["storey_index"])
+            if st is None:
+                continue
+            seg = st["facade_segments"][ref["segment_position"]]
+            if seg.get("height") is None:
+                continue
+            z = seg.get("opening", {}).get("slab_top")
+            z = _elev(st) if z is None else float(z)
+            ta = (seg["start"][0] - x0) * dx + (seg["start"][1] - y0) * dy
+            tb = (seg["end"][0] - x0) * dx + (seg["end"][1] - y0) * dy
+            a, b = min(ta, tb), max(ta, tb)
+            cuts = [a] + [k * module for k in range(int(math.floor(a / module + 1e-9)) + 1,
+                                                    int(math.ceil(b / module - 1e-9)))] + [b]
+            for u, v in zip(cuts[:-1], cuts[1:]):
+                if v - u < PANEL_MIN:
+                    continue
+                p, q = _plane_point(pl, u, 0.0), _plane_point(pl, v, 0.0)
+                out.append(_rect(p[:2], q[:2], z, z + float(seg["height"])))
+    return out

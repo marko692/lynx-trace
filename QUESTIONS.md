@@ -162,3 +162,31 @@ Choice: no change, because the specification is explicit and the ground truth ha
 **Q39. Tiny holes from gaps between slabs.** (open)
 In P07 (Duplex) one storey reports a hole whose area rounds to 0.00 m²: a sliver 56 mm long and 0.43 mm wide between two slabs. Snap rounding to the 0.5 mm grid did not close it, although it is narrower than the grid. Definition 7.3 counts every interior ring as a hole.
 Choice: no change. Option for a human: ignore holes below an area or width threshold, which the specification does not give.
+
+## Added for addendum 1 (façade openings and façade planes)
+
+**Q40. "Total length and width of the open façade".** (open, to be confirmed with the AMALTEA mentor in month 1)
+The call's "total length and width of the open façade" is read here as the length and height of each façade plane, together with the overall length and width of the building. This reading has to be confirmed with the AMALTEA mentor in month 1. (Addendum A6.)
+
+**Q41. What counts as "the slab above" for the clear height.** (open)
+Addendum A1 speaks of slabs. In many models, and in all synthetic fixtures, the top storey is covered by an IfcRoof, not an IfcSlab. Choice: the candidates above are every IfcSlab other than LANDING and every IfcRoof (and its parts), from any storey. LANDING slabs are left out, as in 7.3. With this, the top storey has a clear height up to the roof's underside instead of `null`.
+
+**Q42. Clear height from three samples.** (open)
+A1 samples the segment at its quarter points and midpoint, 0.25 m inside the outline. Choice: at each sample, the top of this storey's slab is the highest hit of this storey's slabs on a vertical line, and the underside above is the lowest bottom hit of a candidate (Q41) whose bottom lies more than 1 mm above that top. `clear_height` is the smallest (underside − top) over the samples. A sample outside the outline, or not on this storey's slab, is skipped. If some valid samples have nothing above, the others decide, with a warning and medium confidence; if none has anything above, `null` with a reason. `opening.slab_top` reports the top at the deciding sample.
+
+**Q43. Totals with a missing value.** (open)
+Choice: `facade.total_opening_area` of a storey and `building.open_facade.total_area` are `null`, with a reason, when any contributing value is `null`. A partial sum is never returned as a total.
+
+**Q44. Façade plane grouping, length and area.** (open)
+Choice: segments are taken storey by storey (lowest first) and in their order; a segment joins the first plane whose direction is within 0.1 degrees (same orientation, so façades facing opposite ways never share a plane) and whose line lies within 10 mm of both segment end points; otherwise it starts a new plane with its own start point and direction. `length` is the measure of the union of the members' intervals along the direction (gaps are not counted); `extent` gives the first and last point of that union. Plane `area` is the sum of the members' length times floor-to-floor, so set-back storeys count with their shorter length. `building.open_facade.total_area` is the sum of the plane areas (the gross façade area, floor to floor). An alternative would be the sum of the clear opening areas; that sum is reported per storey as `facade.total_opening_area`.
+
+**Q45. Columns along a plane.** (open)
+Choice: columns of the plane's member storeys whose plan position lies within 1.0 m of the plane's line (either side) and whose distance along the direction falls inside the plane's extent. Each column element is listed, so a grid repeated on four storeys appears four times. `bays` (Should) are the distances between consecutive distinct positions, where positions within 1 mm count as one.
+
+**Q46. Index base of plane segment references.** (open)
+Choice: `segments` entries give `storey_index` (the 1-based `index` of the storey, lowest first) and `segment_position` (the 0-based position in that storey's `facade_segments` list).
+
+**Q47. The `setback` variant of S4.** (open)
+Addendum A4 asks that the top two storeys are set back on one side. Choice: storeys 5 and 6 are set back 4 m on the west side. The south plane and the 25-degree north plane then have shorter segments on those storeys, and the west façade of storeys 5 and 6 forms its own plane. The strip left over on storey 4 is covered by a terrace modelled as an IfcRoof contained in storey 5, so storey 4 keeps a slab above (Q41).
+
+**Q38 update (addendum 1).** The same choice also blanks clear heights: where roof slabs sit in a floor storey, they count as "this storey's slab", so nothing lies above them and `clear_height` is `null` with a reason (P05 attic storey: 4 of 4 segments; P08 storey 5, which holds 44 ROOF slabs: 26 of 26). Excluding ROOF slabs from a storey's slab values (while keeping them as "the slab above") would remove both effects. This needs a human decision; nothing was changed.

@@ -85,6 +85,20 @@ def round_document(doc: dict) -> dict:
         round_value(b[k])
     for k in ("length", "width", "rotation"):
         round_value(b["footprint"][k])
+    for k in ("total_length", "total_area"):
+        round_value(b["open_facade"][k])
+    for pl in b["facade_planes"]:
+        pl["origin"] = rp(pl["origin"])
+        pl["direction"] = rp(pl["direction"], T.ROUND_UNITLESS)
+        pl["normal"] = rp(pl["normal"], T.ROUND_UNITLESS)
+        pl["azimuth"] = r(pl["azimuth"], T.ROUND_ANGLE) % 360.0
+        pl["extent"] = {k: rp(v) for k, v in pl["extent"].items()}
+        pl["length"], pl["height"] = r(pl["length"], T.ROUND_LENGTH), r(pl["height"], T.ROUND_LENGTH)
+        pl["area"] = r(pl["area"], T.ROUND_AREA)
+        pl["storey_levels"] = [r(z, T.ROUND_LENGTH) for z in pl["storey_levels"]]
+        for c in pl["columns_along"]:
+            c["distance"], c["offset"] = r(c["distance"], T.ROUND_LENGTH), r(c["offset"], T.ROUND_LENGTH)
+        pl["bays"] = [r(x, T.ROUND_LENGTH) for x in pl["bays"]]
     for st in doc["storeys"]:
         round_value(st["elevation"])
         round_value(st["floor_to_floor"])
@@ -97,7 +111,13 @@ def round_document(doc: dict) -> dict:
         h = sl["holes"]
         if h.get("value") is not None:
             h["value"]["area"] = r(h["value"]["area"], T.ROUND_AREA)
+        for k in ("total_length", "total_opening_area"):
+            round_value(st["facade"][k])
         for seg in st["facade_segments"]:
+            op = seg["opening"]
+            for k in ("length", "clear_height", "floor_to_floor", "slab_top"):
+                op[k] = r(op[k], T.ROUND_LENGTH)
+            op["area"] = r(op["area"], T.ROUND_AREA)
             seg["start"], seg["end"] = rp(seg["start"]), rp(seg["end"])
             seg["length"] = r(seg["length"], T.ROUND_LENGTH)
             seg["height"] = r(seg["height"], T.ROUND_LENGTH)

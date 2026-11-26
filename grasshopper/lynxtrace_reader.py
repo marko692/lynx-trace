@@ -1,7 +1,8 @@
 #! python 3
 """LYNX TRACE reader: Rhino 8 Grasshopper Script component (Python 3). UNTESTED INSIDE RHINO.
 Inputs (Item access): json_text (str), path (str), module (float), storey (int), reload (bool)
-Outputs: outlines, facades, panels, columns, north, info. Wiring: docs/grasshopper.md.
+Outputs: outlines, facades, panels, columns, north, info, planes, plane_lines, plane_panels.
+Wiring: docs/grasshopper.md.
 All logic is in core.py (same folder as the saved .gh file, or the folder in LYNXTRACE_GH);
 this script only turns its lists into RhinoCommon geometry.
 """
@@ -60,6 +61,9 @@ outlines = [polyline(r) for r in core.outlines(doc, level)]
 facades = [polyline(r) for r in core.facades(doc, level)]
 panels = [polyline(r) for r in core.panels(doc, width, level)]
 columns = [rg.Line(pt(a), pt(b)) for a, b in core.columns(doc, level)]
+planes = [rg.NurbsSurface.CreateFromCorners(*[pt(c) for c in r]) for r in core.plane_surfaces(doc)]
+plane_lines = [rg.Line(pt(a), pt(b)) for a, b in core.plane_lines(doc)]
+plane_panels = [polyline(r) for r in core.plane_panels(doc, width)]
 start, end, assumed = core.north(doc)
 north = rg.Line(pt(start), pt(end))
 info = core.info(doc) + [f"panel module: {width} m"] + (["TRUE NORTH ASSUMED (not in file)"] if assumed else [])

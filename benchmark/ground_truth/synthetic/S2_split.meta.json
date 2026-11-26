@@ -358,7 +358,8 @@
             "cls": "IfcColumn"
           }
         ],
-        "roof": null
+        "roof": null,
+        "terraces": []
       },
       {
         "name": "Level 2",
@@ -677,7 +678,8 @@
             "cls": "IfcColumn"
           }
         ],
-        "roof": null
+        "roof": null,
+        "terraces": []
       },
       {
         "name": "Level 3",
@@ -1022,7 +1024,8 @@
             "cls": "IfcColumn"
           }
         ],
-        "roof": null
+        "roof": null,
+        "terraces": []
       },
       {
         "name": "Level 4",
@@ -1362,7 +1365,8 @@
           ],
           "thickness": 0.3,
           "top": 13.2
-        }
+        },
+        "terraces": []
       }
     ],
     "schema": "IFC4",

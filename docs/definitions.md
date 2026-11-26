@@ -1,5 +1,7 @@
 # Parameter definitions (LYNX TRACE v0.1)
 
+Addendum 1 adds the **opening dimensions** of each façade segment (A1 below) and **façade planes** across storeys with the **open façade** totals (A2 below). The call's terms "open façade", "opening dimensions" and "floor heights" are used where they apply: the floor heights are `floor_to_floor` (7.1) and the clear height of each opening (A1).
+
 These are the definitions the extractor implements and the evaluation checks. The human ground-truth protocol (`ground-truth-protocol.md`) uses the same definitions in plainer words. Where the specification left a choice open, the choice is marked with its number in `QUESTIONS.md` (for example Q16).
 
 ## General
@@ -58,6 +60,19 @@ All constants live in `src/lynxtrace/tolerances.py`.
 - `offset_slab_to_wall`: for each supporting wall, the largest signed distance of its footprint along the outward normal (its outer face); the median of these. Positive means outside the slab edge (Q18). With no supporting wall, `null` with a reason, and `wall_coverage` is 0.
 - `building.footprint.length` and `.width`: sides of the minimum-area rotated rectangle of the union of all storey outlines. `rotation`: azimuth of its long side, 0 to 180. If the sides differ by less than 1 mm the axis is ambiguous: low confidence and a warning (Q21).
 
+## A1 Façade opening, per segment (addendum 1)
+
+Every façade segment carries an `opening` object: the opening dimensions of that part of the façade.
+
+- `length`: the segment length, the slab-edge run available to the façade.
+- `clear_height`: the underside of the slab above minus the top of this storey's slab. It is sampled on vertical lines at the segment's quarter points and midpoint, 0.25 m inside the outline. At each sample, the top is the highest point of this storey's slabs, and the underside is the lowest bottom of any element above it by more than 1 mm: an IfcSlab other than LANDING, or an IfcRoof or its parts, from any storey (Q41). The smallest value over the samples is reported (Q42). Samples outside the outline or off this storey's slab are skipped; with no slab or roof above any sample the value is `null` with a reason.
+- `floor_to_floor`: the segment's `height`.
+- `area`: `length` × `clear_height`.
+- `slab_top`: the top of this storey's slab at the deciding sample.
+- `evidence`: the GlobalIds of the lower slab and of the element above.
+
+Per storey: `facade.total_length` (sum of the segment lengths) and `facade.total_opening_area` (sum of the opening areas; `null` with a reason if any opening area is `null`, Q43).
+
 ## 7.5 Columns, per storey
 
 - Every IfcColumn with geometry.
@@ -66,6 +81,23 @@ All constants live in `src/lynxtrace/tolerances.py`.
 - The bottom and top footprints are the flat faces at the lowest and highest Z. If the line between their centroids leans more than 1 degree from vertical, the column is `inclined`, `bottom_point` and `top_point` are reported, and `section` is taken from the bottom footprint (Q23). `lean` is the angle in degrees.
 - **Proxy rule.** An IfcBuildingElementProxy or IfcMember is reported as a column when it is at least 2.0 m high, its height is at least four times its largest plan dimension, its footprint is at most 1.5 m², and it leans less than 1 degree. Confidence medium; the method text names the rule. IfcMember elements typed MULLION or PLATE, or that are parts of an IfcCurtainWall, are not tested (Q22).
 - A column is reported once, at its containing storey. `spans_storeys` lists every storey whose elevation lies at or above base_z − 0.01 m and below top_z − 0.01 m, when there is more than one (Q24).
+
+## A2 Façade planes and the open façade (addendum 1)
+
+`building.facade_planes` groups the façade segments of all storeys that lie on one vertical plane: direction within 0.1 degrees (same orientation) and both end points within 10 mm of the plane's line (Q44). Segments are taken from the lowest storey up; each joins the first plane that accepts it.
+
+- `origin` (start of the plan extent, at the lowest slab top), `direction` (plan unit vector), `normal` (outward), `azimuth` (of the normal, clockwise from true north).
+- `extent`: the first and last point of the members along `direction`.
+- `length`: the measure of the union of the members' intervals along `direction`; gaps are not counted.
+- `height`: the highest slab top plus floor-to-floor among the members, minus the lowest slab top among them. The slab top is the sampled `opening.slab_top`; the storey elevation is used if it could not be sampled (medium confidence).
+- `area`: the sum of the members' length × floor-to-floor, so set-back storeys count with their shorter length.
+- `storey_levels`: the slab-top Z of each member storey.
+- `segments`: references to the members by `storey_index` (1-based, as `storeys[].index`) and `segment_position` (0-based position in that storey's `facade_segments`) (Q46).
+- `columns_along`: every column of a member storey within 1.0 m of the plane's line in plan whose distance along `direction` falls inside the extent: `distance` from `origin`, `global_id`, `storey_index` and signed `offset` (Q45). Sorted by distance.
+- `bays` (Should): the distances between consecutive distinct column positions (positions within 1 mm count as one).
+- `method`, `evidence` (union of the members' evidence) and `confidence` (lowest among the members).
+
+`building.open_facade.total_length` is the sum of the plane lengths; `building.open_facade.total_area` is the sum of the plane areas (`null` if any is `null`). The call's "total length and width of the open façade" is read as the length and height of each façade plane, together with the building's overall length and width (`building.footprint`). This reading is to be confirmed with the AMALTEA mentor in month 1 (Q40).
 
 ## 7.6 Orientation
 

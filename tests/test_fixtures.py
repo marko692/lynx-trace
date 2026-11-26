@@ -43,7 +43,7 @@ def test_generator_reads_no_ground_truth_or_results():
 
 def test_expected_fixture_set():
     variants = ["mm", "ifc2x3", "north30", "rot17", "split", "proxy", "noext", "nogeo", "noelev", "untyped"]
-    expected = {"S1", "S2", "S3", "S4"} | {f"S2_{v}" for v in variants} | {f"S4_{v}" for v in variants}
+    expected = {"S1", "S2", "S3", "S4", "S4_setback"} | {f"S2_{v}" for v in variants} | {f"S4_{v}" for v in variants}
     assert set(FIXTURES) == expected
 
 

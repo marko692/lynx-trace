@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 import ifcopenshell
 import ifcopenshell.util.element
 
-from . import __version__, columns, facades, geolocation, geometry, io, orientation, output, slabs, storeys, units
+from . import __version__, columns, facades, geolocation, geometry, io, orientation, output, planes, slabs, storeys, units
 from .evidence import Log, null, value
 from . import confidence as C
 
@@ -104,7 +104,7 @@ def extract(path, deterministic: bool = False) -> tuple[dict, object]:
         storey_docs.append({
             "index": st.index, "name": st.name, "global_id": st.guid,
             "elevation": st.elevation_vo, "floor_to_floor": st.f2f_vo,
-            "slab": block, "facade_segments": [], "columns": [],
+            "slab": block, "facade": {}, "facade_segments": [], "columns": [],
         })
     t["slabs"] = time.perf_counter() - t3
 
@@ -119,6 +119,12 @@ def extract(path, deterministic: bool = False) -> tuple[dict, object]:
     for st, sd in zip(ctx.storeys, storey_docs):
         sd["columns"] = cols.get(st.guid, [])
     t["columns"] = time.perf_counter() - t5
+
+    t6 = time.perf_counter()
+    for st, sd in zip(ctx.storeys, storey_docs):
+        sd["facade"] = facades.storey_totals(st, sd["facade_segments"], slab_results[st.guid])
+    facade_planes, open_facade = planes.build(ctx, storey_docs)
+    t["planes"] = time.perf_counter() - t6
 
     with_slab = [st for st in ctx.storeys if slab_results.get(st.guid) is not None]
     if ctx.storeys:
@@ -145,6 +151,7 @@ def extract(path, deterministic: bool = False) -> tuple[dict, object]:
         "building": {
             "global_id": bld[0].GlobalId if len(bld) == 1 else None,
             "height": height_vo, "storey_count": storey_count, "footprint": footprint,
+            "open_facade": open_facade, "facade_planes": facade_planes,
         },
         "storeys": storey_docs,
         "log": {},

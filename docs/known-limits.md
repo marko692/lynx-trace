@@ -21,6 +21,14 @@ These limits are deliberate for a proof of concept, or follow from the specifica
 - The `shape` label of a column is informative only. Sections are measured on the tessellated mesh (0.1 mm deflection, Q32).
 - A storey whose slabs form several separate polygons uses the largest as its outline; façade segments come only from that polygon. The others are listed in `outlines_other`.
 
+## Openings and façade planes (addendum 1)
+
+- The clear height uses three samples per segment, 0.25 m inside the outline. A beam, bulkhead or slab step between the samples is not seen. Beams (IfcBeam) are never treated as "the slab above".
+- An IfcRoof or a roof part counts as the slab above (Q41). A sloped roof gives the clear height at the sample points only.
+- Façade planes group segments by direction and line only. Two wings whose façades lie on one line form one plane, with a gap that is not counted in its length but is inside its extent.
+- `columns_along` lists every column element, so a column grid repeated on several storeys appears once per storey; `bays` merge positions within 1 mm.
+- The open-façade total area is the gross area, floor to floor (Q44). The clear opening area is reported per storey.
+
 ## Inputs
 
 - IFC2X3 and IFC4 are supported. IFC4X3 is read on a best-effort basis with a warning.

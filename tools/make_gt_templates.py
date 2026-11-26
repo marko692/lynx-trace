@@ -3,7 +3,7 @@
 
 Rule R6: these templates stay empty until a human architect measures the values blind, following
 docs/ground-truth-protocol.md. This script never fills in a value and never reads extractor output.
-It does not overwrite a template that already exists, so measured files are safe.
+It rewrites a template only while its metadata file names nobody in `measured_by`, so measured files are safe.
 """
 from __future__ import annotations
 
@@ -36,6 +36,13 @@ ROWS = [
     ("facade.segment", "1", "m", "one row per facade segment: x1,y1 start and x2,y2 end in project coordinates; value = length"),
     ("facade.azimuth", "1", "deg", "same x1..y2 as the segment row; outward direction, clockwise from true north"),
     ("facade.height", "1", "m", "same x1..y2 as the segment row; the storey's floor-to-floor"),
+    ("facade.opening_height", "1", "m", "same x1..y2 as the segment row; clear height from slab top to the underside above"),
+    ("facade.total_length", "1", "m", "one row per storey: sum of its facade segment lengths"),
+    ("facade.total_opening_area", "1", "m2", "one row per storey: sum of length x clear height"),
+    ("facade.plane", "", "m", "one row per facade plane: x1,y1 first and x2,y2 last point in plan; value = plane height"),
+    ("facade.plane.length", "", "m", "same x1..y2 as the plane row: length covered by facade segments"),
+    ("building.open_facade.total_length", "", "m", "sum of the lengths of all facade planes"),
+    ("building.open_facade.total_area", "", "m2", "sum over all facade segments of length x floor-to-floor"),
     ("column", "1", "m", "one row per column: x1,y1 = centre of the column footprint; value empty"),
     ("column.base_z", "1", "m", "same x1,y1 as the column row"),
     ("column.top_z", "1", "m", "same x1,y1 as the column row"),
@@ -58,7 +65,8 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         for mid, desc in models.items():
             csv_path, meta_path = d / f"{mid}.csv", d / f"{mid}.meta.json"
-            if not csv_path.exists():
+            measured = meta_path.exists() and json.loads(meta_path.read_text(encoding="utf-8")).get("measured_by")
+            if not measured:
                 buf = io.StringIO()
                 w = csv.writer(buf, lineterminator="\n")
                 w.writerow(FIELDS)

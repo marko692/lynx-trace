@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Definitions restated from spec section 7, independently of lynxtrace (R7).
 WALL_SEARCH = 0.5  # 7.4
 PROXY_MIN_HEIGHT, PROXY_SLENDER, PROXY_MAX_AREA, LEAN_LIMIT = 2.0, 4.0, 1.5, 1.0  # 7.5
+SAMPLE_INSET, SAMPLE_T = 0.25, (0.25, 0.5, 0.75)  # addendum A1
 
 Pt = tuple  # (x, y)
 
@@ -102,6 +103,7 @@ class Storey:
     curtain_walls: list = field(default_factory=list)
     columns: list = field(default_factory=list)
     roof: object = None
+    terraces: list = field(default_factory=list)  # extra IfcRoof elements (setback variant)
 
 
 @dataclass
@@ -193,6 +195,23 @@ def clip_halfplane(poly, a, b, c):
             t = fp / (fp - fq)
             out.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
     return out
+
+
+def in_poly(pt, poly, tol=1e-9):
+    """Point in polygon, boundary included (ray casting plus an edge-distance test)."""
+    x, y = pt
+    n = len(poly)
+    inside = False
+    for i in range(n):
+        (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % n]
+        dx, dy = x2 - x1, y2 - y1
+        L2 = dx * dx + dy * dy
+        t = max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / L2)) if L2 else 0.0
+        if math.hypot(x - (x1 + t * dx), y - (y1 + t * dy)) <= tol:
+            return True
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * dx / dy:
+            inside = not inside
+    return inside
 
 
 def rect(x0, y0, x1, y1):
@@ -288,21 +307,29 @@ def s4_outline():
     return [(0.0, 0.0), (32.0, 0.0), (xc, 16.0), (0.0, yd)]
 
 
-def make_s4():
-    n = 6
-    elev = [0.0, 3.6, 7.0, 10.4, 13.8, 17.2]
-    top = 20.6
-    t = 0.28
+S4_ELEV = [0.0, 3.6, 7.0, 10.4, 13.8, 17.2]
+S4_TOP = 20.6
+S4_T = 0.28
+
+
+def s4_setback_outline(w):
+    """S4 outline with the west side moved to x = w."""
     A, B, C, D = s4_outline()
+    return [(w, 0.0), B, C, (w, D[1] - w * math.tan(math.radians(25.0)))]
+
+
+def s4_storey(i, w=0.0):
+    n = len(S4_ELEV)
+    e = S4_ELEV[i]
+    f2f = (S4_ELEV[i + 1] if i < n - 1 else S4_TOP) - e
+    t = S4_T
+    A, B, C, D = s4_setback_outline(w)
     outline = [A, B, C, D]
-    storeys = []
-    for i in range(n):
-        e = elev[i]
-        f2f = (elev[i + 1] if i < n - 1 else top) - e
+    if True:
         wall_h = f2f - (t if i < n - 1 else 0.30)
         xs = 0.3 * math.tan(math.radians(12.0))
-        south = Wall([(0, 0), (32, 0), (32 - xs, 0.3), (0, 0.3)], 0.0, wall_h)
-        west = Wall(rect(0, 0.3, 0.3, 28.5), 0.0, wall_h)
+        south = Wall([(w, 0), (32, 0), (32 - xs, 0.3), (w, 0.3)], 0.0, wall_h)
+        west = Wall(rect(w, 0.3, w + 0.3, 28.5 if w == 0 else 26.0), 0.0, wall_h)
         east_cw = CurtainWall(strip(B, C, 0.05, 0.15), 0.0, f2f)
         # north facade: curtain wall with no own body; plates in front, mullions behind them
         Ln = math.hypot(D[0] - C[0], D[1] - C[1])
@@ -320,8 +347,12 @@ def make_s4():
             cols.append(Column((24.0, 14.0), e, e + f2f, ("rect", 0.4, 0.4), lean=(0.5, 0.0)))
         st = Storey(f"Level {i + 1}", e, slabs=[Slab(outline, t, "BASESLAB" if i == 0 else "FLOOR")],
                     walls=[south, west], curtain_walls=[east_cw, north_cw], columns=cols)
-        storeys.append(st)
-    storeys[-1].roof = Roof(outline, 0.30, top)
+    return st
+
+
+def make_s4():
+    storeys = [s4_storey(i) for i in range(len(S4_ELEV))]
+    storeys[-1].roof = Roof(s4_setback_outline(0.0), 0.30, S4_TOP)
     return Building("S4", "S4", "base", "Six storeys, quadrilateral plan with façade planes at 12 and 25 "
                     "degrees to the orthogonal grid, external walls on two façades, a curtain wall with its "
                     "own body, a curtain wall made of plates and mullions, columns, one inclined column.",
@@ -409,6 +440,17 @@ def variant(base, name):
     elif name == "noelev":
         b.write_elevation = False
         b.description += " Variant: storey Elevation attribute empty (placement Z still set)."
+    elif name == "setback":
+        assert base.id == "S4"
+        w = 4.0
+        for i in (4, 5):
+            b.storeys[i] = s4_storey(i, w)
+        A, B, C, D = s4_outline()
+        Ds = s4_setback_outline(w)[3]
+        b.storeys[4].terraces = [Roof([(0.0, 0.0), (w, 0.0), Ds, D], S4_T, S4_ELEV[4])]
+        b.storeys[-1].roof = Roof(s4_setback_outline(w), 0.30, S4_TOP)
+        b.description += (" Variant: storeys 5 and 6 set back 4 m on the west side; the strip left on storey 4 is "
+                          "covered by a terrace modelled as an IfcRoof contained in storey 5.")
     elif name == "untyped":
         for st in b.storeys:
             for s in st.slabs:
@@ -428,7 +470,7 @@ def all_buildings():
     out = [s1, s2]
     out += [variant(s2, v) for v in VARIANTS]
     out += [s3, s4]
-    out += [variant(s4, v) for v in VARIANTS]
+    out += [variant(s4, v) for v in VARIANTS + ["setback"]]
     return out
 
 
@@ -599,11 +641,11 @@ class Writer:
                 contained.append(self.write_curtain_wall(cw, s_lp, f"{st.name} curtain wall {i + 1}"))
             for i, c in enumerate(st.columns):
                 contained.append(self.write_column(c, s_lp, st.elevation, f"{st.name} column {i + 1}"))
-            if st.roof is not None:
-                rf = st.roof
+            for k, rf in enumerate(([st.roof] if st.roof is not None else []) + list(st.terraces)):
                 pl = self.lp(s_lp, (0, 0, rf.top - rf.thickness - st.elevation))
-                contained.append(self.product("IfcRoof", "Roof", pl, [self.extrude(self.poly_profile(rf.outline), 0.0,
-                                                                                    rf.thickness)], "FLAT_ROOF"))
+                contained.append(self.product("IfcRoof", "Roof" if k == 0 and st.roof is not None else "Terrace", pl,
+                                              [self.extrude(self.poly_profile(rf.outline), 0.0, rf.thickness)],
+                                              "FLAT_ROOF"))
             self.root("IfcRelContainedInSpatialStructure", None, RelatedElements=contained, RelatingStructure=se)
         self.root("IfcRelAggregates", None, RelatingObject=building, RelatedObjects=storey_entities)
         return f
@@ -720,9 +762,11 @@ class GT:
 
     def compute(self):
         b = self.b
+        self.planes_in = []
         floor_storeys = [st for st in b.storeys if any(s.ptype != "LANDING" for s in st.slabs)]
         tops = [st.elevation + s.z_offset for st in b.storeys for s in st.slabs]
         tops += [st.roof.top for st in b.storeys if st.roof]
+        tops += [rf.top for st in b.storeys for rf in st.terraces]
         z_top = max(tops)
         eligible = [st.elevation + s.z_offset for st in b.storeys for s in st.slabs
                     if s.ptype in ("FLOOR", "BASESLAB", "NOTDEFINED")]
@@ -731,9 +775,9 @@ class GT:
         self.add("building.storey_count", float(len(floor_storeys)), "1")
 
         outlines = [storey_outline(st) for st in floor_storeys]
-        ref = outlines[0]
-        assert all(o == ref for o in outlines), "fixtures assume one outline for all storeys"
-        pts = [self.P(p) for p in ref]
+        # every fixture outline lies inside the lowest one, so the union of the outlines is the lowest outline
+        assert all(all(in_poly(p, outlines[0]) for p in o) for o in outlines)
+        pts = [self.P(p) for o in outlines for p in o]
         lng, sht, ldir = min_rect(pts)
         self.add("building.footprint.length", lng, "m")
         self.add("building.footprint.width", sht, "m")
@@ -782,6 +826,7 @@ class GT:
             self.add("slab.holes.area", hole_area, "m2", idx)
             supports = wall_footprints(st)
             n = len(outline)
+            seg_len_sum, open_area_sum = 0.0, 0.0
             for i in range(n):
                 p, q = outline[i], outline[(i + 1) % n]
                 P1, P2 = self.P(p), self.P(q)
@@ -794,8 +839,56 @@ class GT:
                 self.add("facade.wall_coverage", cov, "1", idx, P1, P2)
                 self.add("facade.offset", off if off is not None else "null", "m", idx, P1, P2,
                          note="" if off is not None else "expected null: no supporting wall")
+                ch = clear_height(b, st, p, q)
+                self.add("facade.opening_height", ch, "m", idx, P1, P2,
+                         note="clear height: floor to floor minus the thickness of the slab above")
+                seg_len_sum += L
+                open_area_sum += L * ch
+                self.planes_in.append((P1, P2, st.elevation, f2f, L))
+            self.add("facade.total_length", seg_len_sum, "m", idx)
+            self.add("facade.total_opening_area", open_area_sum, "m2", idx)
             for c in st.columns:
                 self.add_column(c, idx, sts)
+
+    def add_planes(self):
+        """Façade planes (addendum A2), from the generator's own segments in project coordinates."""
+        groups = []
+        for P1, P2, lvl, f2f, L in self.planes_in:
+            d = ((P2[0] - P1[0]) / L, (P2[1] - P1[1]) / L)
+            for g in groups:
+                gd, g0 = g["d"], g["p0"]
+                same_dir = abs(d[0] - gd[0]) < 1e-9 and abs(d[1] - gd[1]) < 1e-9
+                off = max(abs((x - g0[0]) * gd[1] - (y - g0[1]) * gd[0]) for x, y in (P1, P2))
+                if same_dir and off < 1e-6:
+                    g["m"].append((P1, P2, lvl, f2f, L))
+                    break
+            else:
+                groups.append({"d": d, "p0": P1, "m": [(P1, P2, lvl, f2f, L)]})
+        tot_len = tot_area = 0.0
+        for g in groups:
+            d, p0 = g["d"], g["p0"]
+
+            def tt(pt):
+                return (pt[0] - p0[0]) * d[0] + (pt[1] - p0[1]) * d[1]
+            iv = sorted((min(tt(a), tt(c)), max(tt(a), tt(c))) for a, c, _, _, _ in g["m"])
+            length, cur = 0.0, None
+            for lo, hi in iv:
+                if cur is None or lo > cur[1]:
+                    length += (cur[1] - cur[0]) if cur else 0.0
+                    cur = [lo, hi]
+                else:
+                    cur[1] = max(cur[1], hi)
+            length += cur[1] - cur[0]
+            t0, t1 = iv[0][0], max(hi for _, hi in iv)
+            s0 = (p0[0] + d[0] * t0, p0[1] + d[1] * t0)
+            s1 = (p0[0] + d[0] * t1, p0[1] + d[1] * t1)
+            height = max(lv + f for _, _, lv, f, _ in g["m"]) - min(lv for _, _, lv, _, _ in g["m"])
+            self.add("facade.plane", height, "m", "", s0, s1, note="value = plane height; x1..y2 = plan extent")
+            self.add("facade.plane.length", length, "m", "", s0, s1)
+            tot_len += length
+            tot_area += sum(L * f for _, _, _, f, L in g["m"])
+        self.add("building.open_facade.total_length", tot_len, "m")
+        self.add("building.open_facade.total_area", tot_area, "m2")
 
     def add_column(self, c, idx, sts):
         h = c.top - c.base
@@ -830,6 +923,38 @@ class GT:
             self.add("column.inclined.bottom", "", "m", idx, P, self.P(c.pos))
             self.add("column.inclined.top", "", "m", idx, P,
                      self.P((c.pos[0] + c.lean[0], c.pos[1] + c.lean[1])))
+
+
+def clear_height(b, st, p, q):
+    """Clear height of segment p->q of storey st: the smallest (underside above - slab top) over the
+    sample points at the quarter points and midpoint, 0.25 m inside the outline (addendum A1, Q41, Q42).
+    Elements above: every non-LANDING slab of any storey and every roof or terrace."""
+    L = math.hypot(q[0] - p[0], q[1] - p[1])
+    ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+    own = [s for s in st.slabs if s.ptype != "LANDING"]
+    above = []
+    for other in b.storeys:
+        for s in other.slabs:
+            if s.ptype != "LANDING":
+                top = other.elevation + s.z_offset
+                above.append((s.outline, s.holes, top - s.thickness))
+        for rf in ([other.roof] if other.roof else []) + list(other.terraces):
+            above.append((rf.outline, [], rf.top - rf.thickness))
+    best = None
+    for t in SAMPLE_T:
+        pt = (p[0] + ux * L * t - uy * SAMPLE_INSET, p[1] + uy * L * t + ux * SAMPLE_INSET)
+        tops = [st.elevation + s.z_offset for s in own
+                if in_poly(pt, s.outline) and not any(in_poly(pt, h, -1) for h in s.holes)]
+        if not tops:
+            continue
+        top = max(tops)
+        unders = [u for outline, holes, u in above
+                  if u > top + 0.001 and in_poly(pt, outline) and not any(in_poly(pt, h, -1) for h in holes)]
+        if unders:
+            c = min(unders) - top
+            best = c if best is None else min(best, c)
+    assert best is not None, "every synthetic segment has a slab or roof above"
+    return best
 
 
 def storey_outline(st):
@@ -925,6 +1050,7 @@ def write_all(out_root: Path, only=None):
 
         gt = GT(b)
         gt.compute()
+        gt.add_planes()
         buf = io.StringIO()
         w = csv.DictWriter(buf, fieldnames=["parameter", "storey", "x1", "y1", "x2", "y2", "value", "unit", "note"],
                            lineterminator="\n")

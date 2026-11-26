@@ -203,7 +203,1391 @@
         ],
         "confidence": "high"
       }
-    }
+    },
+    "open_facade": {
+      "total_length": {
+        "value": 260.0,
+        "unit": "m",
+        "method": "sum of the lengths of all façade planes",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "2oOoWKmmfChQTLCBzuB3$b",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "01Hsj8Zoj47f3xDgoQzQH_",
+          "3nHMcJ8q56uR8twwvBap_b",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "2V1MCFZRf1GA2ZyRufjYwX",
+          "1LnXM52pj1uP_ZpDnRRCRj",
+          "1urUcYP71DIf1u38ogU1RV",
+          "3qMdsXfXrAvuL60mUR_8Vj",
+          "0FQY4AQwf2dup5RArZ6ZOG",
+          "0gf4zLSNHARQiAvK3qkBDz",
+          "2UZhzWc8v0fA0sfv__WgLn",
+          "2LES77BC56KQ3R7uNhrxe2",
+          "1r7dVjs_50zw9skBo0gwIq",
+          "3BIJVubgnERQcs0rJzA8XO",
+          "3EYxooj415QgvrtcQsy2Kh",
+          "1gOmYslDr1suTYoJuY1bx$",
+          "0aqwE82KP5aAe5kL$$RBxu",
+          "2zm79Baqz7hvGifG6oryf9",
+          "054SZ4_9H5tRVfRLsmTmFu",
+          "1QjkZhkJHDXvqiuYRJXgHb",
+          "2$oqR_D2H8qOOk0Dye6UwH",
+          "2$nPiau5D04f53gf5UX3yP",
+          "2E10mbuJn7xfIy4jOWJKPm",
+          "1wk9c1dpX2_PJQtcSI9FcM",
+          "1zxqAr$Mf44Qt0StYZlpmU",
+          "2MLUym1055WAf4WdQSNnJQ",
+          "1ZkrmZCfvDUe2ucUcWc7PF",
+          "09MDBnUZP8hhAAplbz1Q$1",
+          "0tNy_iP2b0Ge3YC49v0CwY",
+          "0_SIhNEQD0EBlBOnMVz61A",
+          "0$JKvhGY93_fJkUQk3tc0K",
+          "1aejkGBNz2FuRzjxv1SLrw",
+          "2M$VFKOm95iv8NI96wAPul",
+          "3QrI2pmPL8WPedMr4WdGPA",
+          "0YVYnJBGbDKQ0RN26IQ7HI",
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar"
+        ],
+        "confidence": "medium"
+      },
+      "total_area": {
+        "value": 1754.92,
+        "unit": "m2",
+        "method": "sum of the façade plane areas (each: sum of its segments' length x floor-to-floor)",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "2oOoWKmmfChQTLCBzuB3$b",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "01Hsj8Zoj47f3xDgoQzQH_",
+          "3nHMcJ8q56uR8twwvBap_b",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "2V1MCFZRf1GA2ZyRufjYwX",
+          "1LnXM52pj1uP_ZpDnRRCRj",
+          "1urUcYP71DIf1u38ogU1RV",
+          "3qMdsXfXrAvuL60mUR_8Vj",
+          "0FQY4AQwf2dup5RArZ6ZOG",
+          "0gf4zLSNHARQiAvK3qkBDz",
+          "2UZhzWc8v0fA0sfv__WgLn",
+          "2LES77BC56KQ3R7uNhrxe2",
+          "1r7dVjs_50zw9skBo0gwIq",
+          "3BIJVubgnERQcs0rJzA8XO",
+          "3EYxooj415QgvrtcQsy2Kh",
+          "1gOmYslDr1suTYoJuY1bx$",
+          "0aqwE82KP5aAe5kL$$RBxu",
+          "2zm79Baqz7hvGifG6oryf9",
+          "054SZ4_9H5tRVfRLsmTmFu",
+          "1QjkZhkJHDXvqiuYRJXgHb",
+          "2$oqR_D2H8qOOk0Dye6UwH",
+          "2$nPiau5D04f53gf5UX3yP",
+          "2E10mbuJn7xfIy4jOWJKPm",
+          "1wk9c1dpX2_PJQtcSI9FcM",
+          "1zxqAr$Mf44Qt0StYZlpmU",
+          "2MLUym1055WAf4WdQSNnJQ",
+          "1ZkrmZCfvDUe2ucUcWc7PF",
+          "09MDBnUZP8hhAAplbz1Q$1",
+          "0tNy_iP2b0Ge3YC49v0CwY",
+          "0_SIhNEQD0EBlBOnMVz61A",
+          "0$JKvhGY93_fJkUQk3tc0K",
+          "1aejkGBNz2FuRzjxv1SLrw",
+          "2M$VFKOm95iv8NI96wAPul",
+          "3QrI2pmPL8WPedMr4WdGPA",
+          "0YVYnJBGbDKQ0RN26IQ7HI",
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar"
+        ],
+        "confidence": "medium"
+      }
+    },
+    "facade_planes": [
+      {
+        "origin": [
+          0.0,
+          2.0,
+          -3.0
+        ],
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "azimuth": 180.0,
+        "extent": {
+          "start": [
+            0.0,
+            2.0
+          ],
+          "end": [
+            42.0,
+            2.0
+          ]
+        },
+        "length": 42.0,
+        "height": 12.0,
+        "area": 465.0,
+        "storey_levels": [
+          -3.0,
+          0.0,
+          3.0,
+          6.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 0
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 2
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 10
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 2
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 10
+          },
+          {
+            "storey_index": 4,
+            "segment_position": 0
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "2oOoWKmmfChQTLCBzuB3$b",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "01Hsj8Zoj47f3xDgoQzQH_",
+          "3nHMcJ8q56uR8twwvBap_b",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "2V1MCFZRf1GA2ZyRufjYwX"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "origin": [
+          42.0,
+          2.0,
+          -3.0
+        ],
+        "direction": [
+          0.0,
+          1.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 90.0,
+        "extent": {
+          "start": [
+            42.0,
+            2.0
+          ],
+          "end": [
+            42.0,
+            14.0
+          ]
+        },
+        "length": 12.0,
+        "height": 12.0,
+        "area": 144.0,
+        "storey_levels": [
+          -3.0,
+          0.0,
+          3.0,
+          6.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 1
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 3
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 3
+          },
+          {
+            "storey_index": 4,
+            "segment_position": 1
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "1LnXM52pj1uP_ZpDnRRCRj",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "1urUcYP71DIf1u38ogU1RV",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "3qMdsXfXrAvuL60mUR_8Vj",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "0FQY4AQwf2dup5RArZ6ZOG"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "origin": [
+          42.0,
+          14.0,
+          -3.0
+        ],
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "azimuth": 0.0,
+        "extent": {
+          "start": [
+            42.0,
+            14.0
+          ],
+          "end": [
+            0.0,
+            14.0
+          ]
+        },
+        "length": 36.0,
+        "height": 12.0,
+        "area": 432.0,
+        "storey_levels": [
+          -3.0,
+          0.0,
+          3.0,
+          6.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 2
+          },
+          {
+            "storey_index": 1,
+            "segment_position": 6
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 4
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 8
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 4
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 8
+          },
+          {
+            "storey_index": 4,
+            "segment_position": 2
+          },
+          {
+            "storey_index": 4,
+            "segment_position": 6
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "0gf4zLSNHARQiAvK3qkBDz",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "2UZhzWc8v0fA0sfv__WgLn",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "2LES77BC56KQ3R7uNhrxe2",
+          "1r7dVjs_50zw9skBo0gwIq",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "3BIJVubgnERQcs0rJzA8XO",
+          "3EYxooj415QgvrtcQsy2Kh",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "1gOmYslDr1suTYoJuY1bx$",
+          "0aqwE82KP5aAe5kL$$RBxu"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "origin": [
+          24.0,
+          -1.5,
+          -3.0
+        ],
+        "direction": [
+          0.0,
+          1.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 90.0,
+        "extent": {
+          "start": [
+            24.0,
+            -1.5
+          ],
+          "end": [
+            24.0,
+            16.0
+          ]
+        },
+        "length": 5.5,
+        "height": 12.0,
+        "area": 34.5,
+        "storey_levels": [
+          -3.0,
+          0.0,
+          3.0,
+          6.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 3
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 1
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 5
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 5
+          },
+          {
+            "storey_index": 4,
+            "segment_position": 3
+          }
+        ],
+        "columns_along": [
+          {
+            "distance": 0.1,
+            "global_id": "0APvzagRfDa8S2CxmCLJFH",
+            "storey_index": 2,
+            "offset": -0.1
+          }
+        ],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "2zm79Baqz7hvGifG6oryf9",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "054SZ4_9H5tRVfRLsmTmFu",
+          "1QjkZhkJHDXvqiuYRJXgHb",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "2$oqR_D2H8qOOk0Dye6UwH",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "2$nPiau5D04f53gf5UX3yP"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "origin": [
+          24.0,
+          16.0,
+          -3.0
+        ],
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "azimuth": 0.0,
+        "extent": {
+          "start": [
+            24.0,
+            16.0
+          ],
+          "end": [
+            18.0,
+            16.0
+          ]
+        },
+        "length": 6.0,
+        "height": 12.0,
+        "area": 72.0,
+        "storey_levels": [
+          -3.0,
+          0.0,
+          3.0,
+          6.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 4
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 6
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 6
+          },
+          {
+            "storey_index": 4,
+            "segment_position": 4
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "2E10mbuJn7xfIy4jOWJKPm",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "1wk9c1dpX2_PJQtcSI9FcM",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "1zxqAr$Mf44Qt0StYZlpmU",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "2MLUym1055WAf4WdQSNnJQ"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "origin": [
+          18.0,
+          16.0,
+          -3.0
+        ],
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 270.0,
+        "extent": {
+          "start": [
+            18.0,
+            16.0
+          ],
+          "end": [
+            18.0,
+            -1.5
+          ]
+        },
+        "length": 5.5,
+        "height": 12.0,
+        "area": 34.5,
+        "storey_levels": [
+          -3.0,
+          0.0,
+          3.0,
+          6.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 5
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 7
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 11
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 7
+          },
+          {
+            "storey_index": 4,
+            "segment_position": 5
+          }
+        ],
+        "columns_along": [
+          {
+            "distance": 17.4,
+            "global_id": "1Q1gG8rYr9OgXFwTFYGxnT",
+            "storey_index": 2,
+            "offset": -0.1
+          }
+        ],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "1ZkrmZCfvDUe2ucUcWc7PF",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "09MDBnUZP8hhAAplbz1Q$1",
+          "0tNy_iP2b0Ge3YC49v0CwY",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "0_SIhNEQD0EBlBOnMVz61A",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "0$JKvhGY93_fJkUQk3tc0K"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "origin": [
+          0.0,
+          14.0,
+          -3.0
+        ],
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 270.0,
+        "extent": {
+          "start": [
+            0.0,
+            14.0
+          ],
+          "end": [
+            0.0,
+            2.0
+          ]
+        },
+        "length": 12.0,
+        "height": 12.0,
+        "area": 144.0,
+        "storey_levels": [
+          -3.0,
+          0.0,
+          3.0,
+          6.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 7
+          },
+          {
+            "storey_index": 2,
+            "segment_position": 9
+          },
+          {
+            "storey_index": 3,
+            "segment_position": 9
+          },
+          {
+            "storey_index": 4,
+            "segment_position": 7
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2WnDGvXIP14xQJyJ3RQPXx",
+          "1aejkGBNz2FuRzjxv1SLrw",
+          "1dzyWEOh99jRUBVYP$exmF",
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "2M$VFKOm95iv8NI96wAPul",
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "3QrI2pmPL8WPedMr4WdGPA",
+          "3EtzNx_Z1BD9$bnmCd_7Ak",
+          "0YVYnJBGbDKQ0RN26IQ7HI"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "origin": [
+          18.0,
+          -1.5,
+          0.0
+        ],
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "azimuth": 180.0,
+        "extent": {
+          "start": [
+            18.0,
+            -1.5
+          ],
+          "end": [
+            24.0,
+            -1.5
+          ]
+        },
+        "length": 6.0,
+        "height": 3.0,
+        "area": 18.0,
+        "storey_levels": [
+          0.0
+        ],
+        "segments": [
+          {
+            "storey_index": 2,
+            "segment_position": 0
+          }
+        ],
+        "columns_along": [
+          {
+            "distance": 0.1,
+            "global_id": "1Q1gG8rYr9OgXFwTFYGxnT",
+            "storey_index": 2,
+            "offset": -0.1
+          },
+          {
+            "distance": 5.9,
+            "global_id": "0APvzagRfDa8S2CxmCLJFH",
+            "storey_index": 2,
+            "offset": -0.1
+          }
+        ],
+        "bays": [
+          5.8
+        ],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3QoJ6BxnbEJAsAxl5gQcR_",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          17.5,
+          -2.0,
+          3.0
+        ],
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "azimuth": 180.0,
+        "extent": {
+          "start": [
+            17.5,
+            -2.0
+          ],
+          "end": [
+            24.5,
+            -2.0
+          ]
+        },
+        "length": 7.0,
+        "height": 3.0,
+        "area": 21.0,
+        "storey_levels": [
+          3.0
+        ],
+        "segments": [
+          {
+            "storey_index": 3,
+            "segment_position": 0
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      },
+      {
+        "origin": [
+          24.5,
+          -2.0,
+          3.0
+        ],
+        "direction": [
+          0.0,
+          1.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 90.0,
+        "extent": {
+          "start": [
+            24.5,
+            -2.0
+          ],
+          "end": [
+            24.5,
+            2.0
+          ]
+        },
+        "length": 4.0,
+        "height": 3.0,
+        "area": 12.0,
+        "storey_levels": [
+          3.0
+        ],
+        "segments": [
+          {
+            "storey_index": 3,
+            "segment_position": 1
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          17.5,
+          2.0,
+          3.0
+        ],
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 270.0,
+        "extent": {
+          "start": [
+            17.5,
+            2.0
+          ],
+          "end": [
+            17.5,
+            -2.0
+          ]
+        },
+        "length": 4.0,
+        "height": 3.0,
+        "area": 12.0,
+        "storey_levels": [
+          3.0
+        ],
+        "segments": [
+          {
+            "storey_index": 3,
+            "segment_position": 11
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2Og5$70yb1DxR1TY1w8bzN",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          -1.0,
+          1.0,
+          9.0
+        ],
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "azimuth": 180.0,
+        "extent": {
+          "start": [
+            -1.0,
+            1.0
+          ],
+          "end": [
+            43.0,
+            1.0
+          ]
+        },
+        "length": 44.0,
+        "height": 3.049,
+        "area": 134.17,
+        "storey_levels": [
+          9.0
+        ],
+        "segments": [
+          {
+            "storey_index": 5,
+            "segment_position": 0
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      },
+      {
+        "origin": [
+          43.0,
+          1.0,
+          9.0
+        ],
+        "direction": [
+          0.0,
+          1.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 90.0,
+        "extent": {
+          "start": [
+            43.0,
+            1.0
+          ],
+          "end": [
+            43.0,
+            15.0
+          ]
+        },
+        "length": 14.0,
+        "height": 3.049,
+        "area": 42.69,
+        "storey_levels": [
+          9.0
+        ],
+        "segments": [
+          {
+            "storey_index": 5,
+            "segment_position": 1
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      },
+      {
+        "origin": [
+          43.0,
+          15.0,
+          9.0
+        ],
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "azimuth": 0.0,
+        "extent": {
+          "start": [
+            43.0,
+            15.0
+          ],
+          "end": [
+            -1.0,
+            15.0
+          ]
+        },
+        "length": 36.0,
+        "height": 3.049,
+        "area": 109.78,
+        "storey_levels": [
+          9.0
+        ],
+        "segments": [
+          {
+            "storey_index": 5,
+            "segment_position": 2
+          },
+          {
+            "storey_index": 5,
+            "segment_position": 6
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      },
+      {
+        "origin": [
+          25.0,
+          15.0,
+          9.0
+        ],
+        "direction": [
+          0.0,
+          1.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 90.0,
+        "extent": {
+          "start": [
+            25.0,
+            15.0
+          ],
+          "end": [
+            25.0,
+            17.0
+          ]
+        },
+        "length": 2.0,
+        "height": 3.049,
+        "area": 6.1,
+        "storey_levels": [
+          9.0
+        ],
+        "segments": [
+          {
+            "storey_index": 5,
+            "segment_position": 3
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      },
+      {
+        "origin": [
+          25.0,
+          17.0,
+          9.0
+        ],
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "azimuth": 0.0,
+        "extent": {
+          "start": [
+            25.0,
+            17.0
+          ],
+          "end": [
+            17.0,
+            17.0
+          ]
+        },
+        "length": 8.0,
+        "height": 3.049,
+        "area": 24.39,
+        "storey_levels": [
+          9.0
+        ],
+        "segments": [
+          {
+            "storey_index": 5,
+            "segment_position": 4
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      },
+      {
+        "origin": [
+          17.0,
+          17.0,
+          9.0
+        ],
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 270.0,
+        "extent": {
+          "start": [
+            17.0,
+            17.0
+          ],
+          "end": [
+            17.0,
+            15.0
+          ]
+        },
+        "length": 2.0,
+        "height": 3.049,
+        "area": 6.1,
+        "storey_levels": [
+          9.0
+        ],
+        "segments": [
+          {
+            "storey_index": 5,
+            "segment_position": 5
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      },
+      {
+        "origin": [
+          -1.0,
+          15.0,
+          9.0
+        ],
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 270.0,
+        "extent": {
+          "start": [
+            -1.0,
+            15.0
+          ],
+          "end": [
+            -1.0,
+            1.0
+          ]
+        },
+        "length": 14.0,
+        "height": 3.049,
+        "area": 42.69,
+        "storey_levels": [
+          9.0
+        ],
+        "segments": [
+          {
+            "storey_index": 5,
+            "segment_position": 7
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "2qBBp57vj5yguk4qD5Rp6P",
+          "0hEXM06OrA5gv_ZOu0dPhm",
+          "0NhW4VLIbBiuXKiyGrq3kz",
+          "0_6U2wqx5EygCAIw2ocirl",
+          "0UobTn5dzETeVPsaqJjGpw",
+          "3Kn4W2ZqD4K8KzX7iS3xhj",
+          "3x663a8XD65viEHNLVdTxd",
+          "09JX$lRj14w8LMwtAomZqY",
+          "2s4YT_DyvEIwBQu$XLcqVB",
+          "1mNoyQNRjFqALu0EZLqVjE",
+          "0y2gVbrHLBEQOsZrBF1Kyc",
+          "2xTaNf8DzFMfTdt$AJsD2d",
+          "2sqOrgHH1BIwrN$KcJhc_B",
+          "0LG1dnAtn4qQamxBPgaWX7",
+          "1GL3Bl4yrCY9XKlcdMQiXb",
+          "1sX1eJEdn4tx6WnOEIL8As",
+          "03TjDzhOTFX9jbLMrZ04Ko",
+          "2j5_0TlNP02vq$h$fhXZI2",
+          "1m13_kW2X8DhPK7Uom15kV",
+          "01Q5XSApT1A8MVwFMrw27s",
+          "3qT9lE$bTCQB_T41jFK_q6",
+          "01DPZ9SBn5r9Sivd0bV8Ar",
+          "1dzyWEOh99jRUBVYP$exmF"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      }
+    ]
   },
   "storeys": [
     {
@@ -330,6 +1714,45 @@
           "confidence": "high"
         }
       },
+      "facade": {
+        "total_length": {
+          "value": 112.0,
+          "unit": "m",
+          "method": "sum of the lengths of this storey's façade segments",
+          "evidence": [
+            "2WnDGvXIP14xQJyJ3RQPXx",
+            "2oOoWKmmfChQTLCBzuB3$b",
+            "1dzyWEOh99jRUBVYP$exmF",
+            "1LnXM52pj1uP_ZpDnRRCRj",
+            "0gf4zLSNHARQiAvK3qkBDz",
+            "2zm79Baqz7hvGifG6oryf9",
+            "2E10mbuJn7xfIy4jOWJKPm",
+            "1ZkrmZCfvDUe2ucUcWc7PF",
+            "2UZhzWc8v0fA0sfv__WgLn",
+            "1aejkGBNz2FuRzjxv1SLrw"
+          ],
+          "confidence": "medium"
+        },
+        "total_opening_area": {
+          "value": 302.4,
+          "unit": "m2",
+          "method": "sum of the opening areas (length x clear height) of this storey's façade segments",
+          "evidence": [
+            "2WnDGvXIP14xQJyJ3RQPXx",
+            "2oOoWKmmfChQTLCBzuB3$b",
+            "1dzyWEOh99jRUBVYP$exmF",
+            "1LnXM52pj1uP_ZpDnRRCRj",
+            "0gf4zLSNHARQiAvK3qkBDz",
+            "2zm79Baqz7hvGifG6oryf9",
+            "2E10mbuJn7xfIy4jOWJKPm",
+            "1ZkrmZCfvDUe2ucUcWc7PF",
+            "2UZhzWc8v0fA0sfv__WgLn",
+            "1aejkGBNz2FuRzjxv1SLrw",
+            "3QoJ6BxnbEJAsAxl5gQcR_"
+          ],
+          "confidence": "medium"
+        }
+      },
       "facade_segments": [
         {
           "start": [
@@ -367,6 +1790,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 42.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 113.4,
+            "slab_top": -3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2WnDGvXIP14xQJyJ3RQPXx",
+              "3QoJ6BxnbEJAsAxl5gQcR_"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -407,6 +1843,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 12.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 32.4,
+            "slab_top": -3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2WnDGvXIP14xQJyJ3RQPXx",
+              "3QoJ6BxnbEJAsAxl5gQcR_"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -447,6 +1896,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": -3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2WnDGvXIP14xQJyJ3RQPXx",
+              "3QoJ6BxnbEJAsAxl5gQcR_"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -487,6 +1949,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 2.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 5.4,
+            "slab_top": -3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2WnDGvXIP14xQJyJ3RQPXx",
+              "3QoJ6BxnbEJAsAxl5gQcR_"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -527,6 +2002,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 6.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 16.2,
+            "slab_top": -3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2WnDGvXIP14xQJyJ3RQPXx",
+              "3QoJ6BxnbEJAsAxl5gQcR_"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -567,6 +2055,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 2.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 5.4,
+            "slab_top": -3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2WnDGvXIP14xQJyJ3RQPXx",
+              "3QoJ6BxnbEJAsAxl5gQcR_"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -607,6 +2108,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": -3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2WnDGvXIP14xQJyJ3RQPXx",
+              "3QoJ6BxnbEJAsAxl5gQcR_"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -647,6 +2161,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 12.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 32.4,
+            "slab_top": -3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2WnDGvXIP14xQJyJ3RQPXx",
+              "3QoJ6BxnbEJAsAxl5gQcR_"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -794,6 +2321,51 @@
           "confidence": "high"
         }
       },
+      "facade": {
+        "total_length": {
+          "value": 119.0,
+          "unit": "m",
+          "method": "sum of the lengths of this storey's façade segments",
+          "evidence": [
+            "3QoJ6BxnbEJAsAxl5gQcR_",
+            "1dzyWEOh99jRUBVYP$exmF",
+            "054SZ4_9H5tRVfRLsmTmFu",
+            "01Hsj8Zoj47f3xDgoQzQH_",
+            "1urUcYP71DIf1u38ogU1RV",
+            "2LES77BC56KQ3R7uNhrxe2",
+            "1QjkZhkJHDXvqiuYRJXgHb",
+            "1wk9c1dpX2_PJQtcSI9FcM",
+            "09MDBnUZP8hhAAplbz1Q$1",
+            "1r7dVjs_50zw9skBo0gwIq",
+            "2M$VFKOm95iv8NI96wAPul",
+            "3nHMcJ8q56uR8twwvBap_b",
+            "0tNy_iP2b0Ge3YC49v0CwY"
+          ],
+          "confidence": "medium"
+        },
+        "total_opening_area": {
+          "value": 321.3,
+          "unit": "m2",
+          "method": "sum of the opening areas (length x clear height) of this storey's façade segments",
+          "evidence": [
+            "3QoJ6BxnbEJAsAxl5gQcR_",
+            "1dzyWEOh99jRUBVYP$exmF",
+            "054SZ4_9H5tRVfRLsmTmFu",
+            "01Hsj8Zoj47f3xDgoQzQH_",
+            "1urUcYP71DIf1u38ogU1RV",
+            "2LES77BC56KQ3R7uNhrxe2",
+            "1QjkZhkJHDXvqiuYRJXgHb",
+            "1wk9c1dpX2_PJQtcSI9FcM",
+            "09MDBnUZP8hhAAplbz1Q$1",
+            "1r7dVjs_50zw9skBo0gwIq",
+            "2M$VFKOm95iv8NI96wAPul",
+            "3nHMcJ8q56uR8twwvBap_b",
+            "0tNy_iP2b0Ge3YC49v0CwY",
+            "2Og5$70yb1DxR1TY1w8bzN"
+          ],
+          "confidence": "medium"
+        }
+      },
       "facade_segments": [
         {
           "start": [
@@ -828,6 +2400,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 6.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 16.2,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "high"
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -868,6 +2453,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 3.5,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 9.45,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -908,6 +2506,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -948,6 +2559,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 12.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 32.4,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -988,6 +2612,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1028,6 +2665,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 2.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 5.4,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1068,6 +2718,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 6.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 16.2,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1108,6 +2771,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 2.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 5.4,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1148,6 +2824,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1188,6 +2877,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 12.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 32.4,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1228,6 +2930,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1268,6 +2983,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 3.5,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 9.45,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3QoJ6BxnbEJAsAxl5gQcR_",
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1462,6 +3190,40 @@
           "confidence": "high"
         }
       },
+      "facade": {
+        "total_length": {
+          "value": 120.0,
+          "unit": "m",
+          "method": "sum of the lengths of this storey's façade segments",
+          "evidence": [
+            "2Og5$70yb1DxR1TY1w8bzN",
+            "1dzyWEOh99jRUBVYP$exmF",
+            "3qMdsXfXrAvuL60mUR_8Vj",
+            "3BIJVubgnERQcs0rJzA8XO",
+            "2$oqR_D2H8qOOk0Dye6UwH",
+            "1zxqAr$Mf44Qt0StYZlpmU",
+            "0_SIhNEQD0EBlBOnMVz61A",
+            "3EYxooj415QgvrtcQsy2Kh",
+            "3QrI2pmPL8WPedMr4WdGPA"
+          ],
+          "confidence": "medium"
+        },
+        "total_opening_area": {
+          "value": null,
+          "reason": "the clear height of 1 of 12 segments is null, so no total is given",
+          "evidence": [
+            "2Og5$70yb1DxR1TY1w8bzN",
+            "1dzyWEOh99jRUBVYP$exmF",
+            "3qMdsXfXrAvuL60mUR_8Vj",
+            "3BIJVubgnERQcs0rJzA8XO",
+            "2$oqR_D2H8qOOk0Dye6UwH",
+            "1zxqAr$Mf44Qt0StYZlpmU",
+            "0_SIhNEQD0EBlBOnMVz61A",
+            "3EYxooj415QgvrtcQsy2Kh",
+            "3QrI2pmPL8WPedMr4WdGPA"
+          ]
+        }
+      },
       "facade_segments": [
         {
           "start": [
@@ -1496,6 +3258,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 7.0,
+            "clear_height": null,
+            "floor_to_floor": 3.0,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -1533,6 +3311,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 4.0,
+            "clear_height": 5.779,
+            "floor_to_floor": 3.0,
+            "area": 23.12,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3qT9lE$bTCQB_T41jFK_q6"
+            ],
+            "confidence": "medium",
+            "warnings": [
+              "2 of 3 sample points have nothing above; the others decide"
+            ]
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -1570,6 +3364,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 17.5,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 47.25,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "high"
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -1610,6 +3417,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 12.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 32.4,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1650,6 +3470,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1690,6 +3523,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 2.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 5.4,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1730,6 +3576,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 6.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 16.2,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1770,6 +3629,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 2.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 5.4,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1810,6 +3682,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1850,6 +3735,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 12.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 32.4,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1887,6 +3785,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 17.5,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 47.25,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3EtzNx_Z1BD9$bnmCd_7Ak"
+            ],
+            "confidence": "high"
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -1924,6 +3835,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 4.0,
+            "clear_height": 5.779,
+            "floor_to_floor": 3.0,
+            "area": 23.12,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2Og5$70yb1DxR1TY1w8bzN",
+              "3x663a8XD65viEHNLVdTxd"
+            ],
+            "confidence": "medium",
+            "warnings": [
+              "2 of 3 sample points have nothing above; the others decide"
+            ]
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -2055,6 +3982,45 @@
           "confidence": "high"
         }
       },
+      "facade": {
+        "total_length": {
+          "value": 112.0,
+          "unit": "m",
+          "method": "sum of the lengths of this storey's façade segments",
+          "evidence": [
+            "3EtzNx_Z1BD9$bnmCd_7Ak",
+            "2V1MCFZRf1GA2ZyRufjYwX",
+            "1dzyWEOh99jRUBVYP$exmF",
+            "0FQY4AQwf2dup5RArZ6ZOG",
+            "1gOmYslDr1suTYoJuY1bx$",
+            "2$nPiau5D04f53gf5UX3yP",
+            "2MLUym1055WAf4WdQSNnJQ",
+            "0$JKvhGY93_fJkUQk3tc0K",
+            "0aqwE82KP5aAe5kL$$RBxu",
+            "0YVYnJBGbDKQ0RN26IQ7HI"
+          ],
+          "confidence": "medium"
+        },
+        "total_opening_area": {
+          "value": 302.4,
+          "unit": "m2",
+          "method": "sum of the opening areas (length x clear height) of this storey's façade segments",
+          "evidence": [
+            "3EtzNx_Z1BD9$bnmCd_7Ak",
+            "2V1MCFZRf1GA2ZyRufjYwX",
+            "1dzyWEOh99jRUBVYP$exmF",
+            "0FQY4AQwf2dup5RArZ6ZOG",
+            "1gOmYslDr1suTYoJuY1bx$",
+            "2$nPiau5D04f53gf5UX3yP",
+            "2MLUym1055WAf4WdQSNnJQ",
+            "0$JKvhGY93_fJkUQk3tc0K",
+            "0aqwE82KP5aAe5kL$$RBxu",
+            "0YVYnJBGbDKQ0RN26IQ7HI",
+            "2qBBp57vj5yguk4qD5Rp6P"
+          ],
+          "confidence": "medium"
+        }
+      },
       "facade_segments": [
         {
           "start": [
@@ -2092,6 +4058,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 42.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 113.4,
+            "slab_top": 6.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3EtzNx_Z1BD9$bnmCd_7Ak",
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2132,6 +4111,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 12.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 32.4,
+            "slab_top": 6.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3EtzNx_Z1BD9$bnmCd_7Ak",
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2172,6 +4164,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": 6.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3EtzNx_Z1BD9$bnmCd_7Ak",
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2212,6 +4217,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 2.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 5.4,
+            "slab_top": 6.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3EtzNx_Z1BD9$bnmCd_7Ak",
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2252,6 +4270,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 6.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 16.2,
+            "slab_top": 6.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3EtzNx_Z1BD9$bnmCd_7Ak",
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2292,6 +4323,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 2.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 5.4,
+            "slab_top": 6.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3EtzNx_Z1BD9$bnmCd_7Ak",
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2332,6 +4376,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 18.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 48.6,
+            "slab_top": 6.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3EtzNx_Z1BD9$bnmCd_7Ak",
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2372,6 +4429,19 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "medium",
+          "opening": {
+            "length": 12.0,
+            "clear_height": 2.7,
+            "floor_to_floor": 3.0,
+            "area": 32.4,
+            "slab_top": 6.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3EtzNx_Z1BD9$bnmCd_7Ak",
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "medium"
+          },
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2650,6 +4720,68 @@
           "confidence": "high"
         }
       },
+      "facade": {
+        "total_length": {
+          "value": 120.0,
+          "unit": "m",
+          "method": "sum of the lengths of this storey's façade segments",
+          "evidence": [
+            "2qBBp57vj5yguk4qD5Rp6P",
+            "0hEXM06OrA5gv_ZOu0dPhm",
+            "0NhW4VLIbBiuXKiyGrq3kz",
+            "0_6U2wqx5EygCAIw2ocirl",
+            "0UobTn5dzETeVPsaqJjGpw",
+            "3Kn4W2ZqD4K8KzX7iS3xhj",
+            "3x663a8XD65viEHNLVdTxd",
+            "09JX$lRj14w8LMwtAomZqY",
+            "2s4YT_DyvEIwBQu$XLcqVB",
+            "1mNoyQNRjFqALu0EZLqVjE",
+            "0y2gVbrHLBEQOsZrBF1Kyc",
+            "2xTaNf8DzFMfTdt$AJsD2d",
+            "2sqOrgHH1BIwrN$KcJhc_B",
+            "0LG1dnAtn4qQamxBPgaWX7",
+            "1GL3Bl4yrCY9XKlcdMQiXb",
+            "1sX1eJEdn4tx6WnOEIL8As",
+            "03TjDzhOTFX9jbLMrZ04Ko",
+            "2j5_0TlNP02vq$h$fhXZI2",
+            "1m13_kW2X8DhPK7Uom15kV",
+            "01Q5XSApT1A8MVwFMrw27s",
+            "3qT9lE$bTCQB_T41jFK_q6",
+            "01DPZ9SBn5r9Sivd0bV8Ar",
+            "1dzyWEOh99jRUBVYP$exmF"
+          ],
+          "confidence": "high"
+        },
+        "total_opening_area": {
+          "value": null,
+          "reason": "the clear height of 8 of 8 segments is null, so no total is given",
+          "evidence": [
+            "2qBBp57vj5yguk4qD5Rp6P",
+            "0hEXM06OrA5gv_ZOu0dPhm",
+            "0NhW4VLIbBiuXKiyGrq3kz",
+            "0_6U2wqx5EygCAIw2ocirl",
+            "0UobTn5dzETeVPsaqJjGpw",
+            "3Kn4W2ZqD4K8KzX7iS3xhj",
+            "3x663a8XD65viEHNLVdTxd",
+            "09JX$lRj14w8LMwtAomZqY",
+            "2s4YT_DyvEIwBQu$XLcqVB",
+            "1mNoyQNRjFqALu0EZLqVjE",
+            "0y2gVbrHLBEQOsZrBF1Kyc",
+            "2xTaNf8DzFMfTdt$AJsD2d",
+            "2sqOrgHH1BIwrN$KcJhc_B",
+            "0LG1dnAtn4qQamxBPgaWX7",
+            "1GL3Bl4yrCY9XKlcdMQiXb",
+            "1sX1eJEdn4tx6WnOEIL8As",
+            "03TjDzhOTFX9jbLMrZ04Ko",
+            "2j5_0TlNP02vq$h$fhXZI2",
+            "1m13_kW2X8DhPK7Uom15kV",
+            "01Q5XSApT1A8MVwFMrw27s",
+            "3qT9lE$bTCQB_T41jFK_q6",
+            "01DPZ9SBn5r9Sivd0bV8Ar",
+            "1dzyWEOh99jRUBVYP$exmF"
+          ]
+        }
+      },
       "facade_segments": [
         {
           "start": [
@@ -2705,6 +4837,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 44.0,
+            "clear_height": null,
+            "floor_to_floor": 3.049,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -2763,6 +4911,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 14.0,
+            "clear_height": null,
+            "floor_to_floor": 3.049,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -2821,6 +4985,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 18.0,
+            "clear_height": null,
+            "floor_to_floor": 3.049,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -2879,6 +5059,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 2.0,
+            "clear_height": null,
+            "floor_to_floor": 3.049,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -2937,6 +5133,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 8.0,
+            "clear_height": null,
+            "floor_to_floor": 3.049,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -2995,6 +5207,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 2.0,
+            "clear_height": null,
+            "floor_to_floor": 3.049,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -3053,6 +5281,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 18.0,
+            "clear_height": null,
+            "floor_to_floor": 3.049,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -3111,6 +5355,22 @@
             "1dzyWEOh99jRUBVYP$exmF"
           ],
           "confidence": "high",
+          "opening": {
+            "length": 14.0,
+            "clear_height": null,
+            "floor_to_floor": 3.049,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "2qBBp57vj5yguk4qD5Rp6P"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }

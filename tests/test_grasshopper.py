@@ -39,7 +39,8 @@ def test_component_script_is_short_and_has_the_specified_inputs_and_outputs():
     tree = ast.parse(text)
     assigned = {t.id for n in ast.walk(tree) if isinstance(n, ast.Assign) for t in n.targets
                 if isinstance(t, ast.Name)}
-    assert {"outlines", "facades", "panels", "columns", "north", "info"} <= assigned
+    assert {"outlines", "facades", "panels", "columns", "north", "info", "planes", "plane_lines",
+            "plane_panels"} <= assigned
 
 
 def test_load_from_text_and_from_file(tmp_path):
@@ -107,9 +108,30 @@ def test_info_lines():
 def test_export_3dm_layers_and_objects(tmp_path):
     out = tmp_path / "s2.3dm"
     counts = write_3dm(doc(), out, module=1.5)
-    assert counts == {"Outlines": 4, "Facades": 16, "Panels": 4 * 48, "Columns": 36, "North": 1}
+    assert counts == {"Outlines": 4, "Facades": 16, "Panels": 4 * 48, "Facade planes": 4, "Plane lines": 22,
+                      "Plane panels": 192, "Columns": 36, "North": 1}
     m = rhino3dm.File3dm.Read(str(out))
     names = sorted(m.Layers[i].Name for i in range(len(m.Layers)))
-    assert names == sorted(["Outlines", "Facades", "Panels 1.5 m", "Columns", "North", "Info"])
-    assert len(m.Objects) == 4 + 16 + 192 + 36 + 1 + 2
+    assert names == sorted(["Outlines", "Facades", "Panels 1.5 m", "Columns", "North", "Info", "Facade planes",
+                            "Plane lines", "Plane panels 1.5 m"])
+    assert len(m.Objects) == 4 + 16 + 192 + 4 + 22 + 192 + 36 + 1 + 2
     assert m.Settings.ModelUnitSystem == rhino3dm.UnitSystem.Meters
+
+
+def test_plane_surfaces_lines_and_panels_s2():
+    d = doc()
+    surf = core.plane_surfaces(d)
+    assert len(surf) == 4
+    assert surf[0] == [(0.0, 0.0, 0.0), (24.0, 0.0, 0.0), (24.0, 0.0, 13.2), (0.0, 0.0, 13.2)]
+    lines = core.plane_lines(d)
+    assert len(lines) == 4 * 4 + 3 + 3  # storey lines on four planes, column axes on the two long planes
+    assert len(core.plane_panels(d, 1.5)) == 192
+
+
+def test_plane_panels_share_one_grid_across_storeys():
+    d = doc("S4_setback")
+    south = [r for r in core.plane_panels(d, 1.5) if abs(r[0][1]) < 1e-9 and abs(r[1][1]) < 1e-9]
+    upper = sorted({(round(r[0][0], 6), round(r[1][0], 6)) for r in south if r[0][2] > 13.0})
+    lower = sorted({(round(r[0][0], 6), round(r[1][0], 6)) for r in south if r[0][2] < 1.0})
+    assert upper[0] == (4.0, 4.5)  # the set-back storeys start at x = 4 with a part panel
+    assert set(upper[1:]) <= set(lower)  # then follow the joints of the storeys below

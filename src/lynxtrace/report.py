@@ -136,7 +136,26 @@ def render(doc: dict) -> str:
          _vo_row("true north" + (" (assumed)" if tn.get("assumed") else ""), tn),
          _vo_row("latitude", site["latitude"], 7), _vo_row("longitude", site["longitude"], 7),
          _vo_row("site elevation", site["elevation"]), _vo_row("map conversion (grid north)", site["map_conversion"]),
+         _vo_row("open façade: total length", b["open_facade"]["total_length"]),
+         _vo_row("open façade: total area", b["open_facade"]["total_area"], 2),
          "</table></div>"]
+    pls = b.get("facade_planes", [])
+    if pls:
+        h.append(f"<h2>Façade planes ({len(pls)})</h2><p class=muted>Segments of all storeys on one vertical plane. "
+                 "Length counts only where segments exist; area is the sum of segment length times floor height."
+                 "</p><div class=wrap><table><tr><th>#</th><th>From</th><th>To</th><th>Length m</th><th>Height m</th>"
+                 "<th>Area m²</th><th>Azimuth deg</th><th>Storey levels m</th><th>Columns along</th><th>Bays m</th>"
+                 "<th>Confidence</th></tr>")
+        for i, pl in enumerate(pls, start=1):
+            e = pl["extent"]
+            ncols = len(pl["columns_along"])
+            h.append(f"<tr><td>{i}</td><td>{_num(e['start'][0])}, {_num(e['start'][1])}</td><td>{_num(e['end'][0])}, "
+                     f"{_num(e['end'][1])}</td><td class=num>{_num(pl['length'])}</td><td class=num>"
+                     f"{_num(pl['height'])}</td><td class=num>{_num(pl['area'], 2)}</td><td class=num>"
+                     f"{_num(pl['azimuth'], 2)}</td><td>{_e(', '.join(f'{z:.3f}' for z in pl['storey_levels']))}</td>"
+                     f"<td class=num>{ncols}</td><td>{_e(', '.join(f'{x:.3f}' for x in pl.get('bays', [])))}</td>"
+                     f"<td>{_conf(pl['confidence'])}</td></tr>")
+        h.append("</table></div>")
     for st in doc["storeys"]:
         sl = st["slab"]
         h.append(f"<h2>Storey {st.get('index', '')}: {_e(st.get('name'))}</h2>")
@@ -145,21 +164,24 @@ def render(doc: dict) -> str:
         h += [_vo_row("elevation", st["elevation"]), _vo_row("floor to floor", st["floor_to_floor"]),
               _vo_row("slab area", sl["area"], 2), _vo_row("slab gross area", sl["gross_area"], 2),
               _vo_row("slab length", sl["length"]), _vo_row("slab width", sl["width"]),
-              _vo_row("slab thickness", sl["thickness"]), _vo_row("holes", sl["holes"])]
+              _vo_row("slab thickness", sl["thickness"]), _vo_row("holes", sl["holes"]),
+              _vo_row("façade total length", st["facade"]["total_length"]),
+              _vo_row("façade total opening area", st["facade"]["total_opening_area"], 2)]
         h.append("</table></div>")
         if (sl.get("outline") or {}).get("value"):
             h.append(_plan_svg(doc, st, frame))
         segs = st.get("facade_segments", [])
         if segs:
             h.append("<h3>Façade segments</h3><div class=wrap><table><tr><th>#</th><th>Start</th><th>End</th>"
-                     "<th>Length m</th><th>Height m</th><th>Azimuth deg</th><th>Wall coverage</th><th>Offset m</th>"
-                     "<th>Confidence</th></tr>")
+                     "<th>Length m</th><th>Floor height m</th><th>Clear height m</th><th>Opening area m²</th>"
+                     "<th>Azimuth deg</th><th>Wall coverage</th><th>Offset m</th><th>Confidence</th></tr>")
             for i, s in enumerate(segs, start=1):
                 off = _num(s["offset_slab_to_wall"]) if s["offset_slab_to_wall"] is not None else \
                     f"null <span class=muted>({_e((s.get('reasons') or {}).get('offset_slab_to_wall'))})</span>"
                 h.append(f"<tr><td>{i}</td><td>{_num(s['start'][0])}, {_num(s['start'][1])}</td><td>{_num(s['end'][0])}, "
                          f"{_num(s['end'][1])}</td><td class=num>{_num(s['length'])}</td><td class=num>"
-                         f"{_num(s['height'])}</td><td class=num>{_num(s['azimuth'], 2)}</td><td class=num>"
+                         f"{_num(s['height'])}</td><td class=num>{_num(s['opening']['clear_height'])}</td><td class=num>"
+                         f"{_num(s['opening']['area'], 2)}</td><td class=num>{_num(s['azimuth'], 2)}</td><td class=num>"
                          f"{s['wall_coverage']:.3f}</td><td class=num>{off}</td><td>{_conf(s['confidence'])}</td></tr>")
             h.append("</table></div>")
         cols = st.get("columns", [])

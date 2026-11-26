@@ -38,6 +38,9 @@ KIND = {  # parameter -> kind of comparison
     "slab.thickness": "length", "slab.holes.count": "count", "slab.holes.area": "area",
     "facade.segment": "segment", "facade.azimuth": "angle", "facade.height": "length",
     "facade.wall_coverage": "coverage", "facade.offset": "length",
+    "facade.opening_height": "length", "facade.total_length": "length", "facade.total_opening_area": "area",
+    "facade.plane": "plane", "facade.plane.length": "length",
+    "building.open_facade.total_length": "length", "building.open_facade.total_area": "area",
     "column": "position", "column.base_z": "length", "column.top_z": "length",
     "column.section.0": "length", "column.section.1": "length", "column.shape": "text",
     "column.spans_storeys": "count", "column.inclined.bottom": "point", "column.inclined.top": "point",
@@ -46,14 +49,25 @@ GROUP = {  # parameter prefix -> report group
     "building": "building", "project": "building", "site": "site", "storey": "storey", "slab": "slab",
     "facade": "facade", "column": "column",
 }
+SCALAR_FACADE = ("facade.total_length", "facade.total_opening_area")  # per storey, no coordinates
+PLANE_PARAMS = ("facade.plane", "facade.plane.length")
+
+
+def group_of(parameter: str) -> str:
+    if parameter in PLANE_PARAMS:
+        return "plane"
+    if parameter.startswith("building.open_facade"):
+        return "plane"
+    return GROUP[parameter.split(".")[0]]
 REQUIRED_SELF_DECLARED = [  # required values for the self-declared completeness (spec 10)
+    ("building", "open_facade", "total_length"), ("building", "open_facade", "total_area"),
     ("building", "height"), ("building", "storey_count"), ("building", "footprint", "length"),
     ("building", "footprint", "width"), ("building", "footprint", "rotation"), ("project", "true_north"),
     ("site", "latitude"), ("site", "longitude"), ("site", "elevation"),
 ]
 REQUIRED_PER_STOREY = [("elevation",), ("floor_to_floor",), ("slab", "outline"), ("slab", "area"),
                        ("slab", "gross_area"), ("slab", "length"), ("slab", "width"), ("slab", "thickness"),
-                       ("slab", "holes")]
+                       ("slab", "holes"), ("facade", "total_length"), ("facade", "total_opening_area")]
 
 
 @dataclass
@@ -105,6 +119,8 @@ def scalar_value(doc: dict, parameter: str, storey: str):
         return _vo(b.get("storey_count"))
     if parameter.startswith("building.footprint."):
         return _vo(_get(b, "footprint", parameter.split(".")[-1]))
+    if parameter.startswith("building.open_facade."):
+        return _vo(_get(b, "open_facade", parameter.split(".")[-1]))
     if parameter == "project.true_north.angle":
         v = _vo(_get(doc, "project", "true_north"))
         return None if v is None else north_angle(v)
@@ -120,6 +136,8 @@ def scalar_value(doc: dict, parameter: str, storey: str):
         return _vo(st.get("elevation"))
     if parameter == "storey.floor_to_floor":
         return _vo(st.get("floor_to_floor"))
+    if parameter in SCALAR_FACADE:
+        return _vo(_get(st, "facade", parameter.split(".")[-1]))
     sl = st.get("slab", {})
     if parameter in ("slab.area", "slab.gross_area", "slab.length", "slab.width", "slab.thickness"):
         return _vo(sl.get(parameter.split(".")[1]))
@@ -197,9 +215,13 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
     checks: list[Check] = []
     seg_rows: dict[str, dict[tuple, list]] = {}
     col_rows: dict[str, dict[tuple, list]] = {}
+    plane_rows: dict[tuple, list] = {}
     for r in rows:
         p = r["parameter"]
-        if p.startswith("facade."):
+        if p in PLANE_PARAMS:
+            plane_rows.setdefault(tuple(_f(r[k]) for k in ("x1", "y1", "x2", "y2")), []).append(r)
+            continue
+        if p.startswith("facade.") and p not in SCALAR_FACADE:
             seg_rows.setdefault(r["storey"], {}).setdefault(
                 tuple(_f(r[k]) for k in ("x1", "y1", "x2", "y2")), []).append(r)
             continue
@@ -208,7 +230,26 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
             continue
         checks.append(_check_scalar(doc, r, tolerance_scale))
 
-    unmatched = {"gt_segments": 0, "result_segments": 0, "gt_columns": 0, "result_columns": 0}
+    unmatched = {"gt_segments": 0, "result_segments": 0, "gt_columns": 0, "result_columns": 0, "gt_planes": 0,
+                 "result_planes": 0}
+    if plane_rows:
+        planes = doc.get("building", {}).get("facade_planes", [])
+        gpl = list(plane_rows.items())
+        mid = lambda e: ((e["start"][0] + e["end"][0]) / 2, (e["start"][1] + e["end"][1]) / 2)
+        m = _match(gpl, planes, lambda g: ((g[0][0] + g[0][2]) / 2, (g[0][1] + g[0][3]) / 2),
+                   lambda pl: mid(pl["extent"]))
+        for i, (key, grs) in enumerate(gpl):
+            pl = planes[m[i]] if i in m else None
+            for r in grs:
+                checks.append(_check_plane(r, key, pl, tolerance_scale))
+        unmatched["gt_planes"] = len(gpl) - len(m)
+        extra = [pl for j, pl in enumerate(planes) if j not in set(m.values())]
+        unmatched["result_planes"] = len(extra)
+        for pl in extra:
+            e = pl["extent"]
+            checks.append(Check("facade.plane", "", f"({e['start'][0]:.3f}, {e['start'][1]:.3f})-({e['end'][0]:.3f}, "
+                                f"{e['end'][1]:.3f})", None, pl["height"], None, "", False,
+                                "plane in the result has no ground-truth plane within 0.5 m"))
     storey_keys = sorted(set(seg_rows) | set(col_rows) | {str(s.get("index")) for s in doc.get("storeys", [])},
                          key=lambda s: int(s) if s.isdigit() else 0)
     for sk in storey_keys:
@@ -305,8 +346,31 @@ def _check_segment(r, key, seg, ts) -> Check:
                                f"length off by {d_len * 1000:.2f} mm")
         return Check(p, sk, k, exp, seg["length"], dev * 1000.0, "mm", ok, cause)
     act = {"facade.azimuth": seg.get("azimuth"), "facade.height": seg.get("height"),
-           "facade.wall_coverage": seg.get("wall_coverage"), "facade.offset": seg.get("offset_slab_to_wall")}[p]
+           "facade.wall_coverage": seg.get("wall_coverage"), "facade.offset": seg.get("offset_slab_to_wall"),
+           "facade.opening_height": (seg.get("opening") or {}).get("clear_height")}[p]
     return _judge(p, sk, k, KIND[p], exp, act, ts, L)
+
+
+def _check_plane(r, key, pl, ts) -> Check:
+    p = r["parameter"]
+    k = f"({key[0]:.3f}, {key[1]:.3f})-({key[2]:.3f}, {key[3]:.3f})"
+    exp = _expected(r)
+    if pl is None:
+        return Check(p, "", k, exp, None, None, "", False, "no result plane within 0.5 m of the midpoint")
+    if p == "facade.plane.length":
+        return _judge(p, "", k, "length", exp, pl.get("length"), ts)
+    # plane: the end points of the plan extent, and the height as value
+    e = pl["extent"]
+    d_pos = max(math.hypot(e["start"][0] - key[0], e["start"][1] - key[1]),
+                math.hypot(e["end"][0] - key[2], e["end"][1] - key[3]))
+    if pl.get("height") is None:
+        return Check(p, "", k, exp, None, d_pos * 1000.0, "mm", False, "the plane has no height (null)")
+    d_h = abs(pl["height"] - exp) if exp not in (None, "null") else 0.0
+    dev = max(d_pos, d_h)
+    ok = dev <= TOL_LENGTH * ts + EPS
+    cause = "" if ok else (f"extent end point off by {d_pos * 1000:.2f} mm" if d_pos >= d_h else
+                           f"height off by {d_h * 1000:.2f} mm")
+    return Check(p, "", k, exp, pl["height"], dev * 1000.0, "mm", ok, cause)
 
 
 def _check_column(r, key, col, ts) -> Check:

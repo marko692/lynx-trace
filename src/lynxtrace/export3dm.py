@@ -12,7 +12,9 @@ import rhino3dm
 
 CORE_PATH = Path(__file__).resolve().parents[2] / "grasshopper" / "core.py"
 LAYERS = [("Outlines", (0, 0, 0, 255)), ("Facades", (40, 110, 200, 255)), ("Panels", (120, 170, 230, 255)),
-          ("Columns", (200, 60, 40, 255)), ("North", (0, 150, 60, 255)), ("Info", (90, 90, 90, 255))]
+          ("Columns", (200, 60, 40, 255)), ("North", (0, 150, 60, 255)), ("Info", (90, 90, 90, 255)),
+          ("Facade planes", (70, 70, 160, 255)), ("Plane lines", (110, 110, 110, 255)),
+          ("Plane panels", (150, 190, 120, 255))]
 
 
 def load_core():
@@ -38,12 +40,18 @@ def write_3dm(doc: dict, path, module: float = 1.5) -> dict:
     idx = {}
     for name, colour in LAYERS:
         layer = rhino3dm.Layer()
-        layer.Name = name if name != "Panels" else f"Panels {module:g} m"
+        layer.Name = f"{name} {module:g} m" if name in ("Panels", "Plane panels") else name
         layer.Color = colour
         idx[name] = model.Layers.Add(layer)
     counts = {}
     for name, items in (("Outlines", core.outlines(doc)), ("Facades", core.facades(doc)),
                         ("Panels", core.panels(doc, module))):
+        for pts in items:
+            _polyline(model, pts, idx[name])
+        counts[name] = len(items)
+    for name, items in (("Facade planes", [r + [r[0]] for r in core.plane_surfaces(doc)]),
+                        ("Plane lines", [list(l) for l in core.plane_lines(doc)]),
+                        ("Plane panels", core.plane_panels(doc, module))):
         for pts in items:
             _polyline(model, pts, idx[name])
         counts[name] = len(items)

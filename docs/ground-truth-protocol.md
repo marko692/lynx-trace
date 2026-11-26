@@ -59,6 +59,13 @@ All lengths in metres, areas in square metres, angles in degrees.
 | `facade.segment` | One row per straight edge of the storey's slab outline. `x1,y1` start, `x2,y2` end, walking anticlockwise seen from above; `value` = its length. Ignore edges shorter than 2 cm. |
 | `facade.azimuth` | For the same edge: the compass bearing (0 to 360, clockwise from true north) of the direction pointing **out of** the building, square to the edge. |
 | `facade.height` | For the same edge: the storey's floor-to-floor height. |
+| `facade.opening_height` | For the same edge: the clear height of the opening, from the top of this storey's floor slab to the underside of the slab or roof above it, measured about 0.25 m inside the façade. |
+| `facade.total_length` | Per storey (`storey` column, no coordinates): the sum of the storey's façade segment lengths. |
+| `facade.total_opening_area` | Per storey: the sum over its segments of length times clear height. |
+| `facade.plane` | One row per façade plane: a vertical plane that holds the façade segments of one or more storeys (same direction, in line within 10 mm). `x1,y1` and `x2,y2` = the first and last point of the plane in plan, walking anticlockwise; `value` = its height, from the lowest floor-slab top on the plane to the highest slab top plus floor-to-floor height on it. Leave `storey` empty. |
+| `facade.plane.length` | Same coordinates as the plane row: the length along the plane that is covered by façade segments (gaps not counted). |
+| `building.open_facade.total_length` | The sum of the lengths of all façade planes. |
+| `building.open_facade.total_area` | The sum over all façade segments of length times floor-to-floor height. |
 | `column` | One row per column in the storey that contains it: `x1,y1` = centre of the column's plan footprint; leave `value` empty. A column that runs through several storeys is listed once, in the storey that contains it. |
 | `column.base_z`, `.top_z` | Lowest and highest point of the column. |
 | `column.section.0`, `.section.1` | The column's cross-section: larger side, then smaller side (for a round column: the diameter twice). |

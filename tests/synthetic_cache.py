@@ -24,7 +24,7 @@ def ground_truth(name: str):
 
 
 def group_of(parameter: str) -> str:
-    return evaluate.GROUP[parameter.split(".")[0]]
+    return evaluate.group_of(parameter)
 
 
 def checks_for(name: str, group: str):

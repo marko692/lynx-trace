@@ -49,6 +49,28 @@ def compare_documents(a: dict, b: dict) -> list[dict]:
     for k in ("latitude", "longitude"):
         _row(rows, f"site.{k}", "", _v(a["site"][k]), _v(b["site"][k]), "deg")
     _row(rows, "site.elevation", "", _v(a["site"]["elevation"]), _v(b["site"]["elevation"]), "m")
+    for k in ("total_length", "total_area"):
+        _row(rows, f"building.open_facade.{k}", "", _v(ba.get("open_facade", {}).get(k)),
+             _v(bb.get("open_facade", {}).get(k)), "m2" if k == "total_area" else "m")
+    pa, pb = ba.get("facade_planes", []), bb.get("facade_planes", [])
+    pmid = lambda pl: ((pl["extent"]["start"][0] + pl["extent"]["end"][0]) / 2,
+                       (pl["extent"]["start"][1] + pl["extent"]["end"][1]) / 2)
+    m = _match(pa, pb, pmid, pmid)
+    for ia, x in enumerate(pa):
+        pk = f"plane at ({pmid(x)[0]:.2f}, {pmid(x)[1]:.2f})"
+        if ia not in m:
+            rows.append({"parameter": "facade.plane", "key": pk, "a": round(x["length"], 3), "b": None, "diff": None,
+                         "unit": "m", "note": f"no plane in B within {MATCH_DIST} m"})
+            continue
+        y = pb[m[ia]]
+        _row(rows, "facade.plane.length", pk, x["length"], y["length"], "m")
+        _row(rows, "facade.plane.height", pk, x["height"], y["height"], "m")
+        _row(rows, "facade.plane.azimuth", pk, x["azimuth"], y["azimuth"], "deg", "angle")
+    for jb, y in enumerate(pb):
+        if jb not in m.values():
+            rows.append({"parameter": "facade.plane", "key": f"plane at ({pmid(y)[0]:.2f}, {pmid(y)[1]:.2f})",
+                         "a": None, "b": round(y["length"], 3), "diff": None, "unit": "m",
+                         "note": f"no plane in A within {MATCH_DIST} m"})
 
     sa, sb = a["storeys"], b["storeys"]
     if len(sa) != len(sb):
@@ -66,6 +88,9 @@ def compare_documents(a: dict, b: dict) -> list[dict]:
         _row(rows, "storey.floor_to_floor", key, _v(x["floor_to_floor"]), _v(y["floor_to_floor"]), "m")
         for k in ("area", "gross_area", "length", "width", "thickness"):
             _row(rows, f"slab.{k}", key, _v(x["slab"][k]), _v(y["slab"][k]), "m2" if "area" in k else "m")
+        for k in ("total_length", "total_opening_area"):
+            _row(rows, f"facade.{k}", key, _v(x.get("facade", {}).get(k)), _v(y.get("facade", {}).get(k)),
+                 "m2" if "area" in k else "m")
         segs_a, segs_b = x["facade_segments"], y["facade_segments"]
         mid = lambda s: ((s["start"][0] + s["end"][0]) / 2, (s["start"][1] + s["end"][1]) / 2)
         m = _match(segs_a, segs_b, mid, mid)
@@ -80,6 +105,8 @@ def compare_documents(a: dict, b: dict) -> list[dict]:
             _row(rows, "facade.azimuth", sk, sa_["azimuth"], sb_["azimuth"], "deg", "angle")
             _row(rows, "facade.wall_coverage", sk, sa_["wall_coverage"], sb_["wall_coverage"], "")
             _row(rows, "facade.offset", sk, sa_["offset_slab_to_wall"], sb_["offset_slab_to_wall"], "m")
+            _row(rows, "facade.opening_height", sk, (sa_.get("opening") or {}).get("clear_height"),
+                 (sb_.get("opening") or {}).get("clear_height"), "m")
         for jb, sb_ in enumerate(segs_b):
             if jb not in m.values():
                 rows.append({"parameter": "facade.segment", "key": f"{key} segment at ({mid(sb_)[0]:.2f}, "
