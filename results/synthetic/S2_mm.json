@@ -1,0 +1,2043 @@
+{
+  "schema": "lynxtrace/0.1",
+  "source": {
+    "file": "S2_mm.ifc",
+    "sha256": "2b16e0af80875728c3bf27e178d1276c8b202e56dae3c905d26a5a6d766c46ed",
+    "bytes": 43401,
+    "ifc_schema": "IFC4",
+    "application": "header: LYNX TRACE fixture generator 0.1; IfcApplication: LYNX TRACE fixture generator 0.1; preprocessor: IfcOpenShell 0.9.0.post1",
+    "application_details": {
+      "header_originating_system": "LYNX TRACE fixture generator 0.1",
+      "header_preprocessor_version": "IfcOpenShell 0.9.0.post1",
+      "ifc_applications": [
+        {
+          "full_name": "LYNX TRACE fixture generator",
+          "version": "0.1",
+          "identifier": "lynxtrace-fixtures",
+          "developer": "Lynxcraft d.o.o."
+        }
+      ]
+    }
+  },
+  "project": {
+    "name": "S2_mm",
+    "global_id": "3dvRhIIlvJ_uUbYgvxM$ip",
+    "true_north": {
+      "value": [
+        0.0,
+        1.0
+      ],
+      "unit": "1",
+      "method": "TrueNorth of the main 3D geometric representation context, normalised",
+      "evidence": [
+        "3dvRhIIlvJ_uUbYgvxM$ip"
+      ],
+      "confidence": "high",
+      "path": "IfcProject.RepresentationContexts[0].TrueNorth",
+      "assumed": false
+    }
+  },
+  "site": {
+    "global_id": "2BBmyf9TzQNxOn1DMtK7jG",
+    "latitude": {
+      "value": 46.0569,
+      "unit": "deg",
+      "method": "IfcSite.RefLatitude (compound degrees, minutes, seconds, millionths) to decimal degrees",
+      "evidence": [
+        "2BBmyf9TzQNxOn1DMtK7jG"
+      ],
+      "confidence": "high"
+    },
+    "longitude": {
+      "value": 14.5058,
+      "unit": "deg",
+      "method": "IfcSite.RefLongitude (compound) to decimal degrees",
+      "evidence": [
+        "2BBmyf9TzQNxOn1DMtK7jG"
+      ],
+      "confidence": "high"
+    },
+    "elevation": {
+      "value": 295.0,
+      "unit": "m",
+      "method": "IfcSite.RefElevation times the project length unit",
+      "evidence": [
+        "2BBmyf9TzQNxOn1DMtK7jG"
+      ],
+      "confidence": "high"
+    },
+    "map_conversion": {
+      "value": {
+        "eastings": 462000.0,
+        "northings": 101000.0,
+        "orthogonal_height": 295.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "crs": "EPSG:3794",
+        "source": "IfcMapConversion on the main context; lengths in IfcProjectedCRS.MapUnit"
+      },
+      "unit": "m",
+      "method": "map conversion as written in the file. rotation = atan2(XAxisOrdinate, XAxisAbscissa), anticlockwise, degrees: this is grid north, not true north",
+      "evidence": [
+        "3dvRhIIlvJ_uUbYgvxM$ip"
+      ],
+      "confidence": "high",
+      "path": "IfcMapConversion(#29)"
+    }
+  },
+  "building": {
+    "global_id": "2uF$0qM3vTKhX_TtETqbA8",
+    "height": {
+      "value": 13.2,
+      "unit": "m",
+      "method": "Z_top minus Z_base. Z_top: highest Z of the geometry of all IfcSlab and IfcRoof elements (IfcRoof). Z_base: top Z of the lowest IfcSlab of type FLOOR or BASESLAB",
+      "evidence": [
+        "08nCeJsAHQA9dnrkYb2ysu",
+        "2A5Czw1HrM1hHg1YpdPLfR"
+      ],
+      "confidence": "high"
+    },
+    "storey_count": {
+      "value": 4,
+      "unit": "1",
+      "method": "number of IfcBuildingStorey entities that contain at least one IfcSlab other than LANDING",
+      "evidence": [
+        "1Tl_yGoZLQ$QhyKJwXqUTk",
+        "05y7i3bA5Jhu8CpUS7XMlO",
+        "3sUoe3mV9O2Qo6yyheELyO",
+        "337zfaHfnSqPRXVxxhCEHa"
+      ],
+      "confidence": "high"
+    },
+    "footprint": {
+      "length": {
+        "value": 24.0,
+        "unit": "m",
+        "method": "long side of the minimum rotated rectangle of the union of all storey slab outlines",
+        "evidence": [
+          "2A5Czw1HrM1hHg1YpdPLfR",
+          "2bIAayaQPGyAlh6LY2DZmu",
+          "0KNvD0rELS6O9eoBB8f3Im",
+          "2WPGo0_1DPAOtK5pY9mnls"
+        ],
+        "confidence": "high"
+      },
+      "width": {
+        "value": 12.0,
+        "unit": "m",
+        "method": "short side of the minimum rotated rectangle of the union of all storey slab outlines",
+        "evidence": [
+          "2A5Czw1HrM1hHg1YpdPLfR",
+          "2bIAayaQPGyAlh6LY2DZmu",
+          "0KNvD0rELS6O9eoBB8f3Im",
+          "2WPGo0_1DPAOtK5pY9mnls"
+        ],
+        "confidence": "high"
+      },
+      "rotation": {
+        "value": 90.0,
+        "unit": "deg",
+        "method": "azimuth of the long axis of the minimum rotated rectangle of the union of all storey slab outlines, clockwise from true north, in [0, 180)",
+        "evidence": [
+          "2A5Czw1HrM1hHg1YpdPLfR",
+          "2bIAayaQPGyAlh6LY2DZmu",
+          "0KNvD0rELS6O9eoBB8f3Im",
+          "2WPGo0_1DPAOtK5pY9mnls",
+          "3dvRhIIlvJ_uUbYgvxM$ip"
+        ],
+        "confidence": "high"
+      }
+    }
+  },
+  "storeys": [
+    {
+      "index": 1,
+      "name": "Level 1",
+      "global_id": "1Tl_yGoZLQ$QhyKJwXqUTk",
+      "elevation": {
+        "value": 0.0,
+        "unit": "m",
+        "method": "IfcBuildingStorey.Elevation times the project length unit",
+        "evidence": [
+          "1Tl_yGoZLQ$QhyKJwXqUTk"
+        ],
+        "confidence": "high"
+      },
+      "floor_to_floor": {
+        "value": 3.3,
+        "unit": "m",
+        "method": "next storey's elevation minus this storey's elevation",
+        "evidence": [
+          "1Tl_yGoZLQ$QhyKJwXqUTk",
+          "05y7i3bA5Jhu8CpUS7XMlO"
+        ],
+        "confidence": "high"
+      },
+      "slab": {
+        "outline": {
+          "value": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              24.0,
+              0.0
+            ],
+            [
+              24.0,
+              12.0
+            ],
+            [
+              0.0,
+              12.0
+            ]
+          ],
+          "unit": "m",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR"
+          ],
+          "confidence": "high"
+        },
+        "area": {
+          "value": 288.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR"
+          ],
+          "confidence": "high"
+        },
+        "gross_area": {
+          "value": 288.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR"
+          ],
+          "confidence": "high"
+        },
+        "length": {
+          "value": 24.0,
+          "unit": "m",
+          "method": "long side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR"
+          ],
+          "confidence": "high"
+        },
+        "width": {
+          "value": 12.0,
+          "unit": "m",
+          "method": "short side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR"
+          ],
+          "confidence": "high"
+        },
+        "thickness": {
+          "value": 0.25,
+          "unit": "m",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR"
+          ],
+          "confidence": "high"
+        },
+        "holes": {
+          "value": {
+            "count": 0,
+            "area": 0.0
+          },
+          "unit": "m2",
+          "method": "interior rings of the largest union polygon: count and total area",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR"
+          ],
+          "confidence": "high"
+        }
+      },
+      "facade_segments": [
+        {
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            24.0,
+            0.0
+          ],
+          "length": 24.0,
+          "height": 3.3,
+          "azimuth": 180.0,
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.2,
+          "supporting_walls": [
+            "1QMraBp0PSIupx8Fas3RI2"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR",
+            "1QMraBp0PSIupx8Fas3RI2",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            24.0,
+            0.0
+          ],
+          "end": [
+            24.0,
+            12.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 90.0,
+          "plane": {
+            "origin": [
+              24.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "2r3G5WxEjHGQU00mSHj6NF"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR",
+            "2r3G5WxEjHGQU00mSHj6NF",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            24.0,
+            12.0
+          ],
+          "end": [
+            0.0,
+            12.0
+          ],
+          "length": 24.0,
+          "height": 3.3,
+          "azimuth": 0.0,
+          "plane": {
+            "origin": [
+              24.0,
+              12.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.2,
+          "supporting_walls": [
+            "3OUBPe$w9VAAaQbEd$a$j1"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR",
+            "3OUBPe$w9VAAaQbEd$a$j1",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            0.0,
+            12.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 270.0,
+          "plane": {
+            "origin": [
+              0.0,
+              12.0,
+              0.0
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "1mq$C5ijXKaPWxxd7y_Plw"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2A5Czw1HrM1hHg1YpdPLfR",
+            "1mq$C5ijXKaPWxxd7y_Plw",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "columns": [
+        {
+          "global_id": "2pixqfcnnTegNkfzduqw8r",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            0.3
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2pixqfcnnTegNkfzduqw8r"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2Sx29UviXRxQlcXzV2syhp",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            0.3
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2Sx29UviXRxQlcXzV2syhp"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0GYMG73nXQ$PbxXIBzqv6$",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            0.3
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0GYMG73nXQ$PbxXIBzqv6$"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1fdek5zs1RfOebdOtNgW4T",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            6.0
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1fdek5zs1RfOebdOtNgW4T"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "3hTJhtFpDJ0vNt3HnSX5zQ",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "3hTJhtFpDJ0vNt3HnSX5zQ"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "05PDmy4B1GswQyLM9jQekc",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            6.0
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "05PDmy4B1GswQyLM9jQekc"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "3DCWJ5pjbJDBlWUj3ZuZ2g",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            11.7
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "3DCWJ5pjbJDBlWUj3ZuZ2g"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0iMditlpDRk91E8fC8f6Sj",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            11.7
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0iMditlpDRk91E8fC8f6Sj"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "3pER6OKFvPSREeu6Fm1Ces",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            11.7
+          ],
+          "base_z": 0.0,
+          "top_z": 3.3,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "3pER6OKFvPSREeu6Fm1Ces"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Level 2",
+      "global_id": "05y7i3bA5Jhu8CpUS7XMlO",
+      "elevation": {
+        "value": 3.3,
+        "unit": "m",
+        "method": "IfcBuildingStorey.Elevation times the project length unit",
+        "evidence": [
+          "05y7i3bA5Jhu8CpUS7XMlO"
+        ],
+        "confidence": "high"
+      },
+      "floor_to_floor": {
+        "value": 3.3,
+        "unit": "m",
+        "method": "next storey's elevation minus this storey's elevation",
+        "evidence": [
+          "05y7i3bA5Jhu8CpUS7XMlO",
+          "3sUoe3mV9O2Qo6yyheELyO"
+        ],
+        "confidence": "high"
+      },
+      "slab": {
+        "outline": {
+          "value": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              24.0,
+              0.0
+            ],
+            [
+              24.0,
+              12.0
+            ],
+            [
+              0.0,
+              12.0
+            ]
+          ],
+          "unit": "m",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu"
+          ],
+          "confidence": "high"
+        },
+        "area": {
+          "value": 288.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu"
+          ],
+          "confidence": "high"
+        },
+        "gross_area": {
+          "value": 288.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu"
+          ],
+          "confidence": "high"
+        },
+        "length": {
+          "value": 24.0,
+          "unit": "m",
+          "method": "long side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu"
+          ],
+          "confidence": "high"
+        },
+        "width": {
+          "value": 12.0,
+          "unit": "m",
+          "method": "short side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu"
+          ],
+          "confidence": "high"
+        },
+        "thickness": {
+          "value": 0.25,
+          "unit": "m",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu"
+          ],
+          "confidence": "high"
+        },
+        "holes": {
+          "value": {
+            "count": 0,
+            "area": 0.0
+          },
+          "unit": "m2",
+          "method": "interior rings of the largest union polygon: count and total area",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu"
+          ],
+          "confidence": "high"
+        }
+      },
+      "facade_segments": [
+        {
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            24.0,
+            0.0
+          ],
+          "length": 24.0,
+          "height": 3.3,
+          "azimuth": 180.0,
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              3.3
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.2,
+          "supporting_walls": [
+            "0zOyU1nPrHjw8bv$nTrV7B"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu",
+            "0zOyU1nPrHjw8bv$nTrV7B",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            24.0,
+            0.0
+          ],
+          "end": [
+            24.0,
+            12.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 90.0,
+          "plane": {
+            "origin": [
+              24.0,
+              0.0,
+              3.3
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "18Y92anyTKHemMWJCNULHt"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu",
+            "18Y92anyTKHemMWJCNULHt",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            24.0,
+            12.0
+          ],
+          "end": [
+            0.0,
+            12.0
+          ],
+          "length": 24.0,
+          "height": 3.3,
+          "azimuth": 0.0,
+          "plane": {
+            "origin": [
+              24.0,
+              12.0,
+              3.3
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.2,
+          "supporting_walls": [
+            "3hJrBi3kPU0e7p8Zf3sojQ"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu",
+            "3hJrBi3kPU0e7p8Zf3sojQ",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            0.0,
+            12.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 270.0,
+          "plane": {
+            "origin": [
+              0.0,
+              12.0,
+              3.3
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "3k6UDrBTfMZBTjbQDan8gl"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2bIAayaQPGyAlh6LY2DZmu",
+            "3k6UDrBTfMZBTjbQDan8gl",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "columns": [
+        {
+          "global_id": "01JzjVpwTT4uRryTZbO5kt",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            0.3
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "01JzjVpwTT4uRryTZbO5kt"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2UVYQ0DeLNlfa5YCC6CaLe",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            0.3
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2UVYQ0DeLNlfa5YCC6CaLe"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1f3hocCPnIfQUnUnERzYHN",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            0.3
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1f3hocCPnIfQUnUnERzYHN"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0irWrL3IjLbh0yBt9VJd3f",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            6.0
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0irWrL3IjLbh0yBt9VJd3f"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2Ymrw5bujUFPuBzNRcy2uG",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2Ymrw5bujUFPuBzNRcy2uG"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0HEu6YlOHVfOndhiCqQsA4",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            6.0
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0HEu6YlOHVfOndhiCqQsA4"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "3f2aqhSxPReQkJRUtbox37",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            11.7
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "3f2aqhSxPReQkJRUtbox37"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2vF5teKt5MZRh8kbrBRw4B",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            11.7
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2vF5teKt5MZRh8kbrBRw4B"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1rq2juR25PzvMXG8IiYGDV",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            11.7
+          ],
+          "base_z": 3.3,
+          "top_z": 6.6,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1rq2juR25PzvMXG8IiYGDV"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Level 3",
+      "global_id": "3sUoe3mV9O2Qo6yyheELyO",
+      "elevation": {
+        "value": 6.6,
+        "unit": "m",
+        "method": "IfcBuildingStorey.Elevation times the project length unit",
+        "evidence": [
+          "3sUoe3mV9O2Qo6yyheELyO"
+        ],
+        "confidence": "high"
+      },
+      "floor_to_floor": {
+        "value": 3.3,
+        "unit": "m",
+        "method": "next storey's elevation minus this storey's elevation",
+        "evidence": [
+          "3sUoe3mV9O2Qo6yyheELyO",
+          "337zfaHfnSqPRXVxxhCEHa"
+        ],
+        "confidence": "high"
+      },
+      "slab": {
+        "outline": {
+          "value": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              24.0,
+              0.0
+            ],
+            [
+              24.0,
+              12.0
+            ],
+            [
+              0.0,
+              12.0
+            ]
+          ],
+          "unit": "m",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im"
+          ],
+          "confidence": "high"
+        },
+        "area": {
+          "value": 288.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im"
+          ],
+          "confidence": "high"
+        },
+        "gross_area": {
+          "value": 288.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im"
+          ],
+          "confidence": "high"
+        },
+        "length": {
+          "value": 24.0,
+          "unit": "m",
+          "method": "long side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im"
+          ],
+          "confidence": "high"
+        },
+        "width": {
+          "value": 12.0,
+          "unit": "m",
+          "method": "short side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im"
+          ],
+          "confidence": "high"
+        },
+        "thickness": {
+          "value": 0.25,
+          "unit": "m",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im"
+          ],
+          "confidence": "high"
+        },
+        "holes": {
+          "value": {
+            "count": 0,
+            "area": 0.0
+          },
+          "unit": "m2",
+          "method": "interior rings of the largest union polygon: count and total area",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im"
+          ],
+          "confidence": "high"
+        }
+      },
+      "facade_segments": [
+        {
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            24.0,
+            0.0
+          ],
+          "length": 24.0,
+          "height": 3.3,
+          "azimuth": 180.0,
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              6.6
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.2,
+          "supporting_walls": [
+            "1TGMBkmH5VeffNKyBJidlC"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im",
+            "1TGMBkmH5VeffNKyBJidlC",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            24.0,
+            0.0
+          ],
+          "end": [
+            24.0,
+            12.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 90.0,
+          "plane": {
+            "origin": [
+              24.0,
+              0.0,
+              6.6
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "1noJPLz$zIyAUwWwOLS4jt"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im",
+            "1noJPLz$zIyAUwWwOLS4jt",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            24.0,
+            12.0
+          ],
+          "end": [
+            0.0,
+            12.0
+          ],
+          "length": 24.0,
+          "height": 3.3,
+          "azimuth": 0.0,
+          "plane": {
+            "origin": [
+              24.0,
+              12.0,
+              6.6
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.2,
+          "supporting_walls": [
+            "3I2OdLLfrQTRgvNCbIBsbI"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im",
+            "3I2OdLLfrQTRgvNCbIBsbI",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            0.0,
+            12.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 270.0,
+          "plane": {
+            "origin": [
+              0.0,
+              12.0,
+              6.6
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "3Wb2OWfgLTWeeQBB_hO39L"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "0KNvD0rELS6O9eoBB8f3Im",
+            "3Wb2OWfgLTWeeQBB_hO39L",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "columns": [
+        {
+          "global_id": "0Ey823x6fLou5t8854PlVm",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            0.3
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0Ey823x6fLou5t8854PlVm"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2AK5EybAXTN8UYAUAakF_c",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            0.3
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2AK5EybAXTN8UYAUAakF_c"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1oalLGhm9Twhlylqw_C1Qr",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            0.3
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1oalLGhm9Twhlylqw_C1Qr"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2CDyeApCvGYANtnXTPCDYT",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            6.0
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2CDyeApCvGYANtnXTPCDYT"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0gL9AIRMfP3hqJDdcngiSf",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0gL9AIRMfP3hqJDdcngiSf"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "26VRUUSaLTYBV3FbZxjeaq",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            6.0
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "26VRUUSaLTYBV3FbZxjeaq"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "3R6xBZ8j9LPhcIP94zIl4P",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            11.7
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "3R6xBZ8j9LPhcIP94zIl4P"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1XTAPzeTjP_w7_7gAf8xkV",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            11.7
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1XTAPzeTjP_w7_7gAf8xkV"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1FsPRsbn1Us90BsliQyOJw",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            11.7
+          ],
+          "base_z": 6.6,
+          "top_z": 9.9,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1FsPRsbn1Us90BsliQyOJw"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Level 4",
+      "global_id": "337zfaHfnSqPRXVxxhCEHa",
+      "elevation": {
+        "value": 9.9,
+        "unit": "m",
+        "method": "IfcBuildingStorey.Elevation times the project length unit",
+        "evidence": [
+          "337zfaHfnSqPRXVxxhCEHa"
+        ],
+        "confidence": "high"
+      },
+      "floor_to_floor": {
+        "value": 3.3,
+        "unit": "m",
+        "method": "top storey: top of the highest roof or slab (Z of its geometry) minus this storey's elevation",
+        "evidence": [
+          "337zfaHfnSqPRXVxxhCEHa",
+          "08nCeJsAHQA9dnrkYb2ysu"
+        ],
+        "confidence": "high"
+      },
+      "slab": {
+        "outline": {
+          "value": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              24.0,
+              0.0
+            ],
+            [
+              24.0,
+              12.0
+            ],
+            [
+              0.0,
+              12.0
+            ]
+          ],
+          "unit": "m",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls"
+          ],
+          "confidence": "high"
+        },
+        "area": {
+          "value": 288.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls"
+          ],
+          "confidence": "high"
+        },
+        "gross_area": {
+          "value": 288.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls"
+          ],
+          "confidence": "high"
+        },
+        "length": {
+          "value": 24.0,
+          "unit": "m",
+          "method": "long side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls"
+          ],
+          "confidence": "high"
+        },
+        "width": {
+          "value": 12.0,
+          "unit": "m",
+          "method": "short side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls"
+          ],
+          "confidence": "high"
+        },
+        "thickness": {
+          "value": 0.25,
+          "unit": "m",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against Qto_SlabBaseQuantities",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls"
+          ],
+          "confidence": "high"
+        },
+        "holes": {
+          "value": {
+            "count": 0,
+            "area": 0.0
+          },
+          "unit": "m2",
+          "method": "interior rings of the largest union polygon: count and total area",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls"
+          ],
+          "confidence": "high"
+        }
+      },
+      "facade_segments": [
+        {
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            24.0,
+            0.0
+          ],
+          "length": 24.0,
+          "height": 3.3,
+          "azimuth": 180.0,
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              9.9
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.2,
+          "supporting_walls": [
+            "2Mst6pF7bGXxeiKYegHbYK"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls",
+            "2Mst6pF7bGXxeiKYegHbYK",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            24.0,
+            0.0
+          ],
+          "end": [
+            24.0,
+            12.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 90.0,
+          "plane": {
+            "origin": [
+              24.0,
+              0.0,
+              9.9
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "0O8JtLXj1NGeg9WGIXNPO_"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls",
+            "0O8JtLXj1NGeg9WGIXNPO_",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            24.0,
+            12.0
+          ],
+          "end": [
+            0.0,
+            12.0
+          ],
+          "length": 24.0,
+          "height": 3.3,
+          "azimuth": 0.0,
+          "plane": {
+            "origin": [
+              24.0,
+              12.0,
+              9.9
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.2,
+          "supporting_walls": [
+            "0LBkfVhIXUmOZBdVqMdQAV"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls",
+            "0LBkfVhIXUmOZBdVqMdQAV",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        },
+        {
+          "start": [
+            0.0,
+            12.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 270.0,
+          "plane": {
+            "origin": [
+              0.0,
+              12.0,
+              9.9
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "0vcKABlwnTN8mKqTucRxv4"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "2WPGo0_1DPAOtK5pY9mnls",
+            "0vcKABlwnTN8mKqTucRxv4",
+            "3dvRhIIlvJ_uUbYgvxM$ip"
+          ],
+          "confidence": "high"
+        }
+      ],
+      "columns": [
+        {
+          "global_id": "386wQELwvGlfVolqQI9I0V",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            0.3
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "386wQELwvGlfVolqQI9I0V"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1c_e1g0SrMJ9bNK2TJVVeK",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            0.3
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1c_e1g0SrMJ9bNK2TJVVeK"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2C2y4VvTrILurWUEfj3UUE",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            0.3
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2C2y4VvTrILurWUEfj3UUE"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2nEjAIPPbOwQQkjXdjy3FB",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            6.0
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2nEjAIPPbOwQQkjXdjy3FB"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0By1ef7WfRlf_Po3Dq$GGn",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0By1ef7WfRlf_Po3Dq$GGn"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "342NAKArnS1eD5$FcukbJG",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            6.0
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "342NAKArnS1eD5$FcukbJG"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "3y2MyyN0fQrxl7xGiot0GI",
+          "ifc_class": "IfcColumn",
+          "position": [
+            6.0,
+            11.7
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "3y2MyyN0fQrxl7xGiot0GI"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1E7Vp6WYbOxuJchroBeQaz",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            11.7
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1E7Vp6WYbOxuJchroBeQaz"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0RybcYsGDU$gId4DMVyNm7",
+          "ifc_class": "IfcColumn",
+          "position": [
+            18.0,
+            11.7
+          ],
+          "base_z": 9.9,
+          "top_z": 13.2,
+          "section": [
+            0.4,
+            0.4
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 1.0,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0RybcYsGDU$gId4DMVyNm7"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        }
+      ]
+    }
+  ],
+  "log": {
+    "lynxtrace_version": "0.1.0",
+    "ifcopenshell_version": "0.9.0.post1",
+    "python_version": "3.12.10",
+    "deterministic": true,
+    "element_counts": {
+      "IfcBuilding": 1,
+      "IfcBuildingStorey": 4,
+      "IfcColumn": 36,
+      "IfcCurtainWall": 8,
+      "IfcRoof": 1,
+      "IfcSite": 1,
+      "IfcSlab": 4,
+      "IfcWall": 8
+    },
+    "warnings": []
+  }
+}

@@ -136,3 +136,15 @@ Section 7.4 does not say whether only walls of the same storey count. A curtain 
 The canonical tree shows both as value objects. Choice: `holes.value` is `{"count": n, "area": a}` with unit m2. `map_conversion.value` is an object with `eastings`, `northings`, `orthogonal_height` (m), `rotation` (degrees, grid north), `scale`, `crs` and `source`. A field absent from the file stays null; no default is applied.
 
 **Q13 update (M1).** IFC4 names checked in the buildingSMART property set templates shipped with IfcOpenShell (`Pset_IFC4_ADD2.ifc`): `Qto_SlabBaseQuantities` with `Width` ("Nominal width (or thickness) of the slab"), `GrossArea` and `NetArea`. IFC2X3 has no Qto_ templates in that file, and the buildingSMART IFC2x3 pages refused the request (HTTP 403). Choice until a human confirms the IFC2X3 names: no quantity cross-check for IFC2X3 files, so their slab values are at most medium ("no cross-check available").
+
+## Added during M5
+
+**Q35. P07 Duplex Apartment: the source page has gone.** (open, needs a human decision)
+The specification points to https://www.wbdg.org/node/9165. On 26 Nov 2026 that page returned "404 Page Not Found", and the WBDG site search found no Duplex files. The buildingSMART community repository (github.com/buildingsmart-community/Community-Sample-Test-Files, folder `IFC 2.3.0.1 (IFC 2x3)/Duplex Apartment`) holds `Duplex_A_20110907.ifc` and its README says the files were hosted by the US National Institute of Building Sciences from 2009 to 2020, were taken down, and are republished there under CC BY 4.0.
+Choice: `tools/fetch_public_models.py` points to that copy, because it is the same file by name and stated history, not another model. A human should confirm this, or remove P07 from the script.
+
+**Q36. P08 Schependomlaan: the repository has moved.** (closed by the source)
+github.com/openBIMstandards/DataSetSchependomlaan now holds only a README: "Schependomlaan has moved!", pointing to the buildingSMART sample-files repository, whose README in turn moved user-contributed files to buildingsmart-community/Community-Sample-Test-Files. The design model is `Design model IFC/IFC Schependomlaan.ifc` there, stored with Git LFS. The dataset README grants use "for scientific and academic purposes".
+
+**Q37. Public models not downloaded in this session.** (open)
+Running `tools/fetch_public_models.py` was refused by the permission check of the Claude Code session that built this proof of concept. No model was substituted. A human runs `python tools/fetch_public_models.py` and then `lynxtrace benchmark run`.

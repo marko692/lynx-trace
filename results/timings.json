@@ -1,0 +1,230 @@
+{
+  "platform": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel(R) Core(TM) Ultra 7 258V",
+    "logical_cpus": 8,
+    "memory": "31.5 GB",
+    "python": "3.12.10",
+    "lynxtrace": "0.1.0",
+    "ifcopenshell": "0.9.0.post1"
+  },
+  "runs": 3,
+  "models": {
+    "S1": {
+      "class": "synthetic",
+      "runs": [
+        0.616,
+        0.639,
+        0.688
+      ],
+      "median": 0.639
+    },
+    "S2": {
+      "class": "synthetic",
+      "runs": [
+        0.671,
+        0.686,
+        0.653
+      ],
+      "median": 0.671
+    },
+    "S2_ifc2x3": {
+      "class": "synthetic",
+      "runs": [
+        0.662,
+        0.669,
+        0.653
+      ],
+      "median": 0.662
+    },
+    "S2_mm": {
+      "class": "synthetic",
+      "runs": [
+        0.656,
+        0.701,
+        0.71
+      ],
+      "median": 0.701
+    },
+    "S2_noelev": {
+      "class": "synthetic",
+      "runs": [
+        0.69,
+        0.712,
+        0.733
+      ],
+      "median": 0.712
+    },
+    "S2_noext": {
+      "class": "synthetic",
+      "runs": [
+        0.681,
+        0.676,
+        0.757
+      ],
+      "median": 0.681
+    },
+    "S2_nogeo": {
+      "class": "synthetic",
+      "runs": [
+        0.74,
+        0.653,
+        0.641
+      ],
+      "median": 0.653
+    },
+    "S2_north30": {
+      "class": "synthetic",
+      "runs": [
+        0.675,
+        0.648,
+        0.672
+      ],
+      "median": 0.672
+    },
+    "S2_proxy": {
+      "class": "synthetic",
+      "runs": [
+        0.659,
+        0.702,
+        0.701
+      ],
+      "median": 0.701
+    },
+    "S2_rot17": {
+      "class": "synthetic",
+      "runs": [
+        0.715,
+        0.72,
+        0.7
+      ],
+      "median": 0.715
+    },
+    "S2_split": {
+      "class": "synthetic",
+      "runs": [
+        0.741,
+        0.687,
+        0.705
+      ],
+      "median": 0.705
+    },
+    "S2_untyped": {
+      "class": "synthetic",
+      "runs": [
+        0.786,
+        0.672,
+        0.717
+      ],
+      "median": 0.717
+    },
+    "S3": {
+      "class": "synthetic",
+      "runs": [
+        0.852,
+        0.818,
+        0.819
+      ],
+      "median": 0.819
+    },
+    "S4": {
+      "class": "synthetic",
+      "runs": [
+        0.965,
+        0.975,
+        0.976
+      ],
+      "median": 0.975
+    },
+    "S4_ifc2x3": {
+      "class": "synthetic",
+      "runs": [
+        0.959,
+        0.946,
+        0.983
+      ],
+      "median": 0.959
+    },
+    "S4_mm": {
+      "class": "synthetic",
+      "runs": [
+        0.991,
+        0.935,
+        0.922
+      ],
+      "median": 0.935
+    },
+    "S4_noelev": {
+      "class": "synthetic",
+      "runs": [
+        0.945,
+        0.958,
+        0.943
+      ],
+      "median": 0.945
+    },
+    "S4_noext": {
+      "class": "synthetic",
+      "runs": [
+        1.035,
+        0.952,
+        0.956
+      ],
+      "median": 0.956
+    },
+    "S4_nogeo": {
+      "class": "synthetic",
+      "runs": [
+        0.955,
+        0.954,
+        0.96
+      ],
+      "median": 0.955
+    },
+    "S4_north30": {
+      "class": "synthetic",
+      "runs": [
+        1.055,
+        0.965,
+        0.943
+      ],
+      "median": 0.965
+    },
+    "S4_proxy": {
+      "class": "synthetic",
+      "runs": [
+        0.964,
+        0.98,
+        0.984
+      ],
+      "median": 0.98
+    },
+    "S4_rot17": {
+      "class": "synthetic",
+      "runs": [
+        0.938,
+        0.998,
+        0.955
+      ],
+      "median": 0.955
+    },
+    "S4_split": {
+      "class": "synthetic",
+      "runs": [
+        0.972,
+        1.015,
+        0.939
+      ],
+      "median": 0.972
+    },
+    "S4_untyped": {
+      "class": "synthetic",
+      "runs": [
+        0.924,
+        0.985,
+        0.937
+      ],
+      "median": 0.937
+    }
+  }
+}

@@ -1,0 +1,27 @@
+parameter,storey,x1,y1,x2,y2,value,unit,note
+building.height,,,,,,,m,TEMPLATE: Z_top minus Z_base (definitions 7.2)
+building.storey_count,,,,,,,1,TEMPLATE: storeys that contain at least one slab other than a landing
+building.footprint.length,,,,,,,m,TEMPLATE: long side of the minimum rotated rectangle of all slab outlines
+building.footprint.width,,,,,,,m,TEMPLATE: short side of that rectangle
+building.footprint.rotation,,,,,,,deg,"TEMPLATE: azimuth of the long side, clockwise from true north, 0 to 180"
+project.true_north.angle,,,,,,,deg,"TEMPLATE: angle from the project Y axis to true north, anticlockwise positive"
+site.latitude,,,,,,,deg,TEMPLATE: decimal degrees; write null if the model has none
+site.longitude,,,,,,,deg,TEMPLATE: decimal degrees; write null if the model has none
+site.elevation,,,,,,,m,TEMPLATE: write null if the model has none
+storey.elevation,1,,,,,,m,TEMPLATE: one row per storey; storey 1 is the lowest
+storey.floor_to_floor,1,,,,,,m,TEMPLATE: one row per storey
+slab.area,1,,,,,,m2,TEMPLATE: one row per storey: area inside the outline minus holes
+slab.gross_area,1,,,,,,m2,TEMPLATE: area inside the outline
+slab.length,1,,,,,,m,TEMPLATE: long side of the minimum rotated rectangle of the outline
+slab.width,1,,,,,,m,TEMPLATE: short side of that rectangle
+slab.thickness,1,,,,,,m,TEMPLATE: most common slab thickness of the storey
+slab.holes.count,1,,,,,,1,TEMPLATE: number of holes in the outline
+slab.holes.area,1,,,,,,m2,TEMPLATE: total area of those holes
+facade.segment,1,,,,,,m,"TEMPLATE: one row per facade segment: x1,y1 start and x2,y2 end in project coordinates; value = length"
+facade.azimuth,1,,,,,,deg,"TEMPLATE: same x1..y2 as the segment row; outward direction, clockwise from true north"
+facade.height,1,,,,,,m,TEMPLATE: same x1..y2 as the segment row; the storey's floor-to-floor
+column,1,,,,,,m,"TEMPLATE: one row per column: x1,y1 = centre of the column footprint; value empty"
+column.base_z,1,,,,,,m,"TEMPLATE: same x1,y1 as the column row"
+column.top_z,1,,,,,,m,"TEMPLATE: same x1,y1 as the column row"
+column.section.0,1,,,,,,m,"TEMPLATE: same x1,y1; the larger side of the column section"
+column.section.1,1,,,,,,m,"TEMPLATE: same x1,y1; the smaller side"

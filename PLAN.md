@@ -50,7 +50,7 @@ Rhino 8 (developer.rhino3d.com):
 | M2 | Units, storeys, building height, orientation, geolocation | done |
 | M3 | Slabs and façade segments. Fixtures S3 and S4 and all variants | done |
 | M4 | Columns and the proxy rule | done |
-| M5 | Evaluate, compare and benchmark run. Public models fetched and extracted | |
+| M5 | Evaluate, compare and benchmark run. Public models fetched and extracted | done, except the download (Q37) |
 | M6 | Grasshopper reader, `.3dm` export, documents | |
 | M7 | Should: static HTML plan report | |
 | M8 | Hardening, README, REPORT.md | |
@@ -92,3 +92,4 @@ Rhino 8 (developer.rhino3d.com):
 - M1 (26 Nov 2026): fixture generator for all 24 synthetic models (S1 to S4 and the ten variants of S2 and S4, written in one go because they share one builder), analytical ground truth, JSON Schema, output module. All fixtures pass IfcOpenShell schema validation.
 - M2 and M3 (26 Nov 2026, one commit): extraction pipeline and command line; units, storeys, building height, true north, geolocation, map conversion; slabs and façade segments with wall support; comparison with ground truth. All 24 synthetic fixtures meet the synthetic tolerances for building, site, storey, slab and façade values. Bad input (empty, text, truncated, binary, missing, unsupported schema) exits with code 2 or 3 and no traceback. Truncation is detected by the missing END-ISO-10303-21 terminator, because IfcOpenShell parses a truncated file without error.
 - M4 (26 Nov 2026): columns, proxy rule, mullion exclusion (Q22), inclined columns (Q23), storey spans (Q24). All 24 synthetic fixtures meet the synthetic tolerances in every parameter group.
+- M5 (26 Nov 2026): `evaluate`, `compare` and `benchmark run`; RESULTS.md, RESULTS.csv and FAILURES.md; empty ground-truth templates for A01 to A04 and P05 to P08; `benchmark/authored/README.md`; `tools/fetch_public_models.py` with sources and licences in `benchmark/public/SOURCES.md`. The source pages for P07 (WBDG, 404) and P08 (moved repository) had changed; see Q35 and Q36. The download itself was refused by the session's permission check, so no public model has been extracted yet (Q37). Class S: 24 of 24 models pass every check, 20 of 20 variants pass.

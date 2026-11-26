@@ -1,0 +1,414 @@
+{
+  "schema": "lynxtrace/0.1",
+  "source": {
+    "file": "S1.ifc",
+    "sha256": "8bdfdb55a5b3959bd94f5b8494759604066bfa37a0b8a4d909847691bcdd461f",
+    "bytes": 7173,
+    "ifc_schema": "IFC4",
+    "application": "header: LYNX TRACE fixture generator 0.1; IfcApplication: LYNX TRACE fixture generator 0.1; preprocessor: IfcOpenShell 0.9.0.post1",
+    "application_details": {
+      "header_originating_system": "LYNX TRACE fixture generator 0.1",
+      "header_preprocessor_version": "IfcOpenShell 0.9.0.post1",
+      "ifc_applications": [
+        {
+          "full_name": "LYNX TRACE fixture generator",
+          "version": "0.1",
+          "identifier": "lynxtrace-fixtures",
+          "developer": "Lynxcraft d.o.o."
+        }
+      ]
+    }
+  },
+  "project": {
+    "name": "S1",
+    "global_id": "0Yx_38emjKjhlaSYoi_xhv",
+    "true_north": {
+      "value": [
+        0.0,
+        1.0
+      ],
+      "unit": "1",
+      "method": "TrueNorth absent; IFC specification default: the project's positive Y axis",
+      "evidence": [
+        "0Yx_38emjKjhlaSYoi_xhv"
+      ],
+      "confidence": "low",
+      "path": "IfcProject.RepresentationContexts[0].TrueNorth",
+      "assumed": true
+    }
+  },
+  "site": {
+    "global_id": "3tjVyuvJXTMBtiIb5UyuaV",
+    "latitude": {
+      "value": 46.0569,
+      "unit": "deg",
+      "method": "IfcSite.RefLatitude (compound degrees, minutes, seconds, millionths) to decimal degrees",
+      "evidence": [
+        "3tjVyuvJXTMBtiIb5UyuaV"
+      ],
+      "confidence": "high"
+    },
+    "longitude": {
+      "value": 14.5058,
+      "unit": "deg",
+      "method": "IfcSite.RefLongitude (compound) to decimal degrees",
+      "evidence": [
+        "3tjVyuvJXTMBtiIb5UyuaV"
+      ],
+      "confidence": "high"
+    },
+    "elevation": {
+      "value": 295.0,
+      "unit": "m",
+      "method": "IfcSite.RefElevation times the project length unit",
+      "evidence": [
+        "3tjVyuvJXTMBtiIb5UyuaV"
+      ],
+      "confidence": "high"
+    },
+    "map_conversion": {
+      "value": null,
+      "reason": "no IfcMapConversion in the file",
+      "evidence": [
+        "0Yx_38emjKjhlaSYoi_xhv"
+      ]
+    }
+  },
+  "building": {
+    "global_id": "1Zz6EbxW9RBBb1LVWdK3N$",
+    "height": {
+      "value": 3.3,
+      "unit": "m",
+      "method": "Z_top minus Z_base. Z_top: highest Z of the geometry of all IfcSlab and IfcRoof elements (IfcRoof). Z_base: top Z of the lowest IfcSlab of type FLOOR or BASESLAB",
+      "evidence": [
+        "1A7uod9hrTExkZrkFgsTOp",
+        "0HmpFftOXKzh6tupphLuA4"
+      ],
+      "confidence": "high"
+    },
+    "storey_count": {
+      "value": 1,
+      "unit": "1",
+      "method": "number of IfcBuildingStorey entities that contain at least one IfcSlab other than LANDING",
+      "evidence": [
+        "3I0eWb5o5M1w3le_LD9LjS"
+      ],
+      "confidence": "high"
+    },
+    "footprint": {
+      "length": {
+        "value": 12.0,
+        "unit": "m",
+        "method": "long side of the minimum rotated rectangle of the union of all storey slab outlines",
+        "evidence": [
+          "0HmpFftOXKzh6tupphLuA4"
+        ],
+        "confidence": "high"
+      },
+      "width": {
+        "value": 8.0,
+        "unit": "m",
+        "method": "short side of the minimum rotated rectangle of the union of all storey slab outlines",
+        "evidence": [
+          "0HmpFftOXKzh6tupphLuA4"
+        ],
+        "confidence": "high"
+      },
+      "rotation": {
+        "value": 90.0,
+        "unit": "deg",
+        "method": "azimuth of the long axis of the minimum rotated rectangle of the union of all storey slab outlines, clockwise from true north, in [0, 180)",
+        "evidence": [
+          "0HmpFftOXKzh6tupphLuA4",
+          "0Yx_38emjKjhlaSYoi_xhv"
+        ],
+        "confidence": "low"
+      }
+    }
+  },
+  "storeys": [
+    {
+      "index": 1,
+      "name": "Ground floor",
+      "global_id": "3I0eWb5o5M1w3le_LD9LjS",
+      "elevation": {
+        "value": 0.0,
+        "unit": "m",
+        "method": "IfcBuildingStorey.Elevation times the project length unit",
+        "evidence": [
+          "3I0eWb5o5M1w3le_LD9LjS"
+        ],
+        "confidence": "high"
+      },
+      "floor_to_floor": {
+        "value": 3.3,
+        "unit": "m",
+        "method": "top storey: top of the highest roof or slab (Z of its geometry) minus this storey's elevation",
+        "evidence": [
+          "3I0eWb5o5M1w3le_LD9LjS",
+          "1A7uod9hrTExkZrkFgsTOp"
+        ],
+        "confidence": "high"
+      },
+      "slab": {
+        "outline": {
+          "value": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              12.0,
+              0.0
+            ],
+            [
+              12.0,
+              8.0
+            ],
+            [
+              0.0,
+              8.0
+            ]
+          ],
+          "unit": "m",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4"
+          ],
+          "confidence": "high"
+        },
+        "area": {
+          "value": 96.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4"
+          ],
+          "confidence": "medium"
+        },
+        "gross_area": {
+          "value": 96.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4"
+          ],
+          "confidence": "medium"
+        },
+        "length": {
+          "value": 12.0,
+          "unit": "m",
+          "method": "long side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4"
+          ],
+          "confidence": "high"
+        },
+        "width": {
+          "value": 8.0,
+          "unit": "m",
+          "method": "short side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4"
+          ],
+          "confidence": "high"
+        },
+        "thickness": {
+          "value": 0.3,
+          "unit": "m",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4"
+          ],
+          "confidence": "medium"
+        },
+        "holes": {
+          "value": {
+            "count": 0,
+            "area": 0.0
+          },
+          "unit": "m2",
+          "method": "interior rings of the largest union polygon: count and total area",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4"
+          ],
+          "confidence": "high"
+        }
+      },
+      "facade_segments": [
+        {
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            12.0,
+            0.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 180.0,
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "1RTfbmCfrRJPoyNXV9nVJ3"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4",
+            "1RTfbmCfrRJPoyNXV9nVJ3",
+            "0Yx_38emjKjhlaSYoi_xhv"
+          ],
+          "confidence": "low"
+        },
+        {
+          "start": [
+            12.0,
+            0.0
+          ],
+          "end": [
+            12.0,
+            8.0
+          ],
+          "length": 8.0,
+          "height": 3.3,
+          "azimuth": 90.0,
+          "plane": {
+            "origin": [
+              12.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.9375,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "1vuRDV1TXReAYR4gu1sVi3"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4",
+            "1vuRDV1TXReAYR4gu1sVi3",
+            "0Yx_38emjKjhlaSYoi_xhv"
+          ],
+          "confidence": "low"
+        },
+        {
+          "start": [
+            12.0,
+            8.0
+          ],
+          "end": [
+            0.0,
+            8.0
+          ],
+          "length": 12.0,
+          "height": 3.3,
+          "azimuth": 0.0,
+          "plane": {
+            "origin": [
+              12.0,
+              8.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 1.0,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "01rdwjlZbLOxdV40T8b9C$"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4",
+            "01rdwjlZbLOxdV40T8b9C$",
+            "0Yx_38emjKjhlaSYoi_xhv"
+          ],
+          "confidence": "low"
+        },
+        {
+          "start": [
+            0.0,
+            8.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ],
+          "length": 8.0,
+          "height": 3.3,
+          "azimuth": 270.0,
+          "plane": {
+            "origin": [
+              0.0,
+              8.0,
+              0.0
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.9375,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "2OfMdySQDSD9Qy$UwG3EBF"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "0HmpFftOXKzh6tupphLuA4",
+            "2OfMdySQDSD9Qy$UwG3EBF",
+            "0Yx_38emjKjhlaSYoi_xhv"
+          ],
+          "confidence": "low"
+        }
+      ],
+      "columns": []
+    }
+  ],
+  "log": {
+    "lynxtrace_version": "0.1.0",
+    "ifcopenshell_version": "0.9.0.post1",
+    "python_version": "3.12.10",
+    "deterministic": true,
+    "element_counts": {
+      "IfcBuilding": 1,
+      "IfcBuildingStorey": 1,
+      "IfcRoof": 1,
+      "IfcSite": 1,
+      "IfcSlab": 1,
+      "IfcWall": 4
+    },
+    "warnings": [
+      {
+        "code": "TRUE_NORTH_ASSUMED",
+        "message": "No TrueNorth on the main 3D context; the IFC default (project +Y axis) is assumed. Azimuths depend on this assumption.",
+        "global_ids": [
+          "0Yx_38emjKjhlaSYoi_xhv"
+        ]
+      }
+    ]
+  }
+}
