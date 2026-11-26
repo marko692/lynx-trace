@@ -53,7 +53,7 @@ Rhino 8 (developer.rhino3d.com):
 | M5 | Evaluate, compare and benchmark run. Public models fetched and extracted | done, except the download (Q37) |
 | M6 | Grasshopper reader, `.3dm` export, documents | done (reader untested in Rhino) |
 | M7 | Should: static HTML plan report | done |
-| M8 | Hardening, README, REPORT.md | |
+| M8 | Hardening, README, REPORT.md | done |
 
 ## Design outline
 
@@ -95,3 +95,8 @@ Rhino 8 (developer.rhino3d.com):
 - M5 (26 Nov 2026): `evaluate`, `compare` and `benchmark run`; RESULTS.md, RESULTS.csv and FAILURES.md; empty ground-truth templates for A01 to A04 and P05 to P08; `benchmark/authored/README.md`; `tools/fetch_public_models.py` with sources and licences in `benchmark/public/SOURCES.md`. The source pages for P07 (WBDG, 404) and P08 (moved repository) had changed; see Q35 and Q36. The download itself was refused by the session's permission check, so no public model has been extracted yet (Q37). Class S: 24 of 24 models pass every check, 20 of 20 variants pass.
 - M6 (26 Nov 2026): `grasshopper/core.py` (pure Python, unit-tested), `grasshopper/lynxtrace_reader.py` (65 lines, untested in Rhino), `.3dm` export (`tools/export_3dm.py`, `extract --3dm`), documents: definitions, confidence, ground-truth protocol, Grasshopper guide, usability test, known limits. Re-reading a changed file: the component re-reads on every solution; the Grasshopper SDK's `GH_FileWatcher` (checked on developer.rhino3d.com) expires it when the file changes; the `reload` Button is the manual fallback. The McNeel help page for the File Path parameter could not be retrieved.
 - M7 (26 Nov 2026): static HTML plan report (`lynxtrace extract --report`, and one per model in `results/<class>/<id>.html` from `benchmark run`): one file, inline SVG, no scripts, no external resources, light and dark colour schemes.
+- M8 (26 Nov 2026): LF line endings for every generated text file; robustness tests (empty project, storey without slabs, slab outside every storey, IFC4X3, column without body); README and REPORT, whose results blocks are copied from RESULTS.md by `benchmark run`. Clean-checkout check: a fresh `git clone` ran `benchmark run` and reproduced all 48 committed result files (JSON and HTML) byte for byte; only timings differ. 363 tests pass, none skipped.
+
+## Open at the end of v0.1
+
+See REPORT.md sections 3 and 5: public models to download (Q37) and P07 provenance to confirm (Q35); authored models and blind ground truth; Rhino test of the component; usability test; open questions; macOS and Linux.
