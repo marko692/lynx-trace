@@ -4,16 +4,16 @@
   "base": "S1",
   "variant": "base",
   "ifc_file": "benchmark/synthetic/S1.ifc",
-  "sha256": "8bdfdb55a5b3959bd94f5b8494759604066bfa37a0b8a4d909847691bcdd461f",
+  "sha256": "1d0409397e3363b5605b225c7b84fe1ccff1ca3d7e4ffa2ed1a5bcab78e424a2",
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",
-  "description": "Single storey, rectangle 12.0 by 8.0 m, external walls, no TrueNorth in the file (default applies), no quantity sets.",
+  "description": "Single storey, rectangle 12.0 by 8.0 m, external walls with two windows and a door, no TrueNorth in the file (default applies), no quantity sets.",
   "parameters": {
     "id": "S1",
     "base_id": "S1",
     "variant": "base",
-    "description": "Single storey, rectangle 12.0 by 8.0 m, external walls, no TrueNorth in the file (default applies), no quantity sets.",
+    "description": "Single storey, rectangle 12.0 by 8.0 m, external walls with two windows and a door, no TrueNorth in the file (default applies), no quantity sets.",
     "storeys": [
       {
         "name": "Ground floor",
@@ -68,7 +68,45 @@
             ],
             "base": 0.0,
             "height": 3.0,
-            "external": true
+            "external": true,
+            "openings": [
+              {
+                "cls": "IfcWindow",
+                "edge": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    12.0,
+                    0.0
+                  ]
+                ],
+                "s0": 2.0,
+                "width": 1.5,
+                "sill": 0.9,
+                "height": 1.5,
+                "wall_t": 0.25
+              },
+              {
+                "cls": "IfcWindow",
+                "edge": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    12.0,
+                    0.0
+                  ]
+                ],
+                "s0": 7.0,
+                "width": 1.5,
+                "sill": 0.9,
+                "height": 1.5,
+                "wall_t": 0.25
+              }
+            ]
           },
           {
             "footprint": [
@@ -91,7 +129,8 @@
             ],
             "base": 0.0,
             "height": 3.0,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -114,7 +153,8 @@
             ],
             "base": 0.0,
             "height": 3.0,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -137,7 +177,27 @@
             ],
             "base": 0.0,
             "height": 3.0,
-            "external": true
+            "external": true,
+            "openings": [
+              {
+                "cls": "IfcDoor",
+                "edge": [
+                  [
+                    12.0,
+                    0.0
+                  ],
+                  [
+                    12.0,
+                    8.0
+                  ]
+                ],
+                "s0": 3.0,
+                "width": 1.0,
+                "sill": 0.0,
+                "height": 2.2,
+                "wall_t": 0.25
+              }
+            ]
           }
         ],
         "curtain_walls": [],

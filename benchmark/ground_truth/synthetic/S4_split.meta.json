@@ -120,7 +120,8 @@
             ],
             "base": 0.0,
             "height": 3.3200000000000003,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -143,7 +144,8 @@
             ],
             "base": 0.0,
             "height": 3.3200000000000003,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [
@@ -1360,7 +1362,8 @@
             ],
             "base": 0.0,
             "height": 3.12,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -1383,7 +1386,8 @@
             ],
             "base": 0.0,
             "height": 3.12,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [
@@ -2608,7 +2612,8 @@
             ],
             "base": 0.0,
             "height": 3.12,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -2631,7 +2636,8 @@
             ],
             "base": 0.0,
             "height": 3.12,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [
@@ -3830,7 +3836,8 @@
             ],
             "base": 0.0,
             "height": 3.12,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -3853,7 +3860,8 @@
             ],
             "base": 0.0,
             "height": 3.12,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [
@@ -5078,7 +5086,8 @@
             ],
             "base": 0.0,
             "height": 3.1199999999999983,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -5101,7 +5110,8 @@
             ],
             "base": 0.0,
             "height": 3.1199999999999983,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [
@@ -6300,7 +6310,8 @@
             ],
             "base": 0.0,
             "height": 3.1000000000000023,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -6323,7 +6334,8 @@
             ],
             "base": 0.0,
             "height": 3.1000000000000023,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [

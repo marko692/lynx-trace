@@ -40,6 +40,8 @@ KIND = {  # parameter -> kind of comparison
     "facade.wall_coverage": "coverage", "facade.offset": "length",
     "facade.opening_height": "length", "facade.total_length": "length", "facade.total_opening_area": "area",
     "facade.plane": "plane", "facade.plane.length": "length",
+    "facade.existing_opening": "length", "facade.existing_opening.position": "length",
+    "facade.existing_opening.sill": "length", "facade.existing_opening.height": "length",
     "building.open_facade.total_length": "length", "building.open_facade.total_area": "area",
     "column": "position", "column.base_z": "length", "column.top_z": "length",
     "column.section.0": "length", "column.section.1": "length", "column.shape": "text",
@@ -216,10 +218,14 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
     seg_rows: dict[str, dict[tuple, list]] = {}
     col_rows: dict[str, dict[tuple, list]] = {}
     plane_rows: dict[tuple, list] = {}
+    eo_rows: dict[str, dict[tuple, list]] = {}
     for r in rows:
         p = r["parameter"]
         if p in PLANE_PARAMS:
             plane_rows.setdefault(tuple(_f(r[k]) for k in ("x1", "y1", "x2", "y2")), []).append(r)
+            continue
+        if p.startswith("facade.existing_opening"):
+            eo_rows.setdefault(r["storey"], {}).setdefault((_f(r["x1"]), _f(r["y1"])), []).append(r)
             continue
         if p.startswith("facade.") and p not in SCALAR_FACADE:
             seg_rows.setdefault(r["storey"], {}).setdefault(
@@ -250,6 +256,20 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
             checks.append(Check("facade.plane", "", f"({e['start'][0]:.3f}, {e['start'][1]:.3f})-({e['end'][0]:.3f}, "
                                 f"{e['end'][1]:.3f})", None, pl["height"], None, "", False,
                                 "plane in the result has no ground-truth plane within 0.5 m"))
+    for sk, groups in sorted(eo_rows.items()):
+        st = _storey(doc, sk)
+        eos = [o for s in (st.get("facade_segments", []) if st else []) for o in s.get("existing_openings", [])]
+        gl = list(groups.items())
+        m = _match(gl, eos, lambda g: g[0], lambda o: tuple(o["center"]))
+        for i, (key, grs) in enumerate(gl):
+            o = eos[m[i]] if i in m else None
+            for r in grs:
+                checks.append(_check_existing_opening(r, key, o, tolerance_scale))
+        for j, o in enumerate(eos):
+            if j not in set(m.values()):
+                checks.append(Check("facade.existing_opening", sk, f"({o['center'][0]:.3f}, {o['center'][1]:.3f})",
+                                    None, o["width"], None, "", False,
+                                    "opening in the result has no ground-truth opening within 0.5 m"))
     storey_keys = sorted(set(seg_rows) | set(col_rows) | {str(s.get("index")) for s in doc.get("storeys", [])},
                          key=lambda s: int(s) if s.isdigit() else 0)
     for sk in storey_keys:
@@ -349,6 +369,23 @@ def _check_segment(r, key, seg, ts) -> Check:
            "facade.wall_coverage": seg.get("wall_coverage"), "facade.offset": seg.get("offset_slab_to_wall"),
            "facade.opening_height": (seg.get("opening") or {}).get("clear_height")}[p]
     return _judge(p, sk, k, KIND[p], exp, act, ts, L)
+
+
+def _check_existing_opening(r, key, o, ts) -> Check:
+    p, sk = r["parameter"], r["storey"]
+    k = f"({key[0]:.3f}, {key[1]:.3f})"
+    exp = _expected(r)
+    if o is None:
+        return Check(p, sk, k, exp, None, None, "", False, "no result opening within 0.5 m")
+    act = {"facade.existing_opening": o.get("width"), "facade.existing_opening.position": o.get("position"),
+           "facade.existing_opening.sill": o.get("sill_height"), "facade.existing_opening.height": o.get("height")}[p]
+    if p == "facade.existing_opening":
+        d = math.hypot(o["center"][0] - key[0], o["center"][1] - key[1])
+        c = _judge(p, sk, k, "length", exp, act, ts)
+        if d > TOL_LENGTH * ts + EPS:
+            return Check(p, sk, k, exp, act, d * 1000.0, "mm", False, f"centre off by {d * 1000:.2f} mm")
+        return c
+    return _judge(p, sk, k, "length", exp, act, ts)
 
 
 def _check_plane(r, key, pl, ts) -> Check:

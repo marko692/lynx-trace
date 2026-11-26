@@ -41,6 +41,18 @@ facade.height,1,0.000000,8.000000,0.000000,0.000000,3.300000,m,
 facade.wall_coverage,1,0.000000,8.000000,0.000000,0.000000,0.937500,1,
 facade.offset,1,0.000000,8.000000,0.000000,0.000000,0.000000,m,
 facade.opening_height,1,0.000000,8.000000,0.000000,0.000000,3.000000,m,clear height: floor to floor minus the thickness of the slab above
+facade.existing_opening,1,2.750000,0.125000,,,1.500000,m,IfcWindow; value = width
+facade.existing_opening.position,1,2.750000,0.125000,,,2.750000,m,"centre, along the segment from its start"
+facade.existing_opening.sill,1,2.750000,0.125000,,,0.900000,m,above this storey's slab top
+facade.existing_opening.height,1,2.750000,0.125000,,,1.500000,m,
+facade.existing_opening,1,7.750000,0.125000,,,1.500000,m,IfcWindow; value = width
+facade.existing_opening.position,1,7.750000,0.125000,,,7.750000,m,"centre, along the segment from its start"
+facade.existing_opening.sill,1,7.750000,0.125000,,,0.900000,m,above this storey's slab top
+facade.existing_opening.height,1,7.750000,0.125000,,,1.500000,m,
+facade.existing_opening,1,11.875000,3.500000,,,1.000000,m,IfcDoor; value = width
+facade.existing_opening.position,1,11.875000,3.500000,,,3.500000,m,"centre, along the segment from its start"
+facade.existing_opening.sill,1,11.875000,3.500000,,,0.000000,m,above this storey's slab top
+facade.existing_opening.height,1,11.875000,3.500000,,,2.200000,m,
 facade.total_length,1,,,,,40.000000,m,
 facade.total_opening_area,1,,,,,120.000000,m2,
 facade.plane,,0.000000,0.000000,12.000000,0.000000,3.300000,m,value = plane height; x1..y2 = plan extent

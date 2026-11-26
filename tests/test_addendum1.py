@@ -71,3 +71,22 @@ def test_plane_evidence_and_confidence_come_from_members():
                        for r in p["segments"]]
         order = {"high": 2, "medium": 1, "low": 0}
         assert p["confidence"] == min(member_conf, key=order.get)
+
+
+def test_existing_openings_from_hosted_windows_and_doors():
+    doc, f = result("S1")
+    segs = doc["storeys"][0]["facade_segments"]
+    south = segs[0]["existing_openings"]
+    assert [o["ifc_class"] for o in south] == ["IfcWindow", "IfcWindow"]
+    assert [o["position"] for o in south] == [2.75, 7.75]
+    assert all(o["width"] == 1.5 and o["height"] == 1.5 and o["sill_height"] == 0.9 for o in south)
+    east = segs[1]["existing_openings"]
+    assert len(east) == 1 and east[0]["ifc_class"] == "IfcDoor" and east[0]["sill_height"] == 0.0
+    host = f.by_guid(east[0]["evidence"][1])
+    assert host.is_a("IfcWall")
+    assert segs[2]["existing_openings"] == [] and segs[3]["existing_openings"] == []
+
+
+def test_models_without_windows_have_empty_lists():
+    doc = result("S2")[0]
+    assert all(s["existing_openings"] == [] for st in doc["storeys"] for s in st["facade_segments"])

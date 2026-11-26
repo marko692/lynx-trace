@@ -27,6 +27,9 @@ facade.plane,,,,,,,m,"TEMPLATE: one row per facade plane: x1,y1 first and x2,y2 
 facade.plane.length,,,,,,,m,TEMPLATE: same x1..y2 as the plane row: length covered by facade segments
 building.open_facade.total_length,,,,,,,m,TEMPLATE: sum of the lengths of all facade planes
 building.open_facade.total_area,,,,,,,m2,TEMPLATE: sum over all facade segments of length x floor-to-floor
+facade.existing_opening,1,,,,,,m,"TEMPLATE: one row per window or door in an external wall: x1,y1 = centre in plan; value = width"
+facade.existing_opening.sill,1,,,,,,m,"TEMPLATE: same x1,y1: sill height above the storey's slab top"
+facade.existing_opening.height,1,,,,,,m,"TEMPLATE: same x1,y1: height of the window or door"
 column,1,,,,,,m,"TEMPLATE: one row per column: x1,y1 = centre of the column footprint; value empty"
 column.base_z,1,,,,,,m,"TEMPLATE: same x1,y1 as the column row"
 column.top_z,1,,,,,,m,"TEMPLATE: same x1,y1 as the column row"

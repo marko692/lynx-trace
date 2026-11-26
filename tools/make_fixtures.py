@@ -67,6 +67,19 @@ class Wall:
     base: float  # relative to storey elevation
     height: float
     external: object = True  # True, False, or None (no IsExternal property)
+    openings: list = field(default_factory=list)  # [WallOpening], addendum A3
+
+
+@dataclass
+class WallOpening:
+    """A window or door in a wall that runs along slab edge p->q (addendum A3)."""
+    cls: str  # IfcWindow or IfcDoor
+    edge: tuple  # (p, q): the slab edge the wall runs along
+    s0: float  # start along the edge, from p
+    width: float
+    sill: float  # above the storey's slab top
+    height: float
+    wall_t: float  # wall thickness (inward from the edge)
 
 
 @dataclass
@@ -240,16 +253,20 @@ def make_s1():
     t, h_wall, roof_t = 0.30, 3.0, 0.30
     outline = rect(0, 0, 12, 8)
     w = 0.25
+    south_edge, east_edge = ((0.0, 0.0), (12.0, 0.0)), ((12.0, 0.0), (12.0, 8.0))
     walls = [
-        Wall(rect(0, 0, 12, w), 0.0, h_wall),  # south, full length
+        Wall(rect(0, 0, 12, w), 0.0, h_wall, openings=[  # south, full length, two windows
+            WallOpening("IfcWindow", south_edge, 2.0, 1.5, 0.9, 1.5, w),
+            WallOpening("IfcWindow", south_edge, 7.0, 1.5, 0.9, 1.5, w)]),
         Wall(rect(0, 8 - w, 12, 8), 0.0, h_wall),  # north, full length
         Wall(rect(0, w, w, 8 - w), 0.0, h_wall),  # west, between
-        Wall(rect(12 - w, w, 12, 8 - w), 0.0, h_wall),  # east, between
+        Wall(rect(12 - w, w, 12, 8 - w), 0.0, h_wall, openings=[  # east, between, one door
+            WallOpening("IfcDoor", east_edge, 3.0, 1.0, 0.0, 2.2, w)]),
     ]
     st = Storey("Ground floor", 0.0, slabs=[Slab(outline, t, "BASESLAB", qto=False)], walls=walls,
                 roof=Roof(outline, roof_t, h_wall + roof_t))
-    return Building("S1", "S1", "base", "Single storey, rectangle 12.0 by 8.0 m, external walls, "
-                    "no TrueNorth in the file (default applies), no quantity sets.", [st], true_north=None)
+    return Building("S1", "S1", "base", "Single storey, rectangle 12.0 by 8.0 m, external walls with two "
+                    "windows and a door, no TrueNorth in the file (default applies), no quantity sets.", [st], true_north=None)
 
 
 def make_s2():
@@ -634,6 +651,9 @@ class Writer:
                 contained.append(self.write_slab(s, s_lp, f"{st.name} slab {i + 1}"))
             for i, w in enumerate(st.walls):
                 we = self.poly_element("IfcWall", f"{st.name} wall {i + 1}", w.footprint, s_lp, w.base, w.height)
+                for j, op in enumerate(w.openings):
+                    contained.append(self.write_wall_opening(we, op, s_lp, f"{st.name} wall {i + 1} {op.cls[3:].lower()} "
+                                                                           f"{j + 1}"))
                 if w.external is not None:
                     self.pset(we, "Pset_WallCommon", {"IsExternal": self.e("IfcBoolean", bool(w.external))})
                 contained.append(we)
@@ -688,6 +708,18 @@ class Writer:
                 self.e("IfcQuantityArea", Name="GrossArea", AreaValue=gross),
                 self.e("IfcQuantityArea", Name="NetArea", AreaValue=net),
             ])
+        return el
+
+    def write_wall_opening(self, wall, op, s_lp, name):
+        """IfcOpeningElement voiding the wall, filled by an IfcWindow or IfcDoor with a box body."""
+        p, q = op.edge
+        hole = strip(p, q, -op.wall_t - 0.05, 0.05, op.s0, op.s0 + op.width)
+        body = strip(p, q, -op.wall_t / 2 - 0.05, -op.wall_t / 2 + 0.05, op.s0, op.s0 + op.width)
+        o = self.poly_element("IfcOpeningElement", f"{name} opening", hole, s_lp, op.sill, op.height, "OPENING")
+        self.root("IfcRelVoidsElement", None, RelatingBuildingElement=wall, RelatedOpeningElement=o)
+        el = self.poly_element(op.cls, name, body, s_lp, op.sill, op.height,
+                               "WINDOW" if op.cls == "IfcWindow" else "DOOR")
+        self.root("IfcRelFillsElement", None, RelatingOpeningElement=o, RelatedBuildingElement=el)
         return el
 
     def write_curtain_wall(self, cw, s_lp, name):
@@ -845,10 +877,25 @@ class GT:
                 seg_len_sum += L
                 open_area_sum += L * ch
                 self.planes_in.append((P1, P2, st.elevation, f2f, L))
+            for w in st.walls:
+                for op in w.openings:
+                    self.add_existing_opening(op, idx, st)
             self.add("facade.total_length", seg_len_sum, "m", idx)
             self.add("facade.total_opening_area", open_area_sum, "m2", idx)
             for c in st.columns:
                 self.add_column(c, idx, sts)
+
+    def add_existing_opening(self, op, idx, st):
+        p, q = op.edge
+        L = math.hypot(q[0] - p[0], q[1] - p[1])
+        ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+        sc = op.s0 + op.width / 2
+        centre = (p[0] + ux * sc - uy * (op.wall_t / 2), p[1] + uy * sc + ux * (op.wall_t / 2))  # wall centre line, inside
+        C = self.P(centre)
+        self.add("facade.existing_opening", op.width, "m", idx, C, note=f"{op.cls}; value = width")
+        self.add("facade.existing_opening.position", sc, "m", idx, C, note="centre, along the segment from its start")
+        self.add("facade.existing_opening.sill", op.sill, "m", idx, C, note="above this storey's slab top")
+        self.add("facade.existing_opening.height", op.height, "m", idx, C)
 
     def add_planes(self):
         """Façade planes (addendum A2), from the generator's own segments in project coordinates."""

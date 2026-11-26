@@ -61,6 +61,8 @@ def collect(f) -> dict:
         "column": list(f.by_type("IfcColumn")),
         "proxy": list(f.by_type("IfcBuildingElementProxy")),
         "member": list(f.by_type("IfcMember")),
+        "window": list(f.by_type("IfcWindow")),
+        "door": list(f.by_type("IfcDoor")),
     }
 
 

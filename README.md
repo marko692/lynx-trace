@@ -9,6 +9,7 @@ Lynxcraft d.o.o. built this proof of concept for the AMALTEA open call, Challeng
 - Not a web application, API, server or database. It is a command-line tool and a Python package.
 - Not an AI tool. There are no AI or network calls at run time; the same file always gives the same result.
 - It does not edit or write IFC files, does not extract curtain-wall panel detail, and does not map to any third-party design tool.
+- **Open façade, opening dimensions, floor heights**: the call's terms. Here the open façade is read as the façade planes (their length and height) and the building's overall length and width; this reading is to be confirmed with the AMALTEA mentor (QUESTIONS.md Q40).
 - **Not yet validated on real models.** The synthetic results below show that the code matches its own definitions. They are not evidence of accuracy on real models. Accuracy on real models will only be reported once architects have measured ground truth blind (see `docs/ground-truth-protocol.md`).
 
 ## Results
@@ -26,7 +27,7 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | Dimensional deviation | 0.000 / 0.036 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
 | Completeness | 100.0 % (mean over 25 models, against ground truth) | not yet measured | self-declared: 93.0 % (mean over 4 models) |
 | Traceability | 100.0 % (lowest of 25 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 0.94 s median, 1.09 s slowest (25 models) | not yet measured | 2.24 s median, 5.69 s slowest (4 models) |
+| Processing time | 0.82 s median, 0.99 s slowest (25 models) | not yet measured | 2.94 s median, 11.33 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 21 of 21 variants pass against their ground truth | not yet measured | not applicable |
 

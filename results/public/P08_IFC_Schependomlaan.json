@@ -17266,6 +17266,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -17316,6 +17317,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -17366,6 +17368,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -17416,6 +17419,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -19087,7 +19091,8 @@
               "3Yfh_tf2L3dOftkR7mQtLp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -19214,6 +19219,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -19347,7 +19353,8 @@
               "3Yfh_tf2L3dOftkR7mQtLp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -19482,7 +19489,8 @@
               "3Yfh_tf2L3dOftkR7mQtLp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -19621,7 +19629,8 @@
               "1OIsB5jXb41PiO2kBNmaM4"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -19756,7 +19765,8 @@
               "2aLZDRWLv3kBhXLwCrnxSH"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -19887,7 +19897,8 @@
               "2aLZDRWLv3kBhXLwCrnxSH"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -20014,6 +20025,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -20155,7 +20167,8 @@
               "2aLZDRWLv3kBhXLwCrnxSH"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -20282,6 +20295,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -20415,7 +20429,8 @@
               "2aLZDRWLv3kBhXLwCrnxSH"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -20550,7 +20565,8 @@
               "2aLZDRWLv3kBhXLwCrnxSH"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -20691,7 +20707,8 @@
               "2TidtDbWz2HfSqssh$GYwZ"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -20832,7 +20849,8 @@
               "2TidtDbWz2HfSqssh$GYwZ"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -20967,7 +20985,8 @@
               "1y_z8K3DLD8P7YJTBHImTW"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -21114,7 +21133,8 @@
               "1y_z8K3DLD8P7YJTBHImTW"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -21261,7 +21281,8 @@
               "1y_z8K3DLD8P7YJTBHImTW"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -21408,7 +21429,8 @@
               "1y_z8K3DLD8P7YJTBHImTW"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -21543,7 +21565,8 @@
               "1y_z8K3DLD8P7YJTBHImTW"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -21688,7 +21711,8 @@
               "0R4623l2TDzenWFiIiswM1"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -21819,7 +21843,8 @@
               "0R4623l2TDzenWFiIiswM1"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -21964,7 +21989,8 @@
               "1kiS27OUHAY8wNtz_qX8bj"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -22105,7 +22131,8 @@
               "2hh9UjWIL2w9WwuMjzqstz"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -22262,7 +22289,8 @@
               "3BapTVi1vFMBnwVYgcGczp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -22419,7 +22447,8 @@
               "2ah3ltN7nCQ9VF6L1zEK1m"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -22558,7 +22587,8 @@
               "08ZXIC9eHDWRVFOlPhj72E"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -22719,7 +22749,8 @@
               "08ZXIC9eHDWRVFOlPhj72E"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -22860,7 +22891,8 @@
               "08ZXIC9eHDWRVFOlPhj72E"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -22995,7 +23027,8 @@
               "3o6eM88iDBLBW61gt9z35u"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -23136,7 +23169,8 @@
               "1qvBT5n4r5kOSwFD9L8K0o"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -23273,7 +23307,8 @@
               "1qvBT5n4r5kOSwFD9L8K0o"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -23400,6 +23435,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -23547,7 +23583,8 @@
               "3LhtKzwFz6VPKSl6QvG8CQ"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -23682,7 +23719,8 @@
               "23_XwbBRjAB8x$lT1cavmp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -23829,7 +23867,8 @@
               "23_XwbBRjAB8x$lT1cavmp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -23976,7 +24015,8 @@
               "23_XwbBRjAB8x$lT1cavmp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -24123,7 +24163,8 @@
               "23_XwbBRjAB8x$lT1cavmp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -24258,7 +24299,8 @@
               "23_XwbBRjAB8x$lT1cavmp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -24399,7 +24441,8 @@
               "1OIsB5jXb41PiO2kBNmaM4"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -24540,7 +24583,8 @@
               "1OIsB5jXb41PiO2kBNmaM4"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -24675,7 +24719,8 @@
               "3Yfh_tf2L3dOftkR7mQtLp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -24806,7 +24851,8 @@
               "3Yfh_tf2L3dOftkR7mQtLp"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -24933,6 +24979,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -26550,7 +26597,8 @@
               "1Kvhfn7iT0lvacFUqniu5y"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -26669,7 +26717,8 @@
               "1Kvhfn7iT0lvacFUqniu5y"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -26792,7 +26841,8 @@
               "0QENsgqy1AHgG_7VgYdbwc"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -26911,7 +26961,8 @@
               "0W2prqqkT7HxP90f8uQS80"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -27028,7 +27079,8 @@
               "0W2prqqkT7HxP90f8uQS80"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -27147,7 +27199,8 @@
               "0W2prqqkT7HxP90f8uQS80"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -27274,7 +27327,8 @@
               "0oWjkdPRH11hIjsKRnvymk"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -27401,7 +27455,8 @@
               "0oWjkdPRH11hIjsKRnvymk"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -27518,7 +27573,8 @@
               "2qZf7$0pX6jh2ueXurPaRM"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -27645,7 +27701,8 @@
               "2qZf7$0pX6jh2ueXurPaRM"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -27774,7 +27831,8 @@
               "2qZf7$0pX6jh2ueXurPaRM"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -27901,7 +27959,8 @@
               "2qZf7$0pX6jh2ueXurPaRM"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -28018,7 +28077,8 @@
               "2qZf7$0pX6jh2ueXurPaRM"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -28149,7 +28209,8 @@
               "3kQNZLqVfDcRRvBkM1IMS9"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -28266,7 +28327,8 @@
               "3kQNZLqVfDcRRvBkM1IMS9"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -28395,7 +28457,8 @@
               "06YbFx9M15FBLOYIMVt2$r"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -28524,7 +28587,8 @@
               "3y2ALpG0z8_OFPbRCDWgIT"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -28637,6 +28701,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -28752,6 +28817,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -28867,6 +28933,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -28984,7 +29051,8 @@
               "03i6tXqM92pRcyXdK4pHfZ"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -29114,7 +29182,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -29230,6 +29299,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -29348,6 +29418,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -29466,6 +29537,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -29584,6 +29656,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -29715,7 +29788,8 @@
               "0ZzyGbASLD1wvphFCXGJtB"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -29831,6 +29905,7 @@
               "1 of 3 sample points have nothing above; the others decide"
             ]
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -29946,6 +30021,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -30064,6 +30140,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -30182,6 +30259,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -30300,6 +30378,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -30418,6 +30497,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -30550,7 +30630,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -30666,6 +30747,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -30784,6 +30866,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -30902,6 +30985,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -31020,6 +31104,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -31145,7 +31230,8 @@
               "0Afia98bP9KBSQQT1fcIdJ"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -31258,6 +31344,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -31373,6 +31460,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -31490,7 +31578,8 @@
               "2WhALKJ6HDCBIy$zrtx8Xo"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -31603,6 +31692,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -31718,6 +31808,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -31833,6 +31924,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -31948,6 +32040,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -32063,6 +32156,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -32178,6 +32272,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -32293,6 +32388,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -32408,6 +32504,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -32535,7 +32632,8 @@
               "0GDbLsPyr8u8sjnEP52zPP"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -32652,7 +32750,8 @@
               "0GDbLsPyr8u8sjnEP52zPP"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -32769,7 +32868,8 @@
               "12tm$BD113oAzHX6K_xB_Z"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -32900,7 +33000,8 @@
               "12tm$BD113oAzHX6K_xB_Z"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -33017,7 +33118,8 @@
               "1fRPC59i5A$Bo5RZ$znSER"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -33144,7 +33246,8 @@
               "1fRPC59i5A$Bo5RZ$znSER"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -33273,7 +33376,8 @@
               "1fRPC59i5A$Bo5RZ$znSER"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -33400,7 +33504,8 @@
               "1fRPC59i5A$Bo5RZ$znSER"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -33517,7 +33622,8 @@
               "1fRPC59i5A$Bo5RZ$znSER"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -33644,7 +33750,8 @@
               "0QENsgqy1AHgG_7VgYdbwc"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -33771,7 +33878,8 @@
               "0QENsgqy1AHgG_7VgYdbwc"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -33890,7 +33998,8 @@
               "1Kvhfn7iT0lvacFUqniu5y"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         }
       ],
       "columns": [
@@ -35069,7 +35178,8 @@
               "0MTjgouej41vc5kR6nZXQG"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35157,7 +35267,8 @@
               "2NATeAkvnCxgoLp$zXNJDG"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35253,7 +35364,8 @@
               "23jZ8BYuD3JQAc1sRY1ypr"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35341,7 +35453,8 @@
               "3rT2B46bX7bfYW98$CQ_BF"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35427,7 +35540,8 @@
               "2ebzGcSDj2Cf3lvWw81TRa"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35515,7 +35629,8 @@
               "3x3aB3jdLDwecrkVRvbpz7"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35613,7 +35728,8 @@
               "1CdYrpLtD2wuxJCq5tooJl"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35727,7 +35843,8 @@
               "1CdYrpLtD2wuxJCq5tooJl"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35813,7 +35930,8 @@
               "3C2fvEKUr00BlwuG1or05l"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -35915,7 +36033,8 @@
               "3VK06fkLr3MfpgZhk2ZxRI"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -36005,7 +36124,8 @@
               "3AqFO5i0TDCQqSc0OVWUzc"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -36089,6 +36209,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -36183,7 +36304,8 @@
               "3RcgO_0A18ORamoBzt$oQ9"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -36275,7 +36397,8 @@
               "1S4kav8FL1RQylSmEgz4YB"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -36359,6 +36482,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -36461,7 +36585,8 @@
               "1pRH$qNy55BR7B$JxNXYH$"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -36547,7 +36672,8 @@
               "3pG6Qgm9z3BByeQ1OKEmau"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -36661,7 +36787,8 @@
               "3pG6Qgm9z3BByeQ1OKEmau"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -36759,7 +36886,8 @@
               "23jZ8BYuD3JQAc1sRY1ypr"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -36847,7 +36975,8 @@
               "230CzH9r97RxWhaS7vmI4K"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         }
       ],
       "columns": [
@@ -38139,7 +38268,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -38273,6 +38403,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -38409,6 +38540,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -38545,6 +38677,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -38681,6 +38814,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -38817,6 +38951,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -38953,6 +39088,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -39089,6 +39225,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -39225,6 +39362,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -39361,6 +39499,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -39499,7 +39638,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -39633,6 +39773,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -39769,6 +39910,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -39905,6 +40047,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -40041,6 +40184,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -40177,6 +40321,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -40313,6 +40458,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -40449,6 +40595,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -40585,6 +40732,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -40721,6 +40869,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -40857,6 +41006,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -40993,6 +41143,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -41129,6 +41280,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -41265,6 +41417,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -41401,6 +41554,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -41537,6 +41691,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42118,6 +42273,7 @@
               "1 of 3 sample points have nothing above; the others decide"
             ]
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42181,6 +42337,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42241,6 +42398,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42301,6 +42459,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42364,6 +42523,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42424,6 +42584,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42487,6 +42648,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42550,6 +42712,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42613,6 +42776,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -42678,7 +42842,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -42747,7 +42912,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -42816,7 +42982,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -42885,7 +43052,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -42948,7 +43116,8 @@
               "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -43009,6 +43178,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -43069,6 +43239,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -43132,6 +43303,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -43192,6 +43364,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -43252,6 +43425,7 @@
             ],
             "confidence": "high"
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -43315,6 +43489,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }

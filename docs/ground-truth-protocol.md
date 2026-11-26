@@ -66,6 +66,8 @@ All lengths in metres, areas in square metres, angles in degrees.
 | `facade.plane.length` | Same coordinates as the plane row: the length along the plane that is covered by façade segments (gaps not counted). |
 | `building.open_facade.total_length` | The sum of the lengths of all façade planes. |
 | `building.open_facade.total_area` | The sum over all façade segments of length times floor-to-floor height. |
+| `facade.existing_opening` | One row per window or door in an external wall: `x1,y1` = its centre in plan; `value` = its width. |
+| `facade.existing_opening.position`, `.sill`, `.height` | Same `x1,y1`: distance of its centre along the façade segment from the segment's start; sill height above this storey's floor-slab top; its height. |
 | `column` | One row per column in the storey that contains it: `x1,y1` = centre of the column's plan footprint; leave `value` empty. A column that runs through several storeys is listed once, in the storey that contains it. |
 | `column.base_z`, `.top_z` | Lowest and highest point of the column. |
 | `column.section.0`, `.section.1` | The column's cross-section: larger side, then smaller side (for a round column: the diameter twice). |

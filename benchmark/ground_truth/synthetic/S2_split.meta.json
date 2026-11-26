@@ -120,7 +120,8 @@
             ],
             "base": 0.0,
             "height": 3.05,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -143,7 +144,8 @@
             ],
             "base": 0.0,
             "height": 3.05,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [
@@ -440,7 +442,8 @@
             ],
             "base": 0.0,
             "height": 3.05,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -463,7 +466,8 @@
             ],
             "base": 0.0,
             "height": 3.05,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [
@@ -786,7 +790,8 @@
             ],
             "base": 0.0,
             "height": 3.05,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -809,7 +814,8 @@
             ],
             "base": 0.0,
             "height": 3.05,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [
@@ -1106,7 +1112,8 @@
             ],
             "base": 0.0,
             "height": 3.0,
-            "external": true
+            "external": true,
+            "openings": []
           },
           {
             "footprint": [
@@ -1129,7 +1136,8 @@
             ],
             "base": 0.0,
             "height": 3.0,
-            "external": true
+            "external": true,
+            "openings": []
           }
         ],
         "curtain_walls": [

@@ -28,6 +28,7 @@ These limits are deliberate for a proof of concept, or follow from the specifica
 - Façade planes group segments by direction and line only. Two wings whose façades lie on one line form one plane, with a gap that is not counted in its length but is inside its extent.
 - `columns_along` lists every column element, so a column grid repeated on several storeys appears once per storey; `bays` merge positions within 1 mm.
 - The open-façade total area is the gross area, floor to floor (Q44). The clear opening area is reported per storey.
+- Existing windows and doors (A3) are found only through their host-wall relationship; windows without it, and windows in curtain walls, are not listed. Their sizes come from the element geometry, which may include frames and linings.
 
 ## Inputs
 

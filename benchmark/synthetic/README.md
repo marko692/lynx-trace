@@ -7,7 +7,7 @@ Synthetic results show that the code matches its own definitions. They are not e
 
 | ID | Base | Variant | Schema | Unit | Description |
 |---|---|---|---|---|---|
-| S1 | S1 | base | IFC4 | m | Single storey, rectangle 12.0 by 8.0 m, external walls, no TrueNorth in the file (default applies), no quantity sets. |
+| S1 | S1 | base | IFC4 | m | Single storey, rectangle 12.0 by 8.0 m, external walls with two windows and a door, no TrueNorth in the file (default applies), no quantity sets. |
 | S2 | S2 | base | IFC4 | m | Four storeys, rectangle 24.0 by 12.0 m, floor to floor 3.3 m, column grid at 6.0 m, curtain walls on the long facades, solid external walls on the short facades, map conversion, quantity sets. |
 | S2_mm | S2 | mm | IFC4 | mm | Four storeys, rectangle 24.0 by 12.0 m, floor to floor 3.3 m, column grid at 6.0 m, curtain walls on the long facades, solid external walls on the short facades, map conversion, quantity sets. Variant: project length unit is millimetres. |
 | S2_ifc2x3 | S2 | ifc2x3 | IFC2X3 | m | Four storeys, rectangle 24.0 by 12.0 m, floor to floor 3.3 m, column grid at 6.0 m, curtain walls on the long facades, solid external walls on the short facades, map conversion, quantity sets. Variant: written as IFC2X3 (no quantity sets: their IFC2X3 names are not verified, see Q13). |

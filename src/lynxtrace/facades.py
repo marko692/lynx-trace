@@ -158,6 +158,7 @@ def storey_segments(ctx, st, res):
             "evidence": _uniq(ev), "confidence": conf,
         }
         seg["opening"] = opening(ctx, st, res, p, q, L, f2f, conf)
+        seg["existing_openings"] = existing_openings(ctx, st, p, q, L, used, seg["opening"].get("slab_top"), f2f)
         if reasons:
             seg["reasons"] = reasons
         if warnings:
@@ -238,6 +239,54 @@ def opening(ctx, st, res, p, q, L, f2f, seg_conf):
                 "confidence": conf})
     if warnings:
         out["warnings"] = warnings
+    return out
+
+
+def _host_wall(el):
+    """The wall a window or door fills: IfcRelFillsElement -> IfcOpeningElement -> IfcRelVoidsElement."""
+    for rel in getattr(el, "FillsVoids", None) or []:
+        op = rel.RelatingOpeningElement
+        for v in getattr(op, "VoidsElements", None) or []:
+            return v.RelatingBuildingElement
+    return None
+
+
+def existing_openings(ctx, st, p, q, L, used_walls, slab_top, f2f) -> list:
+    """Windows and doors in the walls that support this segment (addendum A3, Should; Q48)."""
+    hosts = {w.guid: w for w in used_walls}
+    if not hosts:
+        return []
+    ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+    nx, ny = uy, -ux
+    base = slab_top if slab_top is not None else st.elevation
+    out = []
+    for el in ctx.elements["window"] + ctx.elements["door"]:
+        host = _host_wall(el)
+        if host is None or host.GlobalId not in hosts:
+            continue
+        m = ctx.meshes.get(el.GlobalId)
+        if m is None or m.empty:
+            continue
+        xy = m.verts[:, :2]
+        s = (xy[:, 0] - p[0]) * ux + (xy[:, 1] - p[1]) * uy
+        dn = (xy[:, 0] - p[0]) * nx + (xy[:, 1] - p[1]) * ny
+        smin, smax = float(s.min()), float(s.max())
+        sc = (smin + smax) / 2
+        if not (0.0 <= sc <= L):
+            continue
+        if base is not None and f2f is not None and not (base - 0.01 <= m.zmin < base + f2f - 0.01):
+            continue
+        dc = (float(dn.min()) + float(dn.max())) / 2
+        w = hosts[host.GlobalId]
+        out.append({
+            "global_id": el.GlobalId, "ifc_class": el.is_a(),
+            "center": [p[0] + ux * sc + nx * dc, p[1] + uy * sc + ny * dc],
+            "position": sc, "start": smin, "end": smax, "width": smax - smin,
+            "sill_height": (m.zmin - base) if base is not None else None, "height": m.zmax - m.zmin,
+            "evidence": [el.GlobalId, host.GlobalId],
+            "confidence": C.HIGH if w.external is True else C.for_triggers(["class_inferred"]),
+        })
+    out.sort(key=lambda o: (o["position"], o["global_id"]))
     return out
 
 

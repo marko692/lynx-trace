@@ -475,6 +475,12 @@
         },
         "opening": {
           "$ref": "#/$defs/opening"
+        },
+        "existing_openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/existing_opening"
+          }
         }
       }
     },
@@ -907,6 +913,66 @@
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+    "existing_opening": {
+      "description": "A window or door in a wall that supports the segment (addendum 1, A3).",
+      "type": "object",
+      "required": [
+        "global_id",
+        "ifc_class",
+        "center",
+        "position",
+        "width",
+        "sill_height",
+        "height",
+        "evidence",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "global_id": {
+          "$ref": "#/$defs/globalid"
+        },
+        "ifc_class": {
+          "type": "string"
+        },
+        "center": {
+          "$ref": "#/$defs/point2"
+        },
+        "position": {
+          "type": "number"
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sill_height": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          },
+          "minItems": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
         }
       }
     }

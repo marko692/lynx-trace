@@ -118,6 +118,10 @@ def round_document(doc: dict) -> dict:
             for k in ("length", "clear_height", "floor_to_floor", "slab_top"):
                 op[k] = r(op[k], T.ROUND_LENGTH)
             op["area"] = r(op["area"], T.ROUND_AREA)
+            for eo in seg.get("existing_openings", []):
+                eo["center"] = rp(eo["center"])
+                for k in ("position", "start", "end", "width", "sill_height", "height"):
+                    eo[k] = r(eo.get(k), T.ROUND_LENGTH)
             seg["start"], seg["end"] = rp(seg["start"]), rp(seg["end"])
             seg["length"] = r(seg["length"], T.ROUND_LENGTH)
             seg["height"] = r(seg["height"], T.ROUND_LENGTH)

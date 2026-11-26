@@ -1,6 +1,6 @@
 # LYNX TRACE v0.1: proof-of-concept report
 
-Lynxcraft d.o.o., 26 November 2026. This report states only what the evaluation script measured (rule R10).
+Lynxcraft d.o.o., 26 November 2026. This report states only what the evaluation script measured (rule R10). It covers `SPEC.md` and `SPEC_ADDENDUM_1.md` (façade openings and façade planes). The call's terms are used where they apply: open façade, opening dimensions, floor heights.
 
 ## 1. What was built
 
@@ -8,16 +8,19 @@ Lynxcraft d.o.o., 26 November 2026. This report states only what the evaluation 
 |---|---|
 | Python package `lynxtrace` with command line `extract`, `validate`, `compare`, `evaluate`, `benchmark run` | done |
 | JSON output format with JSON Schema (draft 2020-12); every output is validated | done |
-| Grasshopper reader: `grasshopper/core.py` (pure Python, unit-tested) and `grasshopper/lynxtrace_reader.py` (Rhino 8 Script component, 65 lines) | done; **the component script is untested inside Rhino** |
+| Addendum A1: opening dimensions per façade segment (length, clear height, floor-to-floor, area, evidence) and per-storey totals | done |
+| Addendum A2: façade planes across storeys (extent, length, height, area, storey levels, member segments, columns along, bays) and the open-façade total length and area | done, bays included (Should) |
+| Addendum A3 (Should): existing windows and doors per façade segment | done; see section 2 for what it finds on the public models |
+| Grasshopper reader: `grasshopper/core.py` (pure Python, unit-tested) and `grasshopper/lynxtrace_reader.py` (Rhino 8 Script component, 69 lines), with per-segment and per-plane outputs | done; **the component script is untested inside Rhino** |
 | `.3dm` exporter (`tools/export_3dm.py`, `extract --3dm`) on named layers | done, tested by reading the file back with rhino3dm |
-| Synthetic fixture generator with analytical ground truth (24 models: S1 to S4, ten variants each of S2 and S4) | done |
+| Synthetic fixture generator with analytical ground truth (25 models: S1 to S4, ten variants each of S2 and S4, and the addendum's `S4_setback`), including clear heights, façade planes and, on S1, two windows and a door | done |
 | Public-model fetcher with sources, licences and pinned SHA-256 hashes | done; P05 to P08 downloaded and extracted on 26 Nov 2026 |
 | Ground-truth templates for A01 to A04 and P05 to P08 | done, empty by design (rule R6) |
 | Evaluation: RESULTS.md, RESULTS.csv, FAILURES.md, the six KPIs | done |
 | Documents: definitions, confidence, ground-truth protocol, Grasshopper guide, usability test, known limits | done |
 | Should: static HTML plan report per model | done |
 
-The test suite (`python -m pytest -q`) has 363 tests; all pass, none is skipped or marked as expected to fail. The network is blocked for the whole test session.
+The test suite (`python -m pytest -q`) has 410 tests; all pass, none is skipped or marked as expected to fail. The network is blocked for the whole test session.
 
 ## 2. Results by class
 
@@ -34,7 +37,7 @@ The block below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | Dimensional deviation | 0.000 / 0.036 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
 | Completeness | 100.0 % (mean over 25 models, against ground truth) | not yet measured | self-declared: 93.0 % (mean over 4 models) |
 | Traceability | 100.0 % (lowest of 25 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 0.94 s median, 1.09 s slowest (25 models) | not yet measured | 2.24 s median, 5.69 s slowest (4 models) |
+| Processing time | 0.82 s median, 0.99 s slowest (25 models) | not yet measured | 2.94 s median, 11.33 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 21 of 21 variants pass against their ground truth | not yet measured | not applicable |
 
@@ -58,6 +61,11 @@ How to read the class P numbers:
   - P06 Institute: the height runs from the basement floor ("Keller", −3.0 m), because Z_base is the lowest FLOOR or BASESLAB slab.
   - P07 Duplex: has no TrueNorth, so the IFC default is assumed and all azimuths are low confidence. One storey shows a hole of about 0 m²: a sliver 56 mm long and 0.43 mm wide between two slabs, which snapping to the 0.5 mm grid did not close. That storey's slabs also include finish-floor layers (wood, ceramic tile) exported as IfcSlab FLOOR.
   - P08 Schependomlaan: four walls ("dakopstand") have no producible geometry and are listed as warnings; outlines have up to 62 façade segments per storey.
+- Opening dimensions and façade planes on the public models (no ground truth yet):
+  - Façade planes: P05 8, P06 18, P07 11, P08 113 (P08 has many short outline edges).
+  - Clear heights are `null`, with a reason, where roof slabs sit in the storey itself: then the roof is "this storey's slab" and nothing lies above it (P05 attic storey, P06 "Dachgeschoss" with 21 ROOF slabs, P08 storey 5 with 44 ROOF slabs). This is the Q38 question again. P08's top storey "04 dak" is the roof level itself (its slabs are typed FLOOR), so 13 of its 20 segments correctly have nothing above. Totals of storeys with a `null` clear height are `null` too (Q43).
+  - A few clear heights are large (P06 up to 5.8 m, P08 up to 9.3 m), where the slab above is missing over a double-height space.
+  - Existing windows and doors (A3) listed: P05 11 of 16, P06 176 of 283, P07 1 of 38, P08 0 of 464. In P08, 390 of the 464 have no host-wall relationship in the file; in P07 and P08 most of the rest sit in walls that do not pass the 0.5 m support test against the slab edge of their storey (for example where partial or finish-floor slabs make the outline). A3 needs both the relationship and the support test (Q48).
 - Class A shows "not yet measured": no authored model exists yet.
 
 ## 3. Failures and their causes
@@ -113,8 +121,17 @@ Each item is described in full in `QUESTIONS.md`, with the conservative choice t
 | Q33 | which walls support a storey | any candidate overlapping the storey's height band |
 | Q34 | shape of `holes` and `map_conversion` | value objects with object values |
 | Q35 | P07 source | buildingSMART community copy, approved by the project lead on 26 Nov 2026 |
-| Q38 | sloped roof slabs in a floor storey | kept as specified: they join the outline, thickness = vertical extent, with a warning |
+| Q38 | roof slabs in a floor storey | kept as specified: they join the outline, thickness = vertical extent, with a warning; this also blanks clear heights there |
 | Q39 | tiny holes from gaps between slabs | kept as specified: every interior ring is a hole |
+| Q40 | "total length and width of the open façade" | length and height of each façade plane, plus the building's overall length and width; **to be confirmed with the AMALTEA mentor in month 1** |
+| Q41 | what is "the slab above" | any non-LANDING IfcSlab, or an IfcRoof or its parts |
+| Q42 | clear height from three samples | smallest value over the quarter points and midpoint |
+| Q43 | totals with a missing value | null with a reason, never a partial sum |
+| Q44 | plane grouping, length and area | first matching plane; union length; area = sum of length x floor-to-floor |
+| Q45 | columns along a plane | within 1.0 m and inside the extent; each element listed; bays from distinct positions |
+| Q46 | segment references | 1-based storey index, 0-based segment position |
+| Q47 | setback variant | storeys 5 and 6 set back 4 m on the west; terrace roof over the strip |
+| Q48 | existing openings | only through the host-wall relationship to a supporting wall |
 
 ## 5. What a human still has to do
 
@@ -122,8 +139,9 @@ Each item is described in full in `QUESTIONS.md`, with the conservative choice t
 2. **Blind ground truth**: architects fill in `benchmark/ground_truth/authored/A01.csv` to `A04.csv` and `public/P05.csv` to `P08.csv`, following `docs/ground-truth-protocol.md`, without seeing any LYNX TRACE output first. The public-model results are already in `results/public/`, so whoever measures P05 to P08 must not open that folder before finishing. Only then do classes A and P get deviation and completeness figures.
 3. **Rhino test**: run the checklist in `docs/grasshopper.md` in Rhino 8 and record the result.
 4. **Usability test**: run `docs/usability-test.md` with at least one architect who does not program.
-5. **Decide the open questions** in section 4 (or confirm the choices), in particular Q38 (sloped roof slabs) and Q39 (tiny holes) raised by the public models, and confirm the IFC2X3 base-quantity names (Q13).
-6. Run the tests on macOS and Linux.
+5. **Decide the open questions** in section 4 (or confirm the choices), in particular Q38 (roof slabs in floor storeys, which also blank clear heights) and Q39 (tiny holes) raised by the public models, and confirm the IFC2X3 base-quantity names (Q13).
+6. **Confirm the reading of "open façade" with the AMALTEA mentor in month 1** (Q40).
+7. Run the tests on macOS and Linux.
 
 No accuracy claim about real models may be made until steps 1 and 2 are done (rule R10).
 

@@ -1650,6 +1650,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1702,7 +1703,8 @@
               "064xwWwBfJiAulBdZM49wI"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -1797,7 +1799,8 @@
               "064xwWwBfJiAulBdZM49wI"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -1848,6 +1851,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2283,6 +2287,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2335,7 +2340,8 @@
               "0U_VI65RbLdPiG4Kl9LCPZ"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -2430,7 +2436,8 @@
               "0U_VI65RbLdPiG4Kl9LCPZ"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -2481,6 +2488,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2883,6 +2891,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -2935,7 +2944,8 @@
               "1ebO3aPQ9OGe8ykx_cq3jf"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -3030,7 +3040,8 @@
               "1ebO3aPQ9OGe8ykx_cq3jf"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -3081,6 +3092,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -3483,6 +3495,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -3535,7 +3548,8 @@
               "3nzxDm159OJB2ZqRTQcMaw"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -3630,7 +3644,8 @@
               "3nzxDm159OJB2ZqRTQcMaw"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -3681,6 +3696,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -4083,6 +4099,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -4135,7 +4152,8 @@
               "1$XtDR4enOOwjdIiUTiGsm"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -4230,7 +4248,8 @@
               "1$XtDR4enOOwjdIiUTiGsm"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -4281,6 +4300,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -4683,6 +4703,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -4735,7 +4756,8 @@
               "3NUUoYfynL7PwglLoUgz6o"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -4830,7 +4852,8 @@
               "3NUUoYfynL7PwglLoUgz6o"
             ],
             "confidence": "high"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -4881,6 +4904,7 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]

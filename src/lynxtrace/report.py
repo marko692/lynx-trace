@@ -111,6 +111,11 @@ def _plan_svg(doc, st, frame: _Frame) -> str:
     return "".join(out)
 
 
+def _openings_text(items) -> str:
+    return "; ".join(f"{o['ifc_class'][3:]} {o['width']:.2f} x {o['height']:.2f} at {o['position']:.2f}"
+                     + (f", sill {o['sill_height']:.2f}" if o.get("sill_height") is not None else "") for o in items)
+
+
 def render(doc: dict) -> str:
     src, b, site = doc["source"], doc["building"], doc["site"]
     all_pts = []
@@ -174,7 +179,8 @@ def render(doc: dict) -> str:
         if segs:
             h.append("<h3>Façade segments</h3><div class=wrap><table><tr><th>#</th><th>Start</th><th>End</th>"
                      "<th>Length m</th><th>Floor height m</th><th>Clear height m</th><th>Opening area m²</th>"
-                     "<th>Azimuth deg</th><th>Wall coverage</th><th>Offset m</th><th>Confidence</th></tr>")
+                     "<th>Azimuth deg</th><th>Wall coverage</th><th>Offset m</th><th>Windows and doors</th>"
+                     "<th>Confidence</th></tr>")
             for i, s in enumerate(segs, start=1):
                 off = _num(s["offset_slab_to_wall"]) if s["offset_slab_to_wall"] is not None else \
                     f"null <span class=muted>({_e((s.get('reasons') or {}).get('offset_slab_to_wall'))})</span>"
@@ -182,7 +188,8 @@ def render(doc: dict) -> str:
                          f"{_num(s['end'][1])}</td><td class=num>{_num(s['length'])}</td><td class=num>"
                          f"{_num(s['height'])}</td><td class=num>{_num(s['opening']['clear_height'])}</td><td class=num>"
                          f"{_num(s['opening']['area'], 2)}</td><td class=num>{_num(s['azimuth'], 2)}</td><td class=num>"
-                         f"{s['wall_coverage']:.3f}</td><td class=num>{off}</td><td>{_conf(s['confidence'])}</td></tr>")
+                         f"{s['wall_coverage']:.3f}</td><td class=num>{off}</td><td>"
+                         f"{_e(_openings_text(s.get('existing_openings', [])))}</td><td>{_conf(s['confidence'])}</td></tr>")
             h.append("</table></div>")
         cols = st.get("columns", [])
         if cols:

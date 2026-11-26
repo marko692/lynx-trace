@@ -82,6 +82,10 @@ Per storey: `facade.total_length` (sum of the segment lengths) and `facade.total
 - **Proxy rule.** An IfcBuildingElementProxy or IfcMember is reported as a column when it is at least 2.0 m high, its height is at least four times its largest plan dimension, its footprint is at most 1.5 m², and it leans less than 1 degree. Confidence medium; the method text names the rule. IfcMember elements typed MULLION or PLATE, or that are parts of an IfcCurtainWall, are not tested (Q22).
 - A column is reported once, at its containing storey. `spans_storeys` lists every storey whose elevation lies at or above base_z − 0.01 m and below top_z − 0.01 m, when there is more than one (Q24).
 
+## A3 Existing openings, per segment (addendum 1, Should)
+
+`existing_openings` lists the IfcWindow and IfcDoor elements in the walls that support the segment: the host wall is found through IfcRelFillsElement, IfcOpeningElement and IfcRelVoidsElement and must be a supporting wall of the segment; the element's centre must lie on the segment and its lowest point in the storey's band (Q48). Each entry gives `global_id`, `ifc_class`, `center` (plan), `position` (centre along the segment from its start), `start`, `end`, `width`, `sill_height` (above the slab top), `height`, `evidence` (element and host wall) and `confidence`. All values come from the element's geometry.
+
 ## A2 Façade planes and the open façade (addendum 1)
 
 `building.facade_planes` groups the façade segments of all storeys that lie on one vertical plane: direction within 0.1 degrees (same orientation) and both end points within 10 mm of the plane's line (Q44). Segments are taken from the lowest storey up; each joins the first plane that accepts it.

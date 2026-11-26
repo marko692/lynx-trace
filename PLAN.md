@@ -97,6 +97,8 @@ Rhino 8 (developer.rhino3d.com):
 - M7 (26 Nov 2026): static HTML plan report (`lynxtrace extract --report`, and one per model in `results/<class>/<id>.html` from `benchmark run`): one file, inline SVG, no scripts, no external resources, light and dark colour schemes.
 - M8 (26 Nov 2026): LF line endings for every generated text file; robustness tests (empty project, storey without slabs, slab outside every storey, IFC4X3, column without body); README and REPORT, whose results blocks are copied from RESULTS.md by `benchmark run`. Clean-checkout check: a fresh `git clone` ran `benchmark run` and reproduced all 48 committed result files (JSON and HTML) byte for byte; only timings differ. 363 tests pass, none skipped.
 
+- Addendum 1, Shoulds (26 Nov 2026): `bays` per façade plane; existing windows and doors per segment (A3, Q48), with two windows and a door added to fixture S1 and their ground truth. On the public models A3 lists 11 of 16 (P05), 176 of 283 (P06), 1 of 38 (P07), 0 of 464 (P08): most P08 windows have no host-wall relationship in the file.
+
 ## Open at the end of v0.1
 
 See REPORT.md sections 3 and 5: public models to download (Q37) and P07 provenance to confirm (Q35); authored models and blind ground truth; Rhino test of the component; usability test; open questions; macOS and Linux.

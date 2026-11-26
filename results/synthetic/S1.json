@@ -2,8 +2,8 @@
   "schema": "lynxtrace/0.1",
   "source": {
     "file": "S1.ifc",
-    "sha256": "8bdfdb55a5b3959bd94f5b8494759604066bfa37a0b8a4d909847691bcdd461f",
-    "bytes": 7173,
+    "sha256": "1d0409397e3363b5605b225c7b84fe1ccff1ca3d7e4ffa2ed1a5bcab78e424a2",
+    "bytes": 12409,
     "ifc_schema": "IFC4",
     "application": "header: LYNX TRACE fixture generator 0.1; IfcApplication: LYNX TRACE fixture generator 0.1; preprocessor: IfcOpenShell 0.9.0.post1",
     "application_details": {
@@ -81,7 +81,7 @@
       "unit": "m",
       "method": "Z_top minus Z_base. Z_top: highest Z of the geometry of all IfcSlab and IfcRoof elements (IfcRoof). Z_base: top Z of the lowest IfcSlab of type FLOOR or BASESLAB",
       "evidence": [
-        "1A7uod9hrTExkZrkFgsTOp",
+        "29IdusZPvIgxNrQn73yT_7",
         "0HmpFftOXKzh6tupphLuA4"
       ],
       "confidence": "high"
@@ -134,9 +134,9 @@
           "0HmpFftOXKzh6tupphLuA4",
           "1RTfbmCfrRJPoyNXV9nVJ3",
           "0Yx_38emjKjhlaSYoi_xhv",
-          "1vuRDV1TXReAYR4gu1sVi3",
-          "01rdwjlZbLOxdV40T8b9C$",
-          "2OfMdySQDSD9Qy$UwG3EBF"
+          "1fdL9NEfrPhvTIvDAA$9Lc",
+          "2Wb2hehAXGV9wBKQGcv7v2",
+          "0VEWdJpxfG88USc70SnKig"
         ],
         "confidence": "low"
       },
@@ -148,9 +148,9 @@
           "0HmpFftOXKzh6tupphLuA4",
           "1RTfbmCfrRJPoyNXV9nVJ3",
           "0Yx_38emjKjhlaSYoi_xhv",
-          "1vuRDV1TXReAYR4gu1sVi3",
-          "01rdwjlZbLOxdV40T8b9C$",
-          "2OfMdySQDSD9Qy$UwG3EBF"
+          "1fdL9NEfrPhvTIvDAA$9Lc",
+          "2Wb2hehAXGV9wBKQGcv7v2",
+          "0VEWdJpxfG88USc70SnKig"
         ],
         "confidence": "low"
       }
@@ -247,7 +247,7 @@
         "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
         "evidence": [
           "0HmpFftOXKzh6tupphLuA4",
-          "1vuRDV1TXReAYR4gu1sVi3",
+          "1fdL9NEfrPhvTIvDAA$9Lc",
           "0Yx_38emjKjhlaSYoi_xhv"
         ],
         "confidence": "low"
@@ -295,7 +295,7 @@
         "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
         "evidence": [
           "0HmpFftOXKzh6tupphLuA4",
-          "01rdwjlZbLOxdV40T8b9C$",
+          "2Wb2hehAXGV9wBKQGcv7v2",
           "0Yx_38emjKjhlaSYoi_xhv"
         ],
         "confidence": "low"
@@ -343,7 +343,7 @@
         "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
         "evidence": [
           "0HmpFftOXKzh6tupphLuA4",
-          "2OfMdySQDSD9Qy$UwG3EBF",
+          "0VEWdJpxfG88USc70SnKig",
           "0Yx_38emjKjhlaSYoi_xhv"
         ],
         "confidence": "low"
@@ -370,7 +370,7 @@
         "method": "top storey: top of the highest roof or slab (Z of its geometry) minus this storey's elevation",
         "evidence": [
           "3I0eWb5o5M1w3le_LD9LjS",
-          "1A7uod9hrTExkZrkFgsTOp"
+          "29IdusZPvIgxNrQn73yT_7"
         ],
         "confidence": "high"
       },
@@ -468,9 +468,9 @@
             "0HmpFftOXKzh6tupphLuA4",
             "1RTfbmCfrRJPoyNXV9nVJ3",
             "0Yx_38emjKjhlaSYoi_xhv",
-            "1vuRDV1TXReAYR4gu1sVi3",
-            "01rdwjlZbLOxdV40T8b9C$",
-            "2OfMdySQDSD9Qy$UwG3EBF"
+            "1fdL9NEfrPhvTIvDAA$9Lc",
+            "2Wb2hehAXGV9wBKQGcv7v2",
+            "0VEWdJpxfG88USc70SnKig"
           ],
           "confidence": "low"
         },
@@ -482,10 +482,10 @@
             "0HmpFftOXKzh6tupphLuA4",
             "1RTfbmCfrRJPoyNXV9nVJ3",
             "0Yx_38emjKjhlaSYoi_xhv",
-            "1vuRDV1TXReAYR4gu1sVi3",
-            "01rdwjlZbLOxdV40T8b9C$",
-            "2OfMdySQDSD9Qy$UwG3EBF",
-            "1A7uod9hrTExkZrkFgsTOp"
+            "1fdL9NEfrPhvTIvDAA$9Lc",
+            "2Wb2hehAXGV9wBKQGcv7v2",
+            "0VEWdJpxfG88USc70SnKig",
+            "29IdusZPvIgxNrQn73yT_7"
           ],
           "confidence": "low"
         }
@@ -536,10 +536,50 @@
             "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height; the element above is an IfcRoof",
             "evidence": [
               "0HmpFftOXKzh6tupphLuA4",
-              "1A7uod9hrTExkZrkFgsTOp"
+              "29IdusZPvIgxNrQn73yT_7"
             ],
             "confidence": "low"
-          }
+          },
+          "existing_openings": [
+            {
+              "global_id": "01rdwjlZbLOxdV40T8b9C$",
+              "ifc_class": "IfcWindow",
+              "center": [
+                2.75,
+                0.125
+              ],
+              "position": 2.75,
+              "start": 2.0,
+              "end": 3.5,
+              "width": 1.5,
+              "sill_height": 0.9,
+              "height": 1.5,
+              "evidence": [
+                "01rdwjlZbLOxdV40T8b9C$",
+                "1RTfbmCfrRJPoyNXV9nVJ3"
+              ],
+              "confidence": "high"
+            },
+            {
+              "global_id": "08mYV_1mLKOxT_wla_iGEr",
+              "ifc_class": "IfcWindow",
+              "center": [
+                7.75,
+                0.125
+              ],
+              "position": 7.75,
+              "start": 7.0,
+              "end": 8.5,
+              "width": 1.5,
+              "sill_height": 0.9,
+              "height": 1.5,
+              "evidence": [
+                "08mYV_1mLKOxT_wla_iGEr",
+                "1RTfbmCfrRJPoyNXV9nVJ3"
+              ],
+              "confidence": "high"
+            }
+          ]
         },
         {
           "start": [
@@ -568,12 +608,12 @@
           "wall_coverage": 0.9375,
           "offset_slab_to_wall": 0.0,
           "supporting_walls": [
-            "1vuRDV1TXReAYR4gu1sVi3"
+            "1fdL9NEfrPhvTIvDAA$9Lc"
           ],
           "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
           "evidence": [
             "0HmpFftOXKzh6tupphLuA4",
-            "1vuRDV1TXReAYR4gu1sVi3",
+            "1fdL9NEfrPhvTIvDAA$9Lc",
             "0Yx_38emjKjhlaSYoi_xhv"
           ],
           "confidence": "low",
@@ -586,10 +626,31 @@
             "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height; the element above is an IfcRoof",
             "evidence": [
               "0HmpFftOXKzh6tupphLuA4",
-              "1A7uod9hrTExkZrkFgsTOp"
+              "29IdusZPvIgxNrQn73yT_7"
             ],
             "confidence": "low"
-          }
+          },
+          "existing_openings": [
+            {
+              "global_id": "1FQXcQfKHQfQ41q1awikRo",
+              "ifc_class": "IfcDoor",
+              "center": [
+                11.875,
+                3.5
+              ],
+              "position": 3.5,
+              "start": 3.0,
+              "end": 4.0,
+              "width": 1.0,
+              "sill_height": 0.0,
+              "height": 2.2,
+              "evidence": [
+                "1FQXcQfKHQfQ41q1awikRo",
+                "1fdL9NEfrPhvTIvDAA$9Lc"
+              ],
+              "confidence": "high"
+            }
+          ]
         },
         {
           "start": [
@@ -618,12 +679,12 @@
           "wall_coverage": 1.0,
           "offset_slab_to_wall": 0.0,
           "supporting_walls": [
-            "01rdwjlZbLOxdV40T8b9C$"
+            "2Wb2hehAXGV9wBKQGcv7v2"
           ],
           "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
           "evidence": [
             "0HmpFftOXKzh6tupphLuA4",
-            "01rdwjlZbLOxdV40T8b9C$",
+            "2Wb2hehAXGV9wBKQGcv7v2",
             "0Yx_38emjKjhlaSYoi_xhv"
           ],
           "confidence": "low",
@@ -636,10 +697,11 @@
             "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height; the element above is an IfcRoof",
             "evidence": [
               "0HmpFftOXKzh6tupphLuA4",
-              "1A7uod9hrTExkZrkFgsTOp"
+              "29IdusZPvIgxNrQn73yT_7"
             ],
             "confidence": "low"
-          }
+          },
+          "existing_openings": []
         },
         {
           "start": [
@@ -668,12 +730,12 @@
           "wall_coverage": 0.9375,
           "offset_slab_to_wall": 0.0,
           "supporting_walls": [
-            "2OfMdySQDSD9Qy$UwG3EBF"
+            "0VEWdJpxfG88USc70SnKig"
           ],
           "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
           "evidence": [
             "0HmpFftOXKzh6tupphLuA4",
-            "2OfMdySQDSD9Qy$UwG3EBF",
+            "0VEWdJpxfG88USc70SnKig",
             "0Yx_38emjKjhlaSYoi_xhv"
           ],
           "confidence": "low",
@@ -686,10 +748,11 @@
             "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height; the element above is an IfcRoof",
             "evidence": [
               "0HmpFftOXKzh6tupphLuA4",
-              "1A7uod9hrTExkZrkFgsTOp"
+              "29IdusZPvIgxNrQn73yT_7"
             ],
             "confidence": "low"
-          }
+          },
+          "existing_openings": []
         }
       ],
       "columns": []
@@ -703,10 +766,13 @@
     "element_counts": {
       "IfcBuilding": 1,
       "IfcBuildingStorey": 1,
+      "IfcDoor": 1,
+      "IfcOpeningElement": 3,
       "IfcRoof": 1,
       "IfcSite": 1,
       "IfcSlab": 1,
-      "IfcWall": 4
+      "IfcWall": 4,
+      "IfcWindow": 2
     },
     "warnings": [
       {

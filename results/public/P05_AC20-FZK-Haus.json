@@ -764,6 +764,65 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [
+            {
+              "global_id": "25nJxEpYf8LRDJNkMUVO0m",
+              "ifc_class": "IfcWindow",
+              "center": [
+                2.79,
+                0.158
+              ],
+              "position": 2.79,
+              "start": 1.79,
+              "end": 3.79,
+              "width": 2.0,
+              "sill_height": 0.95,
+              "height": 1.2,
+              "evidence": [
+                "25nJxEpYf8LRDJNkMUVO0m",
+                "16DNNqzfP2thtfaOflvsKA"
+              ],
+              "confidence": "medium"
+            },
+            {
+              "global_id": "1M$gxUrX1Fiwe3P64ww7U5",
+              "ifc_class": "IfcDoor",
+              "center": [
+                6.0,
+                0.223
+              ],
+              "position": 6.0,
+              "start": 4.995,
+              "end": 7.005,
+              "width": 2.01,
+              "sill_height": 0.0,
+              "height": 2.375,
+              "evidence": [
+                "1M$gxUrX1Fiwe3P64ww7U5",
+                "16DNNqzfP2thtfaOflvsKA"
+              ],
+              "confidence": "medium"
+            },
+            {
+              "global_id": "3BFcylCsX74PQAoRAe5fNv",
+              "ifc_class": "IfcWindow",
+              "center": [
+                9.21,
+                0.158
+              ],
+              "position": 9.21,
+              "start": 8.21,
+              "end": 10.21,
+              "width": 2.0,
+              "sill_height": 0.8,
+              "height": 1.2,
+              "evidence": [
+                "3BFcylCsX74PQAoRAe5fNv",
+                "16DNNqzfP2thtfaOflvsKA"
+              ],
+              "confidence": "medium"
+            }
+          ],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -817,6 +876,46 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [
+            {
+              "global_id": "2EQh_jhP1B_A_AMuSJc5E0",
+              "ifc_class": "IfcWindow",
+              "center": [
+                11.843,
+                2.205
+              ],
+              "position": 2.205,
+              "start": 1.205,
+              "end": 3.205,
+              "width": 2.0,
+              "sill_height": 0.8,
+              "height": 1.2,
+              "evidence": [
+                "2EQh_jhP1B_A_AMuSJc5E0",
+                "25fsbPyk15VvuXI$yNKenK"
+              ],
+              "confidence": "medium"
+            },
+            {
+              "global_id": "13aSY79zb8fP4HApEJ0z_e",
+              "ifc_class": "IfcWindow",
+              "center": [
+                11.843,
+                7.502
+              ],
+              "position": 7.502,
+              "start": 6.502,
+              "end": 8.502,
+              "width": 2.0,
+              "sill_height": 0.8,
+              "height": 1.2,
+              "evidence": [
+                "13aSY79zb8fP4HApEJ0z_e",
+                "25fsbPyk15VvuXI$yNKenK"
+              ],
+              "confidence": "medium"
+            }
+          ],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -870,6 +969,65 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [
+            {
+              "global_id": "1DiYqhfzH9xxuJdVHwXCNa",
+              "ifc_class": "IfcWindow",
+              "center": [
+                9.795,
+                9.843
+              ],
+              "position": 2.205,
+              "start": 1.205,
+              "end": 3.205,
+              "width": 2.0,
+              "sill_height": 0.8,
+              "height": 1.2,
+              "evidence": [
+                "1DiYqhfzH9xxuJdVHwXCNa",
+                "1bzfVsJqn8De5PukCrqylz"
+              ],
+              "confidence": "medium"
+            },
+            {
+              "global_id": "2Q9w7oRXP249jBobEMVqlZ",
+              "ifc_class": "IfcWindow",
+              "center": [
+                5.66,
+                9.843
+              ],
+              "position": 6.34,
+              "start": 5.34,
+              "end": 7.34,
+              "width": 2.0,
+              "sill_height": 0.8,
+              "height": 1.2,
+              "evidence": [
+                "2Q9w7oRXP249jBobEMVqlZ",
+                "1bzfVsJqn8De5PukCrqylz"
+              ],
+              "confidence": "medium"
+            },
+            {
+              "global_id": "1TAI4ouKX4Xx4lBDZIu5qM",
+              "ifc_class": "IfcWindow",
+              "center": [
+                2.05,
+                9.843
+              ],
+              "position": 9.95,
+              "start": 8.95,
+              "end": 10.95,
+              "width": 2.0,
+              "sill_height": 0.8,
+              "height": 1.2,
+              "evidence": [
+                "1TAI4ouKX4Xx4lBDZIu5qM",
+                "1bzfVsJqn8De5PukCrqylz"
+              ],
+              "confidence": "medium"
+            }
+          ],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -923,6 +1081,65 @@
             ],
             "confidence": "medium"
           },
+          "existing_openings": [
+            {
+              "global_id": "1srAI$R4T8ihLXSNHmUSET",
+              "ifc_class": "IfcWindow",
+              "center": [
+                0.158,
+                7.495
+              ],
+              "position": 2.505,
+              "start": 1.505,
+              "end": 3.505,
+              "width": 2.0,
+              "sill_height": 0.8,
+              "height": 1.2,
+              "evidence": [
+                "1srAI$R4T8ihLXSNHmUSET",
+                "3rPX_Juz59peXXY6wDJl18"
+              ],
+              "confidence": "medium"
+            },
+            {
+              "global_id": "2jTRqchjf7oB0yhQ6462T0",
+              "ifc_class": "IfcDoor",
+              "center": [
+                0.255,
+                5.0
+              ],
+              "position": 5.0,
+              "start": 4.495,
+              "end": 5.505,
+              "width": 1.01,
+              "sill_height": 0.0,
+              "height": 2.01,
+              "evidence": [
+                "2jTRqchjf7oB0yhQ6462T0",
+                "3rPX_Juz59peXXY6wDJl18"
+              ],
+              "confidence": "medium"
+            },
+            {
+              "global_id": "0B1RwEzzP3CfME5NR$Vqh5",
+              "ifc_class": "IfcWindow",
+              "center": [
+                0.158,
+                2.205
+              ],
+              "position": 7.795,
+              "start": 6.795,
+              "end": 8.795,
+              "width": 2.0,
+              "sill_height": 0.95,
+              "height": 1.2,
+              "evidence": [
+                "0B1RwEzzP3CfME5NR$Vqh5",
+                "3rPX_Juz59peXXY6wDJl18"
+              ],
+              "confidence": "medium"
+            }
+          ],
           "warnings": [
             "supported by wall(s) without an IsExternal property, accepted by the geometric support test (QUESTIONS.md Q17)"
           ]
@@ -1128,6 +1345,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -1183,6 +1401,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -1238,6 +1457,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
@@ -1293,6 +1513,7 @@
               "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
             }
           },
+          "existing_openings": [],
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
