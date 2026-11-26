@@ -11,9 +11,9 @@ Environment of the timed runs: platform: Windows-11-10.0.26300-SP0, cpu: Intel(R
 | KPI | Class S: synthetic | Class A: authored | Class P: public |
 |---|---|---|---|
 | Dimensional deviation | 0.000 / 0.023 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 24 models, against ground truth) | not yet measured | not yet measured |
-| Traceability | 100.0 % (lowest of 24 models) | not yet measured | not yet measured |
-| Processing time | 1.03 s median, 1.48 s slowest (24 models) | not yet measured | not yet measured |
+| Completeness | 100.0 % (mean over 24 models, against ground truth) | not yet measured | self-declared: 96.1 % (mean over 4 models) |
+| Traceability | 100.0 % (lowest of 24 models) | not yet measured | 100.0 % (lowest of 4 models) |
+| Processing time | 0.82 s median, 1.01 s slowest (24 models) | not yet measured | 2.24 s median, 5.18 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 20 of 20 variants pass against their ground truth | not yet measured | not applicable |
 
@@ -23,32 +23,32 @@ Synthetic results show that the code matches its own definitions. They are not e
 
 | Model | Checks passed | Completeness | Traceability | Length and position deviation (median / p95 / max) | Angle deviation (median / p95 / max) | Processing time (median of runs) | Note |
 |---|---|---|---|---|---|---|---|
-| S1 | 38 / 38 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.82 s |  |
-| S2 | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.97 s |  |
-| S2_ifc2x3 | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.93 s |  |
-| S2_mm | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.86 s |  |
-| S2_noelev | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.94 s |  |
-| S2_noext | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.92 s |  |
-| S2_nogeo | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.98 s |  |
-| S2_north30 | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.98 s |  |
-| S2_proxy | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.99 s |  |
-| S2_rot17 | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.526 / 0.574 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.90 s |  |
-| S2_split | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.90 s |  |
-| S2_untyped | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.90 s |  |
-| S3 | 386 / 386 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.07 s |  |
-| S4 | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.45 s |  |
-| S4_ifc2x3 | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.48 s |  |
-| S4_mm | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.29 s |  |
-| S4_noelev | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.27 s |  |
-| S4_noext | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.35 s |  |
-| S4_nogeo | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.27 s |  |
-| S4_north30 | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.22 s |  |
-| S4_proxy | 393 / 393 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.13 s |  |
-| S4_rot17 | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.621 / 0.665 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.23 s |  |
-| S4_split | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.31 s |  |
-| S4_untyped | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.17 s |  |
+| S1 | 38 / 38 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.64 s |  |
+| S2 | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.74 s |  |
+| S2_ifc2x3 | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.83 s |  |
+| S2_mm | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.69 s |  |
+| S2_noelev | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.63 s |  |
+| S2_noext | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.62 s |  |
+| S2_nogeo | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.67 s |  |
+| S2_north30 | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.69 s |  |
+| S2_proxy | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.64 s |  |
+| S2_rot17 | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.526 / 0.574 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.67 s |  |
+| S2_split | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.67 s |  |
+| S2_untyped | 383 / 383 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.70 s |  |
+| S3 | 386 / 386 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.81 s |  |
+| S4 | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.88 s |  |
+| S4_ifc2x3 | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.94 s |  |
+| S4_mm | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.98 s |  |
+| S4_noelev | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.94 s |  |
+| S4_noext | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.93 s |  |
+| S4_nogeo | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.95 s |  |
+| S4_north30 | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.90 s |  |
+| S4_proxy | 393 / 393 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.93 s |  |
+| S4_rot17 | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.621 / 0.665 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.91 s |  |
+| S4_split | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.92 s |  |
+| S4_untyped | 402 / 402 | 100.0 % | 100.0 % | 0.000 / 0.023 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.01 s |  |
 
-Totals for this class (24 models): deviation 0.000 / 0.023 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum); completeness 100.0 % (mean over 24 models, against ground truth); traceability 100.0 % (lowest of 24 models); processing time 1.03 s median, 1.48 s slowest (24 models).
+Totals for this class (24 models): deviation 0.000 / 0.023 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum); completeness 100.0 % (mean over 24 models, against ground truth); traceability 100.0 % (lowest of 24 models); processing time 0.82 s median, 1.01 s slowest (24 models).
 
 ### Tolerance of modelling conventions (synthetic variants)
 
@@ -83,7 +83,14 @@ No authored models yet. Architects add A01 to A04 to `benchmark/authored/` (see 
 
 ## Class P: public models
 
-No public model has been extracted. Run `python tools/fetch_public_models.py`, then `lynxtrace benchmark run`. Every KPI for this class: not yet measured.
+| Model | Checks passed | Completeness | Traceability | Length and position deviation (median / p95 / max) | Angle deviation (median / p95 / max) | Processing time (median of runs) | Note |
+|---|---|---|---|---|---|---|---|
+| P05_AC20-FZK-Haus | not yet measured | self-declared 100.0 % | 100.0 % | not yet measured | not yet measured | 1.51 s | ground-truth template not filled in yet |
+| P06_AC20-Institute-Var-2 | not yet measured | self-declared 100.0 % | 100.0 % | not yet measured | not yet measured | 2.96 s | ground-truth template not filled in yet |
+| P07_Duplex_A_20110907 | not yet measured | self-declared 84.4 % | 100.0 % | not yet measured | not yet measured | 0.87 s | ground-truth template not filled in yet |
+| P08_IFC_Schependomlaan | not yet measured | self-declared 100.0 % | 100.0 % | not yet measured | not yet measured | 5.18 s | ground-truth template not filled in yet |
+
+Totals for this class (4 models): deviation not yet measured; completeness self-declared: 96.1 % (mean over 4 models); traceability 100.0 % (lowest of 4 models); processing time 2.24 s median, 5.18 s slowest (4 models).
 
 ## Failures
 

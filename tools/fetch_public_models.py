@@ -34,7 +34,7 @@ MODELS = [
         "licence": "no licence stated (the STEP Tools listing describes them as sample files for use with IFC "
                    "applications; origin Karlsruhe Institute of Technology, KIT)",
         "note": "",
-        "sha256": "",
+        "sha256": "ea6f04eaf92fac4d7ad0038bc3d2dfea4c094dd3f516ecc33c50bf1835ca108d",
     },
     {
         "id": "P06", "file": "P06_AC20-Institute-Var-2.ifc", "title": "KIT Institute (AC20-Institute-Var-2.ifc)",
@@ -43,7 +43,7 @@ MODELS = [
         "page": "https://downloads.steptools.com/docs/stpfiles/ifc/",
         "licence": "no licence stated (as P05)",
         "note": "",
-        "sha256": "",
+        "sha256": "a06b9cf1922cc0a1e200719189054510dd3e1d188292325f66614f7c1fdb37b4",
     },
     {
         "id": "P07", "file": "P07_Duplex_A_20110907.ifc", "title": "Duplex Apartment, architecture model "
@@ -58,7 +58,7 @@ MODELS = [
                 "states that these files were hosted by the US National Institute of Building Sciences from 2009 to "
                 "2020 and are republished there. Same file name. A human should confirm this provenance "
                 "(QUESTIONS.md Q35).",
-        "sha256": "",
+        "sha256": "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed",
     },
     {
         "id": "P08", "file": "P08_IFC_Schependomlaan.ifc", "title": "Schependomlaan design model "
@@ -72,7 +72,7 @@ MODELS = [
                 "holds only a README saying the dataset moved to the buildingSMART sample-files repository, which in "
                 "turn moved user-contributed files to buildingsmart-community/Community-Sample-Test-Files. The file "
                 "is stored with Git LFS, so it is fetched from media.githubusercontent.com.",
-        "sha256": "",
+        "sha256": "2c3565ca1904f2aa61adab92024cf3755b2c5b21a498144d3094d7cb58cebec7",
     },
 ]
 

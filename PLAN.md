@@ -100,3 +100,4 @@ Rhino 8 (developer.rhino3d.com):
 ## Open at the end of v0.1
 
 See REPORT.md sections 3 and 5: public models to download (Q37) and P07 provenance to confirm (Q35); authored models and blind ground truth; Rhino test of the component; usability test; open questions; macOS and Linux.
+- After v0.1 (26 Nov 2026): with the project lead's approval the four public models were downloaded (hashes pinned in `tools/fetch_public_models.py`) and `benchmark run` extracted them: no extraction failure, traceability 100 %, 0.9 s to 5.2 s per model, self-declared completeness 84.4 % to 100 %. Deviation stays "not yet measured" until blind ground truth exists. Two definition questions raised by these models are recorded as Q38 and Q39.

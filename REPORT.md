@@ -11,7 +11,7 @@ Lynxcraft d.o.o., 26 November 2026. This report states only what the evaluation 
 | Grasshopper reader: `grasshopper/core.py` (pure Python, unit-tested) and `grasshopper/lynxtrace_reader.py` (Rhino 8 Script component, 65 lines) | done; **the component script is untested inside Rhino** |
 | `.3dm` exporter (`tools/export_3dm.py`, `extract --3dm`) on named layers | done, tested by reading the file back with rhino3dm |
 | Synthetic fixture generator with analytical ground truth (24 models: S1 to S4, ten variants each of S2 and S4) | done |
-| Public-model fetcher with sources and licences | written; **the download was not run** (section 3) |
+| Public-model fetcher with sources, licences and pinned SHA-256 hashes | done; P05 to P08 downloaded and extracted on 26 Nov 2026 |
 | Ground-truth templates for A01 to A04 and P05 to P08 | done, empty by design (rule R6) |
 | Evaluation: RESULTS.md, RESULTS.csv, FAILURES.md, the six KPIs | done |
 | Documents: definitions, confidence, ground-truth protocol, Grasshopper guide, usability test, known limits | done |
@@ -32,9 +32,9 @@ The block below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | KPI | Class S: synthetic | Class A: authored | Class P: public |
 |---|---|---|---|
 | Dimensional deviation | 0.000 / 0.023 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 24 models, against ground truth) | not yet measured | not yet measured |
-| Traceability | 100.0 % (lowest of 24 models) | not yet measured | not yet measured |
-| Processing time | 1.03 s median, 1.48 s slowest (24 models) | not yet measured | not yet measured |
+| Completeness | 100.0 % (mean over 24 models, against ground truth) | not yet measured | self-declared: 96.1 % (mean over 4 models) |
+| Traceability | 100.0 % (lowest of 24 models) | not yet measured | 100.0 % (lowest of 4 models) |
+| Processing time | 0.82 s median, 1.01 s slowest (24 models) | not yet measured | 2.24 s median, 5.18 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 20 of 20 variants pass against their ground truth | not yet measured | not applicable |
 
@@ -47,8 +47,18 @@ How to read the class S numbers:
 
 - Synthetic results show that the code matches its own definitions. They are not evidence of accuracy on real models.
 - Every synthetic value is within the synthetic tolerances (1 mm, 0.01 degrees, 0.01 m²). The remaining deviations, up to 0.7 mm, come from the output rounding that the specification prescribes: coordinates are written to 1 mm, so an end point can be up to 0.71 mm (half a millimetre in x and in y) from the exact value; lengths to 1 mm. The computed geometry before rounding matches the generator's values exactly, including the model rotated by 17 degrees and moved 462 km (`rot17`), because the original vertices are restored after the 0.5 mm snap (Q4).
-- Processing times are for small synthetic files (7 kB to 320 kB) and include Python start-up. They say nothing about large real models.
-- Classes A and P show "not yet measured": no authored model exists yet, no public model was downloaded in this session, and no human ground truth exists for either.
+- Processing times include Python start-up. The synthetic files are small (7 kB to 320 kB). The public models (2.4 MB to 49 MB) took 0.9 s to 5.2 s each, median of three runs, on the machine named in `results/RESULTS.md`.
+
+How to read the class P numbers:
+
+- The four public models were extracted without an error and every value carries a GlobalId that resolves in the file (traceability 100 %). Their **dimensional deviation is not yet measured**, because no human ground truth exists yet. Nothing is claimed about their accuracy.
+- Completeness for class P is **self-declared**: the share of required values that are not null. P07 reaches 84.4 % because its lowest storey ("T/FDN", the foundation level) contains no slab, so its slab values are null with a reason.
+- Observations from reading the results, which a human should judge against the ground truth (section 4, Q38 and Q39):
+  - P05 FZK-Haus: the attic storey "Dachgeschoss" contains the pitched roof slabs. By definition 7.3 they join that storey's outline, and their "thickness" (vertical extent) is 3.406 m. A warning flags the spread.
+  - P06 Institute: the height runs from the basement floor ("Keller", −3.0 m), because Z_base is the lowest FLOOR or BASESLAB slab.
+  - P07 Duplex: has no TrueNorth, so the IFC default is assumed and all azimuths are low confidence. One storey shows a hole of about 0 m²: a sliver 56 mm long and 0.43 mm wide between two slabs, which snapping to the 0.5 mm grid did not close. That storey's slabs also include finish-floor layers (wood, ceramic tile) exported as IfcSlab FLOOR.
+  - P08 Schependomlaan: four walls ("dakopstand") have no producible geometry and are listed as warnings; outlines have up to 62 façade segments per storey.
+- Class A shows "not yet measured": no authored model exists yet.
 
 ## 3. Failures and their causes
 
@@ -56,8 +66,8 @@ The evaluation found **no failing check** on the 24 synthetic models (`results/F
 
 | What | Cause | Effect |
 |---|---|---|
-| Public models P05 to P08 not downloaded | Running `tools/fetch_public_models.py` was refused by the permission check of the Claude Code session that built this proof of concept. No model was substituted. | Class P has no results. A human runs the fetcher (section 6). |
-| P07 Duplex: source page gone | https://www.wbdg.org/node/9165 returned "404 Page Not Found" on 26 Nov 2026; the WBDG site search found no Duplex files. The buildingSMART community repository republishes `Duplex_A_20110907.ifc` and states it was hosted by NIBS from 2009 to 2020. | The fetcher points to that copy. A human must confirm this provenance (Q35). |
+| First download attempt refused | Running `tools/fetch_public_models.py` was first refused by the permission check of the Claude Code session. It ran after the project lead's explicit approval the same day. No model was substituted. | None now; recorded for completeness (Q37). |
+| P07 Duplex: source page gone | https://www.wbdg.org/node/9165 returned "404 Page Not Found" on 26 Nov 2026; the WBDG site search found no Duplex files. The buildingSMART community repository republishes `Duplex_A_20110907.ifc` and states it was hosted by NIBS from 2009 to 2020. | Downloaded from that copy, with the project lead's approval (Q35). Evaluators should be told the source changed. |
 | P08 Schependomlaan: repository moved | The repository named in the spec now holds only "Schependomlaan has moved!"; the file is in buildingsmart-community/Community-Sample-Test-Files (Git LFS). | The fetcher points there (Q36). |
 | IFC2X3 slab quantity names not verified | The buildingSMART IFC2x3 pages refused the request (HTTP 403). | No quantity cross-check for IFC2X3 files; their slab values are at most medium confidence (Q13). |
 | McNeel help for the Grasshopper File Path parameter | docs.mcneel.com returned "Access Denied". | The re-read mechanism is based on the Grasshopper SDK (`GH_FileWatcher`), which was readable; the File Path parameter is not described. |
@@ -102,20 +112,20 @@ Each item is described in full in `QUESTIONS.md`, with the conservative choice t
 | Q32 | mesher precision | 0.1 mm linear deflection |
 | Q33 | which walls support a storey | any candidate overlapping the storey's height band |
 | Q34 | shape of `holes` and `map_conversion` | value objects with object values |
-| Q35 | P07 source | buildingSMART community copy, to be confirmed |
-| Q37 | public models not downloaded | a human runs the fetcher |
+| Q35 | P07 source | buildingSMART community copy, approved by the project lead on 26 Nov 2026 |
+| Q38 | sloped roof slabs in a floor storey | kept as specified: they join the outline, thickness = vertical extent, with a warning |
+| Q39 | tiny holes from gaps between slabs | kept as specified: every interior ring is a hole |
 
 ## 5. What a human still has to do
 
-1. **Download the public models** and run the benchmark (commands in section 6). Confirm or reject the P07 source (Q35).
-2. **Authored models**: architects model A01 to A04 in real authoring tools and export them to `benchmark/authored/`, with A02 exported from two different tools (naming in `benchmark/authored/README.md`).
-3. **Blind ground truth**: architects fill in `benchmark/ground_truth/authored/A01.csv` to `A04.csv` and `public/P05.csv` to `P08.csv`, following `docs/ground-truth-protocol.md`, without seeing any LYNX TRACE output first. Only then do classes A and P get deviation and completeness figures.
-4. **Rhino test**: run the checklist in `docs/grasshopper.md` in Rhino 8 and record the result.
-5. **Usability test**: run `docs/usability-test.md` with at least one architect who does not program.
-6. **Decide the open questions** in section 4 (or confirm the choices), and confirm the IFC2X3 base-quantity names (Q13).
-7. Run the tests on macOS and Linux.
+1. **Authored models**: architects model A01 to A04 in real authoring tools and export them to `benchmark/authored/`, with A02 exported from two different tools (naming in `benchmark/authored/README.md`).
+2. **Blind ground truth**: architects fill in `benchmark/ground_truth/authored/A01.csv` to `A04.csv` and `public/P05.csv` to `P08.csv`, following `docs/ground-truth-protocol.md`, without seeing any LYNX TRACE output first. The public-model results are already in `results/public/`, so whoever measures P05 to P08 must not open that folder before finishing. Only then do classes A and P get deviation and completeness figures.
+3. **Rhino test**: run the checklist in `docs/grasshopper.md` in Rhino 8 and record the result.
+4. **Usability test**: run `docs/usability-test.md` with at least one architect who does not program.
+5. **Decide the open questions** in section 4 (or confirm the choices), in particular Q38 (sloped roof slabs) and Q39 (tiny holes) raised by the public models, and confirm the IFC2X3 base-quantity names (Q13).
+6. Run the tests on macOS and Linux.
 
-No accuracy claim about real models may be made until steps 2 and 3 are done (rule R10).
+No accuracy claim about real models may be made until steps 1 and 2 are done (rule R10).
 
 ## 6. Reproduce everything
 

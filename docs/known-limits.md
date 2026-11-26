@@ -38,3 +38,11 @@ These limits are deliberate for a proof of concept, or follow from the specifica
 - All tests ran on Windows 11 with Python 3.12 only. macOS and Linux are not tested.
 - The Grasshopper component script has never run inside Rhino (see `docs/grasshopper.md`).
 - Synthetic results show that the code matches its own definitions. They are not evidence of accuracy on real models. No accuracy is claimed for real models until human ground truth exists.
+
+## Seen on the public models (26 Nov 2026, no ground truth yet)
+
+- **Pitched roof slabs** contained in an attic storey join that storey's outline, and their vertical extent is reported as "thickness" (P05: 3.406 m, with a warning). See Q38.
+- **Building height** starts at the lowest FLOOR or BASESLAB slab, which may be a basement floor (P06: from −3.0 m).
+- **Slivers between slabs** can survive the 0.5 mm snap and count as holes, even when their area is close to zero (P07: 56 mm by 0.43 mm). See Q39.
+- **Finish-floor layers** exported as IfcSlab FLOOR (P07: wood and tile finishes) are slabs by definition 7.3 and join the storey's outline and thickness statistics.
+- Elements whose geometry IfcOpenShell cannot produce are left out with a GEOMETRY_FAILED warning (P08: four walls).

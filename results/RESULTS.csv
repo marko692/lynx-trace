@@ -2,159 +2,159 @@ class,model,kpi,value
 synthetic,(class total),Dimensional deviation,0.000 / 0.023 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum)
 synthetic,(class total),Completeness,"100.0 % (mean over 24 models, against ground truth)"
 synthetic,(class total),Traceability,100.0 % (lowest of 24 models)
-synthetic,(class total),Processing time,"1.03 s median, 1.48 s slowest (24 models)"
+synthetic,(class total),Processing time,"0.82 s median, 1.01 s slowest (24 models)"
 authored,(class total),Dimensional deviation,not yet measured
 authored,(class total),Completeness,not yet measured
 authored,(class total),Traceability,not yet measured
 authored,(class total),Processing time,not yet measured
 public,(class total),Dimensional deviation,not yet measured
-public,(class total),Completeness,not yet measured
-public,(class total),Traceability,not yet measured
-public,(class total),Processing time,not yet measured
+public,(class total),Completeness,self-declared: 96.1 % (mean over 4 models)
+public,(class total),Traceability,100.0 % (lowest of 4 models)
+public,(class total),Processing time,"2.24 s median, 5.18 s slowest (4 models)"
 synthetic,S1,checks passed,38 / 38
 synthetic,S1,completeness,100.0 %
 synthetic,S1,traceability,100.0 %
 synthetic,S1,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S1,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S1,processing time (median),0.82 s
+synthetic,S1,processing time (median),0.64 s
 synthetic,S2,checks passed,383 / 383
 synthetic,S2,completeness,100.0 %
 synthetic,S2,traceability,100.0 %
 synthetic,S2,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2,processing time (median),0.97 s
+synthetic,S2,processing time (median),0.74 s
 synthetic,S2_ifc2x3,checks passed,383 / 383
 synthetic,S2_ifc2x3,completeness,100.0 %
 synthetic,S2_ifc2x3,traceability,100.0 %
 synthetic,S2_ifc2x3,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_ifc2x3,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_ifc2x3,processing time (median),0.93 s
+synthetic,S2_ifc2x3,processing time (median),0.83 s
 synthetic,S2_mm,checks passed,383 / 383
 synthetic,S2_mm,completeness,100.0 %
 synthetic,S2_mm,traceability,100.0 %
 synthetic,S2_mm,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_mm,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_mm,processing time (median),0.86 s
+synthetic,S2_mm,processing time (median),0.69 s
 synthetic,S2_noelev,checks passed,383 / 383
 synthetic,S2_noelev,completeness,100.0 %
 synthetic,S2_noelev,traceability,100.0 %
 synthetic,S2_noelev,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_noelev,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_noelev,processing time (median),0.94 s
+synthetic,S2_noelev,processing time (median),0.63 s
 synthetic,S2_noext,checks passed,383 / 383
 synthetic,S2_noext,completeness,100.0 %
 synthetic,S2_noext,traceability,100.0 %
 synthetic,S2_noext,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_noext,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_noext,processing time (median),0.92 s
+synthetic,S2_noext,processing time (median),0.62 s
 synthetic,S2_nogeo,checks passed,383 / 383
 synthetic,S2_nogeo,completeness,100.0 %
 synthetic,S2_nogeo,traceability,100.0 %
 synthetic,S2_nogeo,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_nogeo,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_nogeo,processing time (median),0.98 s
+synthetic,S2_nogeo,processing time (median),0.67 s
 synthetic,S2_north30,checks passed,383 / 383
 synthetic,S2_north30,completeness,100.0 %
 synthetic,S2_north30,traceability,100.0 %
 synthetic,S2_north30,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_north30,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_north30,processing time (median),0.98 s
+synthetic,S2_north30,processing time (median),0.69 s
 synthetic,S2_proxy,checks passed,383 / 383
 synthetic,S2_proxy,completeness,100.0 %
 synthetic,S2_proxy,traceability,100.0 %
 synthetic,S2_proxy,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_proxy,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_proxy,processing time (median),0.99 s
+synthetic,S2_proxy,processing time (median),0.64 s
 synthetic,S2_rot17,checks passed,383 / 383
 synthetic,S2_rot17,completeness,100.0 %
 synthetic,S2_rot17,traceability,100.0 %
 synthetic,S2_rot17,deviation length/position (median/p95/max),0.000 / 0.526 / 0.574 mm
 synthetic,S2_rot17,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_rot17,processing time (median),0.90 s
+synthetic,S2_rot17,processing time (median),0.67 s
 synthetic,S2_split,checks passed,383 / 383
 synthetic,S2_split,completeness,100.0 %
 synthetic,S2_split,traceability,100.0 %
 synthetic,S2_split,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_split,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_split,processing time (median),0.90 s
+synthetic,S2_split,processing time (median),0.67 s
 synthetic,S2_untyped,checks passed,383 / 383
 synthetic,S2_untyped,completeness,100.0 %
 synthetic,S2_untyped,traceability,100.0 %
 synthetic,S2_untyped,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S2_untyped,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S2_untyped,processing time (median),0.90 s
+synthetic,S2_untyped,processing time (median),0.70 s
 synthetic,S3,checks passed,386 / 386
 synthetic,S3,completeness,100.0 %
 synthetic,S3,traceability,100.0 %
 synthetic,S3,deviation length/position (median/p95/max),0.000 / 0.000 / 0.000 mm
 synthetic,S3,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S3,processing time (median),1.07 s
+synthetic,S3,processing time (median),0.81 s
 synthetic,S4,checks passed,402 / 402
 synthetic,S4,completeness,100.0 %
 synthetic,S4,traceability,100.0 %
 synthetic,S4,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4,processing time (median),1.45 s
+synthetic,S4,processing time (median),0.88 s
 synthetic,S4_ifc2x3,checks passed,402 / 402
 synthetic,S4_ifc2x3,completeness,100.0 %
 synthetic,S4_ifc2x3,traceability,100.0 %
 synthetic,S4_ifc2x3,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_ifc2x3,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_ifc2x3,processing time (median),1.48 s
+synthetic,S4_ifc2x3,processing time (median),0.94 s
 synthetic,S4_mm,checks passed,402 / 402
 synthetic,S4_mm,completeness,100.0 %
 synthetic,S4_mm,traceability,100.0 %
 synthetic,S4_mm,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_mm,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_mm,processing time (median),1.29 s
+synthetic,S4_mm,processing time (median),0.98 s
 synthetic,S4_noelev,checks passed,402 / 402
 synthetic,S4_noelev,completeness,100.0 %
 synthetic,S4_noelev,traceability,100.0 %
 synthetic,S4_noelev,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_noelev,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_noelev,processing time (median),1.27 s
+synthetic,S4_noelev,processing time (median),0.94 s
 synthetic,S4_noext,checks passed,402 / 402
 synthetic,S4_noext,completeness,100.0 %
 synthetic,S4_noext,traceability,100.0 %
 synthetic,S4_noext,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_noext,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_noext,processing time (median),1.35 s
+synthetic,S4_noext,processing time (median),0.93 s
 synthetic,S4_nogeo,checks passed,402 / 402
 synthetic,S4_nogeo,completeness,100.0 %
 synthetic,S4_nogeo,traceability,100.0 %
 synthetic,S4_nogeo,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_nogeo,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_nogeo,processing time (median),1.27 s
+synthetic,S4_nogeo,processing time (median),0.95 s
 synthetic,S4_north30,checks passed,402 / 402
 synthetic,S4_north30,completeness,100.0 %
 synthetic,S4_north30,traceability,100.0 %
 synthetic,S4_north30,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_north30,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_north30,processing time (median),1.22 s
+synthetic,S4_north30,processing time (median),0.90 s
 synthetic,S4_proxy,checks passed,393 / 393
 synthetic,S4_proxy,completeness,100.0 %
 synthetic,S4_proxy,traceability,100.0 %
 synthetic,S4_proxy,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_proxy,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_proxy,processing time (median),1.13 s
+synthetic,S4_proxy,processing time (median),0.93 s
 synthetic,S4_rot17,checks passed,402 / 402
 synthetic,S4_rot17,completeness,100.0 %
 synthetic,S4_rot17,traceability,100.0 %
 synthetic,S4_rot17,deviation length/position (median/p95/max),0.000 / 0.621 / 0.665 mm
 synthetic,S4_rot17,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_rot17,processing time (median),1.23 s
+synthetic,S4_rot17,processing time (median),0.91 s
 synthetic,S4_split,checks passed,402 / 402
 synthetic,S4_split,completeness,100.0 %
 synthetic,S4_split,traceability,100.0 %
 synthetic,S4_split,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_split,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_split,processing time (median),1.31 s
+synthetic,S4_split,processing time (median),0.92 s
 synthetic,S4_untyped,checks passed,402 / 402
 synthetic,S4_untyped,completeness,100.0 %
 synthetic,S4_untyped,traceability,100.0 %
 synthetic,S4_untyped,deviation length/position (median/p95/max),0.000 / 0.023 / 0.450 mm
 synthetic,S4_untyped,deviation angle (median/p95/max),0.0000 / 0.0000 / 0.0000 deg
-synthetic,S4_untyped,processing time (median),1.17 s
+synthetic,S4_untyped,processing time (median),1.01 s
 synthetic,S2_ifc2x3,tolerance of modelling conventions,pass
 synthetic,S2_mm,tolerance of modelling conventions,pass
 synthetic,S2_noelev,tolerance of modelling conventions,pass
@@ -175,3 +175,27 @@ synthetic,S4_proxy,tolerance of modelling conventions,pass
 synthetic,S4_rot17,tolerance of modelling conventions,pass
 synthetic,S4_split,tolerance of modelling conventions,pass
 synthetic,S4_untyped,tolerance of modelling conventions,pass
+public,P05_AC20-FZK-Haus,checks passed,not yet measured
+public,P05_AC20-FZK-Haus,completeness,self-declared 100.0 %
+public,P05_AC20-FZK-Haus,traceability,100.0 %
+public,P05_AC20-FZK-Haus,deviation length/position (median/p95/max),not yet measured
+public,P05_AC20-FZK-Haus,deviation angle (median/p95/max),not yet measured
+public,P05_AC20-FZK-Haus,processing time (median),1.51 s
+public,P06_AC20-Institute-Var-2,checks passed,not yet measured
+public,P06_AC20-Institute-Var-2,completeness,self-declared 100.0 %
+public,P06_AC20-Institute-Var-2,traceability,100.0 %
+public,P06_AC20-Institute-Var-2,deviation length/position (median/p95/max),not yet measured
+public,P06_AC20-Institute-Var-2,deviation angle (median/p95/max),not yet measured
+public,P06_AC20-Institute-Var-2,processing time (median),2.96 s
+public,P07_Duplex_A_20110907,checks passed,not yet measured
+public,P07_Duplex_A_20110907,completeness,self-declared 84.4 %
+public,P07_Duplex_A_20110907,traceability,100.0 %
+public,P07_Duplex_A_20110907,deviation length/position (median/p95/max),not yet measured
+public,P07_Duplex_A_20110907,deviation angle (median/p95/max),not yet measured
+public,P07_Duplex_A_20110907,processing time (median),0.87 s
+public,P08_IFC_Schependomlaan,checks passed,not yet measured
+public,P08_IFC_Schependomlaan,completeness,self-declared 100.0 %
+public,P08_IFC_Schependomlaan,traceability,100.0 %
+public,P08_IFC_Schependomlaan,deviation length/position (median/p95/max),not yet measured
+public,P08_IFC_Schependomlaan,deviation angle (median/p95/max),not yet measured
+public,P08_IFC_Schependomlaan,processing time (median),5.18 s

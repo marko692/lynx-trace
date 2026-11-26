@@ -24,9 +24,9 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | KPI | Class S: synthetic | Class A: authored | Class P: public |
 |---|---|---|---|
 | Dimensional deviation | 0.000 / 0.023 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 24 models, against ground truth) | not yet measured | not yet measured |
-| Traceability | 100.0 % (lowest of 24 models) | not yet measured | not yet measured |
-| Processing time | 1.03 s median, 1.48 s slowest (24 models) | not yet measured | not yet measured |
+| Completeness | 100.0 % (mean over 24 models, against ground truth) | not yet measured | self-declared: 96.1 % (mean over 4 models) |
+| Traceability | 100.0 % (lowest of 24 models) | not yet measured | 100.0 % (lowest of 4 models) |
+| Processing time | 0.82 s median, 1.01 s slowest (24 models) | not yet measured | 2.24 s median, 5.18 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 20 of 20 variants pass against their ground truth | not yet measured | not applicable |
 

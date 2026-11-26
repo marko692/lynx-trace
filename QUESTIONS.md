@@ -148,3 +148,17 @@ github.com/openBIMstandards/DataSetSchependomlaan now holds only a README: "Sche
 
 **Q37. Public models not downloaded in this session.** (open)
 Running `tools/fetch_public_models.py` was refused by the permission check of the Claude Code session that built this proof of concept. No model was substituted. A human runs `python tools/fetch_public_models.py` and then `lynxtrace benchmark run`.
+
+## Added after the public models were extracted (26 Nov 2026)
+
+**Q35 update.** The project lead approved downloading P07 from the buildingSMART community copy on 26 Nov 2026. Evaluators should still be told that the WBDG page is gone and where the file came from.
+
+**Q37 update.** (closed) After the project lead's approval in the chat, `tools/fetch_public_models.py` ran on 26 Nov 2026 and downloaded all four models. Their SHA-256 hashes are now pinned in the script.
+
+**Q38. Sloped roof slabs in a floor storey.** (open, needs a human decision)
+In P05 (FZK-Haus) the pitched roof is modelled as IfcSlab elements contained in the attic storey "Dachgeschoss". Definition 7.3 takes every non-LANDING slab of the storey, so the roof joins that storey's outline (143 m² instead of the 120 m² floor), and "thickness" (the vertical extent of each mesh) becomes 3.406 m. A SLAB_THICKNESS_VARIES warning flags it.
+Choice: no change, because the specification is explicit and the ground truth has not been measured yet. Options for a human: exclude slabs typed ROOF from storey slab values (they still count for Z_top), and measure thickness perpendicular to the slab rather than vertically.
+
+**Q39. Tiny holes from gaps between slabs.** (open)
+In P07 (Duplex) one storey reports a hole whose area rounds to 0.00 m²: a sliver 56 mm long and 0.43 mm wide between two slabs. Snap rounding to the 0.5 mm grid did not close it, although it is narrower than the grid. Definition 7.3 counts every interior ring as a hole.
+Choice: no change. Option for a human: ignore holes below an area or width threshold, which the specification does not give.
