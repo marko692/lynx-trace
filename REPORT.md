@@ -121,7 +121,7 @@ Each item is described in full in `QUESTIONS.md`, with the conservative choice t
 | Q33 | which walls support a storey | any candidate overlapping the storey's height band |
 | Q34 | shape of `holes` and `map_conversion` | value objects with object values |
 | Q35 | P07 source | buildingSMART community copy, approved by the project lead on 26 Nov 2026 |
-| Q38 | roof slabs in a floor storey | kept as specified: they join the outline, thickness = vertical extent, with a warning; this also blanks clear heights there |
+| Q38 | roof slabs in a floor storey | **decided by the project lead on 26 Nov 2026: keep as specified** (they join the outline, thickness = vertical extent, with a warning; clear heights above them are null); revisit with blind ground truth |
 | Q39 | tiny holes from gaps between slabs | kept as specified: every interior ring is a hole |
 | Q40 | "total length and width of the open façade" | length and height of each façade plane, plus the building's overall length and width; **to be confirmed with the AMALTEA mentor in month 1** |
 | Q41 | what is "the slab above" | any non-LANDING IfcSlab, or an IfcRoof or its parts |
@@ -139,7 +139,7 @@ Each item is described in full in `QUESTIONS.md`, with the conservative choice t
 2. **Blind ground truth**: architects fill in `benchmark/ground_truth/authored/A01.csv` to `A04.csv` and `public/P05.csv` to `P08.csv`, following `docs/ground-truth-protocol.md`, without seeing any LYNX TRACE output first. The public-model results are already in `results/public/`, so whoever measures P05 to P08 must not open that folder before finishing. Only then do classes A and P get deviation and completeness figures.
 3. **Rhino test**: run the checklist in `docs/grasshopper.md` in Rhino 8 and record the result.
 4. **Usability test**: run `docs/usability-test.md` with at least one architect who does not program.
-5. **Decide the open questions** in section 4 (or confirm the choices), in particular Q38 (roof slabs in floor storeys, which also blank clear heights) and Q39 (tiny holes) raised by the public models, and confirm the IFC2X3 base-quantity names (Q13).
+5. **Decide the open questions** in section 4 (or confirm the choices), in particular Q39 (tiny holes) raised by the public models, and confirm the IFC2X3 base-quantity names (Q13).
 6. **Confirm the reading of "open façade" with the AMALTEA mentor in month 1** (Q40).
 7. Run the tests on macOS and Linux.
 

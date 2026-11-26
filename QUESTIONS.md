@@ -193,3 +193,5 @@ Addendum A4 asks that the top two storeys are set back on one side. Choice: stor
 
 **Q48. Existing openings (A3, Should).** (open)
 Choice: a window or door is listed on a segment only when its host wall, found through IfcRelFillsElement, IfcOpeningElement and IfcRelVoidsElement, is one of the segment's supporting walls; its centre along the segment lies within the segment; and its lowest point lies in the storey's band (slab top to slab top plus floor-to-floor). Windows without that relationship are not listed. `position` is the centre along the segment from its start; `start` and `end` its extent; `width` = end − start; `sill_height` = lowest point minus the slab top; `height` = vertical extent; all from the element's own geometry, which may include the frame. Confidence is medium when the host wall has no IsExternal property.
+
+**Q38 decision (26 Nov 2026).** (closed by the project lead) Keep definition 7.3 as specified: roof slabs contained in a floor storey stay in that storey's slab values, including the vertical-extent thickness and the clear heights that become `null` above them. Revisit once blind ground truth for the public models exists.
