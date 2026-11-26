@@ -141,7 +141,7 @@ def write_sources(fetched: dict) -> None:
         lines.append(f"  Source page: {m['page']}")
         if m["note"]:
             lines.append(f"  Note: {m['note']}")
-    (OUT / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main(argv=None) -> int:
@@ -177,7 +177,7 @@ def main(argv=None) -> int:
         fetched[m["id"]] = {"schema": check_ifc(dest), "bytes": dest.stat().st_size, "sha256": digest,
                             "date": previous.get(m["id"], today)}
         print(f"{m['id']}: {dest.name} {fetched[m['id']]['bytes']} bytes sha256 {digest}")
-    meta.write_text("".join(f"{k}\t{v}\n" for k, v in sorted(previous.items())), encoding="utf-8")
+    meta.write_text("".join(f"{k}\t{v}\n" for k, v in sorted(previous.items())), encoding="utf-8", newline="\n")
     write_sources(fetched)
     if errors:
         print("Some public models are missing. No substitute was used:\n  " + "\n  ".join(errors), file=sys.stderr)

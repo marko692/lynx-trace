@@ -64,13 +64,13 @@ def main():
                 w.writerow(FIELDS)
                 for p, st, unit, note in ROWS:
                     w.writerow([p, st, "", "", "", "", "", unit, f"TEMPLATE: {note}"])
-                csv_path.write_text(buf.getvalue(), encoding="utf-8")
+                csv_path.write_text(buf.getvalue(), encoding="utf-8", newline="\n")
             if not meta_path.exists():
                 meta = {"id": mid, "class": cls, "model": desc, "ifc_file": "", "sha256": "",
                         "measured_by": "", "date": "", "tool": "",
                         "blind": "confirm: the extractor output was not seen before measuring (yes/no)",
                         "notes": ""}
-                meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+                meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
             print(f"template {csv_path.relative_to(ROOT)}")
 
 

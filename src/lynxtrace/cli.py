@@ -111,7 +111,7 @@ def cmd_compare(a) -> int:
     rows = compare_documents(da, db)
     md = to_markdown(rows, a.a.name, a.b.name)
     if a.out:
-        a.out.write_text(md, encoding="utf-8")
+        a.out.write_text(md, encoding="utf-8", newline="\n")
     print(md)
     return EXIT_OK
 

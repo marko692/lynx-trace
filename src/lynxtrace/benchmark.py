@@ -112,10 +112,10 @@ def run(root: Path, runs: int = 3) -> int:
         from .report import write_report  # the plan report is written after timing, from the JSON
         write_report(json.loads(out.read_text(encoding="utf-8")), out.with_suffix(".html"))
         print(f"{cls}/{mid}: {statistics.median(times):.2f} s")
-    (results / "timings.json").write_text(json.dumps(timings, indent=2) + "\n", encoding="utf-8")
+    (results / "timings.json").write_text(json.dumps(timings, indent=2) + "\n", encoding="utf-8", newline="\n")
     fp = results / "extract_failures.json"
     if failures:
-        fp.write_text(json.dumps(failures, indent=2) + "\n", encoding="utf-8")
+        fp.write_text(json.dumps(failures, indent=2) + "\n", encoding="utf-8", newline="\n")
     elif fp.exists():
         fp.unlink()
 
@@ -133,11 +133,42 @@ def run(root: Path, runs: int = 3) -> int:
         a, b = ids[0], ids[1]
         da = json.loads((results / "authored" / f"{a}.json").read_text(encoding="utf-8"))
         db = json.loads((results / "authored" / f"{b}.json").read_text(encoding="utf-8"))
-        (cdir / f"{key}.md").write_text(to_markdown(compare_documents(da, db), a, b), encoding="utf-8")
+        (cdir / f"{key}.md").write_text(to_markdown(compare_documents(da, db), a, b), encoding="utf-8", newline="\n")
 
     from .report_results import write_results
     summary = write_results(results, root / "benchmark" / "ground_truth", results / "RESULTS.md",
                             results / "timings.json")
+    for doc_name in ("README.md", "REPORT.md"):
+        update_results_block(root / doc_name, results / "RESULTS.md")
     print(f"wrote {results / 'RESULTS.md'}: {summary['failing_checks']} failing checks, "
           f"{summary['variants_pass']} of {summary['variants']} synthetic variants pass")
     return 0
+
+
+BEGIN = "<!-- RESULTS:BEGIN (written by `lynxtrace benchmark run`; do not edit by hand) -->"
+END = "<!-- RESULTS:END -->"
+
+
+def update_results_block(doc_path: Path, results_md: Path) -> bool:
+    """Copy the KPI overview and the variant summary of RESULTS.md into README.md or REPORT.md,
+    between the RESULTS markers, so that those documents show exactly what the evaluation generated."""
+    if not doc_path.exists() or not results_md.exists():
+        return False
+    text = doc_path.read_text(encoding="utf-8")
+    if BEGIN not in text or END not in text:
+        return False
+    res = results_md.read_text(encoding="utf-8").splitlines()
+    keep, take = [], False
+    for line in res:
+        if line.startswith("## "):
+            take = line.startswith("## KPI overview")
+        if take:
+            keep.append("#" + line if line.startswith("## ") else line)
+    if len(res) > 2:
+        keep = [res[2], ""] + keep  # the sentence about synthetic results
+    block = "\n".join([BEGIN, ""] + keep + ["", "Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: "
+                                            "[results/FAILURES.md](results/FAILURES.md).", "", END])
+    head, rest = text.split(BEGIN, 1)
+    tail = rest.split(END, 1)[1]
+    doc_path.write_text(head + block + tail, encoding="utf-8", newline="\n")
+    return True

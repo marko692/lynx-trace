@@ -219,12 +219,12 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
            "[FAILURES.md](FAILURES.md).", ""]
 
     out_md.parent.mkdir(parents=True, exist_ok=True)
-    out_md.write_text("\n".join(md), encoding="utf-8")
+    out_md.write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=["class", "model", "kpi", "value"], lineterminator="\n")
     w.writeheader()
     w.writerows(csv_rows)
-    out_md.with_suffix(".csv").write_text(buf.getvalue(), encoding="utf-8")
+    out_md.with_suffix(".csv").write_text(buf.getvalue(), encoding="utf-8", newline="\n")
     _write_failures(out_md.parent / "FAILURES.md", data, extract_failures)
     return {"failing_checks": n_fail, "variants_pass": v_pass, "variants": len(variants)}
 
@@ -259,4 +259,4 @@ def _write_failures(path: Path, data: dict, extract_failures: dict) -> None:
         lines += ["No failing checks and no extraction failures in this evaluation run.", "",
                   "This covers only models with ground truth. Authored and public models have no human ground "
                   "truth yet, so their accuracy is not yet measured."]
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

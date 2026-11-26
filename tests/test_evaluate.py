@@ -118,3 +118,15 @@ def test_compare_command(tmp_path):
                         str(tmp_path / "c.md")], capture_output=True, text=True, cwd=ROOT)
     assert p.returncode == 0, p.stderr
     assert (tmp_path / "c.md").read_text(encoding="utf-8").startswith("# Comparison")
+
+
+def test_results_block_is_copied_into_documents(tmp_path):
+    from lynxtrace.benchmark import BEGIN, END, update_results_block
+    res = tmp_path / "RESULTS.md"
+    res.write_text("# t\n\n**sentence**\n\n## KPI overview\n\n| a | b |\n\n## Class S\n\nother\n", encoding="utf-8")
+    doc = tmp_path / "README.md"
+    doc.write_text(f"intro\n{BEGIN}\nold\n{END}\nend\n", encoding="utf-8")
+    assert update_results_block(doc, res)
+    text = doc.read_text(encoding="utf-8")
+    assert "| a | b |" in text and "old" not in text and "other" not in text and "**sentence**" in text
+    assert text.startswith("intro\n") and text.endswith("end\n")
