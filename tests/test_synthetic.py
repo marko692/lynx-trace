@@ -9,7 +9,7 @@ import pytest
 
 from synthetic_cache import FIXTURES, checks_for, describe
 
-GROUPS = ["building", "site", "storey", "slab", "facade"]  # "column" joins in M4
+GROUPS = ["building", "site", "storey", "slab", "facade", "column"]
 
 
 @pytest.mark.parametrize("group", GROUPS)
