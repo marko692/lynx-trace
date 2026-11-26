@@ -1,0 +1,977 @@
+#!/usr/bin/env python3
+"""Synthetic fixture generator for LYNX TRACE (spec section 9.1).
+
+Builds the class S benchmark buildings as IFC files and writes their ground truth
+analytically, from the generator's own parameters.
+
+Rule R7: this module imports ifcopenshell (to write IFC entities) and the standard library.
+It never imports or calls any lynxtrace code. The geometry needed for the ground truth
+(areas, minimum rotated rectangles, wall support) is computed here by small, separate
+routines written for this purpose. A test checks the imports.
+
+Usage:
+    python tools/make_fixtures.py            # write every fixture and ground-truth file
+    python tools/make_fixtures.py --out DIR  # write into another folder (used by the tests)
+    python tools/make_fixtures.py --only S2 S2_mm
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import csv
+import hashlib
+import io
+import json
+import math
+import statistics
+import uuid
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+import ifcopenshell
+import ifcopenshell.guid
+
+GENERATOR = "LYNX TRACE fixture generator"
+GEN_VERSION = "0.1"
+GEN_DATE = "2026-11-26"
+TIMESTAMP = "2026-01-01T00:00:00"
+CREATION_EPOCH = 1767225600  # 2026-01-01T00:00:00Z
+NAMESPACE = uuid.UUID("5b0c3f8e-2a51-4c1e-9a4e-6c7d1f0a9b11")
+ROOT = Path(__file__).resolve().parents[1]
+
+# Definitions restated from spec section 7, independently of lynxtrace (R7).
+WALL_SEARCH = 0.5  # 7.4
+PROXY_MIN_HEIGHT, PROXY_SLENDER, PROXY_MAX_AREA, LEAN_LIMIT = 2.0, 4.0, 1.5, 1.0  # 7.5
+
+Pt = tuple  # (x, y)
+
+
+# ----------------------------------------------------------------------------------------
+# Building description
+# ----------------------------------------------------------------------------------------
+@dataclass
+class Slab:
+    outline: list  # CCW polygon, design plan coordinates, metres
+    thickness: float
+    ptype: str = "FLOOR"
+    holes: list = field(default_factory=list)  # each written as an IfcOpeningElement
+    qto: bool = True
+    z_offset: float = 0.0  # top of slab relative to storey elevation
+    note: str = ""
+
+
+@dataclass
+class Wall:
+    footprint: list  # polygon, design plan coordinates
+    base: float  # relative to storey elevation
+    height: float
+    external: object = True  # True, False, or None (no IsExternal property)
+
+
+@dataclass
+class CurtainWall:
+    footprint: list  # used when parts is empty
+    base: float
+    height: float
+    parts: list = field(default_factory=list)  # [(ifc_class, predefined_type, footprint)]
+
+
+@dataclass
+class Column:
+    pos: Pt  # centre of the bottom footprint, design plan coordinates
+    base: float  # absolute Z
+    top: float  # absolute Z
+    profile: tuple  # ("rect", a, b) or ("circle", r)
+    lean: Pt = (0.0, 0.0)  # horizontal offset of the top centre from the bottom centre
+    cls: str = "IfcColumn"
+
+
+@dataclass
+class Roof:
+    outline: list
+    thickness: float
+    top: float  # absolute Z
+
+
+@dataclass
+class Storey:
+    name: str
+    elevation: float
+    slabs: list = field(default_factory=list)
+    walls: list = field(default_factory=list)
+    curtain_walls: list = field(default_factory=list)
+    columns: list = field(default_factory=list)
+    roof: object = None
+
+
+@dataclass
+class Building:
+    id: str
+    base_id: str
+    variant: str
+    description: str
+    storeys: list
+    schema: str = "IFC4"
+    unit: str = "m"
+    true_north: object = 0.0  # degrees anticlockwise from project +Y, or None (absent)
+    site_rotation: float = 0.0  # degrees anticlockwise
+    site_offset: Pt = (0.0, 0.0)
+    latlon: object = (46.0569, 14.5058)  # or None
+    site_elevation: object = 295.0
+    map_conversion: object = None  # dict or None
+    write_elevation: bool = True
+
+
+# ----------------------------------------------------------------------------------------
+# Small geometry routines (independent of lynxtrace)
+# ----------------------------------------------------------------------------------------
+def area(poly):
+    s = 0.0
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        s += x1 * y2 - x2 * y1
+    return s / 2.0
+
+
+def hull(points):
+    pts = sorted(set((float(x), float(y)) for x, y in points))
+    if len(pts) <= 2:
+        return pts
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+
+def min_rect(points):
+    """Minimum-area rectangle over all hull edge directions. Returns (long, short, long_dir)."""
+    h = hull(points)
+    best = None
+    for i in range(len(h)):
+        x1, y1 = h[i]
+        x2, y2 = h[(i + 1) % len(h)]
+        d = math.hypot(x2 - x1, y2 - y1)
+        ux, uy = (x2 - x1) / d, (y2 - y1) / d
+        a = [px * ux + py * uy for px, py in h]
+        b = [-px * uy + py * ux for px, py in h]
+        w, l = max(a) - min(a), max(b) - min(b)
+        if best is None or w * l < best[0] - 1e-12:
+            best = (w * l, w, l, (ux, uy))
+    _, w, l, (ux, uy) = best
+    if w >= l:
+        return w, l, (ux, uy)
+    return l, w, (-uy, ux)
+
+
+def rot(p, deg):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return (c * p[0] - s * p[1], s * p[0] + c * p[1])
+
+
+def clip_halfplane(poly, a, b, c):
+    """Keep the part of a convex polygon where a*x + b*y <= c (Sutherland-Hodgman)."""
+    out = []
+    n = len(poly)
+    for i in range(n):
+        p, q = poly[i], poly[(i + 1) % n]
+        fp, fq = a * p[0] + b * p[1] - c, a * q[0] + b * q[1] - c
+        if fp <= 0:
+            out.append(p)
+        if fp * fq < 0:
+            t = fp / (fp - fq)
+            out.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+    return out
+
+
+def rect(x0, y0, x1, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def strip(p, q, d0, d1, s0=0.0, s1=None):
+    """Polygon along edge p->q between normal offsets d0..d1 (positive = outward for a CCW
+    ring, i.e. to the right of p->q) and between distances s0..s1 from p along the edge."""
+    L = math.hypot(q[0] - p[0], q[1] - p[1])
+    s1 = L if s1 is None else s1
+    ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+    nx, ny = uy, -ux
+
+    def at(s, d):
+        return (p[0] + ux * s + nx * d, p[1] + uy * s + ny * d)
+
+    pts = [at(s0, d0), at(s1, d0), at(s1, d1), at(s0, d1)]
+    return pts if area(pts) > 0 else pts[::-1]
+
+
+# ----------------------------------------------------------------------------------------
+# Base buildings
+# ----------------------------------------------------------------------------------------
+def make_s1():
+    t, h_wall, roof_t = 0.30, 3.0, 0.30
+    outline = rect(0, 0, 12, 8)
+    w = 0.25
+    walls = [
+        Wall(rect(0, 0, 12, w), 0.0, h_wall),  # south, full length
+        Wall(rect(0, 8 - w, 12, 8), 0.0, h_wall),  # north, full length
+        Wall(rect(0, w, w, 8 - w), 0.0, h_wall),  # west, between
+        Wall(rect(12 - w, w, 12, 8 - w), 0.0, h_wall),  # east, between
+    ]
+    st = Storey("Ground floor", 0.0, slabs=[Slab(outline, t, "BASESLAB", qto=False)], walls=walls,
+                roof=Roof(outline, roof_t, h_wall + roof_t))
+    return Building("S1", "S1", "base", "Single storey, rectangle 12.0 by 8.0 m, external walls, "
+                    "no TrueNorth in the file (default applies), no quantity sets.", [st], true_north=None)
+
+
+def make_s2():
+    L, W, f2f, t, n = 24.0, 12.0, 3.3, 0.25, 4
+    outline = rect(0, 0, L, W)
+    storeys = []
+    for i in range(n):
+        e = round(i * f2f, 6)
+        cw_s = CurtainWall(strip((0, 0), (L, 0), 0.1, 0.2), 0.0, f2f)
+        cw_n = CurtainWall(strip((L, W), (0, W), 0.1, 0.2), 0.0, f2f)
+        wall_h = f2f - t if i < n - 1 else f2f - 0.30
+        walls = [Wall(rect(0, 0, 0.3, W), 0.0, wall_h), Wall(rect(L - 0.3, 0, L, W), 0.0, wall_h)]
+        cols = [Column((x, y), e, e + f2f, ("rect", 0.4, 0.4)) for y in (0.3, 6.0, 11.7) for x in (6.0, 12.0, 18.0)]
+        st = Storey(f"Level {i + 1}", e, slabs=[Slab(outline, t, "BASESLAB" if i == 0 else "FLOOR")],
+                    walls=walls, curtain_walls=[cw_s, cw_n], columns=cols)
+        storeys.append(st)
+    storeys[-1].roof = Roof(outline, 0.30, n * f2f)
+    mc = {"eastings": 462000.0, "northings": 101000.0, "orthogonal_height": 295.0, "rotation": 0.0,
+          "scale": 1.0, "crs": "EPSG:3794"}
+    return Building("S2", "S2", "base", "Four storeys, rectangle 24.0 by 12.0 m, floor to floor 3.3 m, "
+                    "column grid at 6.0 m, curtain walls on the long facades, solid external walls on the "
+                    "short facades, map conversion, quantity sets.", storeys, map_conversion=mc)
+
+
+def make_s3():
+    f2f, t, n = 3.2, 0.22, 5
+    outline = [(0, 0), (30, 0), (30, 12), (12, 12), (12, 24), (0, 24)]
+    hole = rect(2, 14, 5, 20)
+    storeys = []
+    for i in range(n):
+        e = round(i * f2f, 6)
+        walls = pinwheel_walls(outline, 0.25, 0.0, f2f - t if i < n - 1 else f2f - 0.30)
+        cols = [Column(p, e, e + f2f, ("rect", 0.35, 0.35)) for p in ((6, 6), (18, 6), (24, 6), (6, 18))]
+        cols.append(Column((12, 6), e, e + f2f, ("circle", 0.25)))
+        slabs = [Slab(outline, t, "BASESLAB" if i == 0 else "FLOOR", holes=[] if i == 0 else [hole])]
+        if i == 1:
+            cols.append(Column((27, 9), 0.0, 2 * f2f, ("rect", 0.5, 0.5)))  # double height, in storey 1
+            slabs.append(Slab(rect(2, 18, 5, 19.5), 0.18, "LANDING", qto=False, z_offset=-1.6,
+                              note="stair landing inside the opening; excluded from the storey outline"))
+        st = Storey(f"Level {i + 1}", e, slabs=slabs, walls=walls, columns=cols)
+        storeys.append(st)
+    # the double-height column belongs to storey 1: move it there
+    dh = storeys[1].columns.pop()
+    storeys[0].columns.append(dh)
+    storeys[-1].roof = Roof(outline, 0.30, n * f2f)
+    return Building("S3", "S3", "base", "Five storeys, L-shaped plan, external walls, stair opening in "
+                    "storeys 2 to 5, a landing slab, one circular column per storey, one double-height column.",
+                    storeys, true_north=-8.0)
+
+
+def s4_outline():
+    a, b = math.radians(12.0), math.radians(25.0)
+    xc = 32.0 - 16.0 * math.tan(a)
+    yd = 16.0 + xc * math.tan(b)
+    return [(0.0, 0.0), (32.0, 0.0), (xc, 16.0), (0.0, yd)]
+
+
+def make_s4():
+    n = 6
+    elev = [0.0, 3.6, 7.0, 10.4, 13.8, 17.2]
+    top = 20.6
+    t = 0.28
+    A, B, C, D = s4_outline()
+    outline = [A, B, C, D]
+    storeys = []
+    for i in range(n):
+        e = elev[i]
+        f2f = (elev[i + 1] if i < n - 1 else top) - e
+        wall_h = f2f - (t if i < n - 1 else 0.30)
+        xs = 0.3 * math.tan(math.radians(12.0))
+        south = Wall([(0, 0), (32, 0), (32 - xs, 0.3), (0, 0.3)], 0.0, wall_h)
+        west = Wall(rect(0, 0.3, 0.3, 28.5), 0.0, wall_h)
+        east_cw = CurtainWall(strip(B, C, 0.05, 0.15), 0.0, f2f)
+        # north facade: curtain wall with no own body; plates in front, mullions behind them
+        Ln = math.hypot(D[0] - C[0], D[1] - C[1])
+        parts = []
+        k = int(Ln // 1.5)
+        stations = [j * 1.5 for j in range(k + 1)] + ([Ln] if Ln - k * 1.5 > 1e-9 else [])
+        for j in range(len(stations) - 1):
+            parts.append(("IfcPlate", "CURTAIN_PANEL", strip(C, D, 0.15, 0.20, stations[j], stations[j + 1])))
+        for s in stations:
+            s0, s1 = max(0.0, s - 0.025), min(Ln, s + 0.025)
+            parts.append(("IfcMember", "MULLION", strip(C, D, 0.0, 0.15, s0, s1)))
+        north_cw = CurtainWall([], 0.0, f2f, parts=parts)
+        cols = [Column(p, e, e + f2f, ("rect", 0.45, 0.45)) for p in ((8, 8), (16, 8), (24, 8), (8, 16), (16, 16))]
+        if i == 0:
+            cols.append(Column((24.0, 14.0), e, e + f2f, ("rect", 0.4, 0.4), lean=(0.5, 0.0)))
+        st = Storey(f"Level {i + 1}", e, slabs=[Slab(outline, t, "BASESLAB" if i == 0 else "FLOOR")],
+                    walls=[south, west], curtain_walls=[east_cw, north_cw], columns=cols)
+        storeys.append(st)
+    storeys[-1].roof = Roof(outline, 0.30, top)
+    return Building("S4", "S4", "base", "Six storeys, quadrilateral plan with façade planes at 12 and 25 "
+                    "degrees to the orthogonal grid, external walls on two façades, a curtain wall with its "
+                    "own body, a curtain wall made of plates and mullions, columns, one inclined column.",
+                    storeys, true_north=0.0)
+
+
+def pinwheel_walls(outline, t, base, height):
+    """One wall per edge, inside the slab, flush with the slab edge. At a convex corner the wall
+    stops one thickness short so that the next wall can start at the corner."""
+    walls = []
+    n = len(outline)
+    for i in range(n):
+        p, q, r = outline[i], outline[(i + 1) % n], outline[(i + 2) % n]
+        L = math.hypot(q[0] - p[0], q[1] - p[1])
+        convex = (q[0] - p[0]) * (r[1] - q[1]) - (q[1] - p[1]) * (r[0] - q[0]) > 0
+        walls.append(Wall(strip(p, q, -t, 0.0, 0.0, L - t if convex else L), base, height))
+    return walls
+
+
+# ----------------------------------------------------------------------------------------
+# Variants
+# ----------------------------------------------------------------------------------------
+def split_slab(slab, cuts):
+    pieces = []
+    poly = slab.outline
+    lo = None
+    for c in list(cuts) + [None]:
+        piece = poly
+        if lo is not None:
+            piece = clip_halfplane(piece, -1, 0, -lo)
+        if c is not None:
+            piece = clip_halfplane(piece, 1, 0, c)
+        if area(piece) < 0:
+            piece = piece[::-1]
+        s = copy.deepcopy(slab)
+        s.outline = piece
+        s.note = "piece of a split slab"
+        pieces.append(s)
+        lo = c
+    return pieces
+
+
+def variant(base, name):
+    b = copy.deepcopy(base)
+    b.id = f"{base.id}_{name}"
+    b.variant = name
+    if name == "mm":
+        b.unit = "mm"
+        b.description += " Variant: project length unit is millimetres."
+    elif name == "ifc2x3":
+        b.schema = "IFC2X3"
+        b.description += " Variant: written as IFC2X3 (no quantity sets: their IFC2X3 names are not verified, see Q13)."
+    elif name == "north30":
+        b.true_north = 30.0
+        b.description += " Variant: true north rotated 30 degrees anticlockwise from project Y."
+    elif name == "rot17":
+        b.site_rotation = 17.0
+        b.site_offset = (462000.0, 101000.0)
+        b.description += " Variant: whole building rotated 17 degrees anticlockwise and moved by (462000, 101000) in the IfcSite placement."
+    elif name == "split":
+        xmax = max(x for x, _ in base.storeys[0].slabs[0].outline)
+        for i, st in enumerate(b.storeys):
+            new = []
+            for s in st.slabs:
+                if s.ptype == "LANDING":
+                    new.append(s)
+                    continue
+                cuts = (xmax * 0.5,) if i % 2 else (xmax / 3.0, 2.0 * xmax / 3.0)
+                new.extend(split_slab(s, cuts))
+            st.slabs = new
+        b.description += " Variant: each slab made of two or three pieces."
+    elif name == "proxy":
+        for st in b.storeys:
+            for c in st.columns:
+                c.cls = "IfcBuildingElementProxy"
+        b.description += " Variant: columns written as IfcBuildingElementProxy."
+    elif name == "noext":
+        for st in b.storeys:
+            for w in st.walls:
+                w.external = None
+        b.description += " Variant: walls carry no IsExternal property."
+    elif name == "nogeo":
+        b.latlon = None
+        b.description += " Variant: no latitude and longitude on the site."
+    elif name == "noelev":
+        b.write_elevation = False
+        b.description += " Variant: storey Elevation attribute empty (placement Z still set)."
+    elif name == "untyped":
+        for st in b.storeys:
+            for s in st.slabs:
+                if s.ptype != "LANDING":
+                    s.ptype = "NOTDEFINED"
+        b.description += " Variant: slab predefined type NOTDEFINED."
+    else:
+        raise ValueError(name)
+    return b
+
+
+VARIANTS = ["mm", "ifc2x3", "north30", "rot17", "split", "proxy", "noext", "nogeo", "noelev", "untyped"]
+
+
+def all_buildings():
+    s1, s2, s3, s4 = make_s1(), make_s2(), make_s3(), make_s4()
+    out = [s1, s2]
+    out += [variant(s2, v) for v in VARIANTS]
+    out += [s3, s4]
+    out += [variant(s4, v) for v in VARIANTS]
+    return out
+
+
+# ----------------------------------------------------------------------------------------
+# IFC writer
+# ----------------------------------------------------------------------------------------
+class Writer:
+    def __init__(self, b: Building):
+        self.b = b
+        self.f = ifcopenshell.file(schema=b.schema)
+        self.k = 1000.0 if b.unit == "mm" else 1.0
+        self.n = 0
+        self.schema = ifcopenshell.ifcopenshell_wrapper.schema_by_name(b.schema)
+
+    # basic entities -------------------------------------------------------------------
+    def guid(self):
+        self.n += 1
+        return ifcopenshell.guid.compress(uuid.uuid5(NAMESPACE, f"{self.b.id}/{self.n}").hex)
+
+    def L(self, v):
+        return float(v) * self.k
+
+    def e(self, cls, *args, **kw):
+        return self.f.create_entity(cls, *args, **kw)
+
+    def has_attr(self, cls, name):
+        return name in [a.name() for a in self.schema.declaration_by_name(cls).all_attributes()]
+
+    def p3(self, x, y, z):
+        return self.e("IfcCartesianPoint", Coordinates=(self.L(x), self.L(y), self.L(z)))
+
+    def p2(self, x, y):
+        return self.e("IfcCartesianPoint", Coordinates=(self.L(x), self.L(y)))
+
+    def d(self, *v):
+        return self.e("IfcDirection", DirectionRatios=tuple(float(c) for c in v))
+
+    def ax3(self, origin=(0, 0, 0), xdir=None, zdir=None):
+        if xdir is not None and zdir is None:
+            zdir = (0.0, 0.0, 1.0)
+        return self.e("IfcAxis2Placement3D", Location=self.p3(*origin),
+                      Axis=self.d(*zdir) if zdir is not None else None,
+                      RefDirection=self.d(*xdir) if xdir is not None else None)
+
+    def lp(self, rel_to, origin=(0, 0, 0), xdir=None):
+        if xdir is not None:
+            return self.e("IfcLocalPlacement", PlacementRelTo=rel_to,
+                          RelativePlacement=self.ax3(origin, xdir=xdir, zdir=(0, 0, 1)))
+        return self.e("IfcLocalPlacement", PlacementRelTo=rel_to, RelativePlacement=self.ax3(origin))
+
+    def root(self, cls, name=None, **kw):
+        return self.e(cls, GlobalId=self.guid(), OwnerHistory=self.oh, Name=name, **kw)
+
+    # geometry -----------------------------------------------------------------------
+    def poly_profile(self, pts):
+        cps = [self.p2(x, y) for x, y in pts]
+        return self.e("IfcArbitraryClosedProfileDef", ProfileType="AREA",
+                      OuterCurve=self.e("IfcPolyline", Points=cps + [cps[0]]))
+
+    def extrude(self, profile, z0, depth, direction=(0.0, 0.0, 1.0)):
+        return self.e("IfcExtrudedAreaSolid", SweptArea=profile, Position=self.ax3((0, 0, z0)),
+                      ExtrudedDirection=self.d(*direction), Depth=self.L(depth))
+
+    def shape(self, items):
+        rep = self.e("IfcShapeRepresentation", ContextOfItems=self.body, RepresentationIdentifier="Body",
+                     RepresentationType="SweptSolid", Items=items)
+        return self.e("IfcProductDefinitionShape", Representations=[rep])
+
+    def product(self, cls, name, placement, items, ptype=None):
+        kw = {}
+        if ptype is not None:
+            if self.has_attr(cls, "PredefinedType"):
+                kw["PredefinedType"] = ptype
+            elif cls == "IfcRoof":
+                kw["ShapeType"] = ptype
+        if cls == "IfcBuildingElementProxy" and self.has_attr(cls, "CompositionType"):
+            kw["CompositionType"] = "ELEMENT"
+        return self.root(cls, name, ObjectPlacement=placement,
+                         Representation=self.shape(items) if items else None, **kw)
+
+    def local_frame(self, poly):
+        """Placement origin at the first vertex, X axis along the first edge."""
+        (x0, y0), (x1, y1) = poly[0], poly[1]
+        dl = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / dl, (y1 - y0) / dl
+        local = [((x - x0) * ux + (y - y0) * uy, -(x - x0) * uy + (y - y0) * ux) for x, y in poly]
+        return (x0, y0), (ux, uy), local
+
+    def poly_element(self, cls, name, poly, storey_lp, z0, height, ptype=None):
+        (x0, y0), (ux, uy), local = self.local_frame(poly)
+        place = self.lp(storey_lp, (x0, y0, z0), xdir=(ux, uy, 0.0))
+        return self.product(cls, name, place, [self.extrude(self.poly_profile(local), 0.0, height)], ptype)
+
+    def pset(self, el, name, props):
+        ps = self.root("IfcPropertySet", name, HasProperties=[
+            self.e("IfcPropertySingleValue", Name=k, NominalValue=v) for k, v in props.items()])
+        self.root("IfcRelDefinesByProperties", None, RelatedObjects=[el], RelatingPropertyDefinition=ps)
+
+    def qto(self, el, name, quantities):
+        q = self.root("IfcElementQuantity", name, Quantities=quantities)
+        self.root("IfcRelDefinesByProperties", None, RelatedObjects=[el], RelatingPropertyDefinition=q)
+
+    # whole file ---------------------------------------------------------------------
+    def build(self):
+        b, f = self.b, self.f
+        org = self.e("IfcOrganization", Name="Lynxcraft d.o.o.")
+        person = self.e("IfcPerson", FamilyName="Fixture generator")
+        pao = self.e("IfcPersonAndOrganization", ThePerson=person, TheOrganization=org)
+        app = self.e("IfcApplication", ApplicationDeveloper=org, Version=GEN_VERSION,
+                     ApplicationFullName=GENERATOR, ApplicationIdentifier="lynxtrace-fixtures")
+        self.oh = self.e("IfcOwnerHistory", OwningUser=pao, OwningApplication=app, ChangeAction="NOCHANGE",
+                         CreationDate=CREATION_EPOCH)
+        units = [
+            self.e("IfcSIUnit", UnitType="LENGTHUNIT", Prefix="MILLI" if b.unit == "mm" else None, Name="METRE"),
+            self.e("IfcSIUnit", UnitType="AREAUNIT", Name="SQUARE_METRE"),
+            self.e("IfcSIUnit", UnitType="VOLUMEUNIT", Name="CUBIC_METRE"),
+            self.e("IfcSIUnit", UnitType="PLANEANGLEUNIT", Name="RADIAN"),
+        ]
+        tn = None
+        if b.true_north is not None:
+            a = math.radians(b.true_north)
+            tn = self.d(-math.sin(a), math.cos(a))
+        self.ctx = self.e("IfcGeometricRepresentationContext", ContextType="Model", CoordinateSpaceDimension=3,
+                          Precision=1e-5, WorldCoordinateSystem=self.ax3(), TrueNorth=tn)
+        self.body = self.e("IfcGeometricRepresentationSubContext", ContextIdentifier="Body", ContextType="Model",
+                           ParentContext=self.ctx, TargetView="MODEL_VIEW")
+        project = self.root("IfcProject", b.id, RepresentationContexts=[self.ctx],
+                            UnitsInContext=self.e("IfcUnitAssignment", Units=units))
+        project.LongName = b.description[:255] if self.has_attr("IfcProject", "LongName") else None
+
+        site_kw = {"CompositionType": "ELEMENT"}
+        if b.latlon is not None:
+            site_kw["RefLatitude"] = compound(b.latlon[0])
+            site_kw["RefLongitude"] = compound(b.latlon[1])
+        if b.site_elevation is not None:
+            site_kw["RefElevation"] = self.L(b.site_elevation)
+        r = math.radians(b.site_rotation)
+        if b.site_rotation or b.site_offset != (0.0, 0.0):
+            site_lp = self.lp(None, (b.site_offset[0], b.site_offset[1], 0.0), xdir=(math.cos(r), math.sin(r), 0.0))
+        else:
+            site_lp = self.lp(None)
+        site = self.root("IfcSite", "Site", ObjectPlacement=site_lp, **site_kw)
+        bld_lp = self.lp(site_lp)
+        building = self.root("IfcBuilding", "Building", ObjectPlacement=bld_lp, CompositionType="ELEMENT")
+        self.root("IfcRelAggregates", None, RelatingObject=project, RelatedObjects=[site])
+        self.root("IfcRelAggregates", None, RelatingObject=site, RelatedObjects=[building])
+
+        if b.map_conversion:
+            self.write_map_conversion(project, b.map_conversion)
+
+        storey_entities = []
+        for st in b.storeys:
+            s_lp = self.lp(bld_lp, (0, 0, st.elevation))
+            kw = {"CompositionType": "ELEMENT"}
+            if b.write_elevation:
+                kw["Elevation"] = self.L(st.elevation)
+            se = self.root("IfcBuildingStorey", st.name, ObjectPlacement=s_lp, **kw)
+            storey_entities.append(se)
+            contained = []
+            for i, s in enumerate(st.slabs):
+                contained.append(self.write_slab(s, s_lp, f"{st.name} slab {i + 1}"))
+            for i, w in enumerate(st.walls):
+                we = self.poly_element("IfcWall", f"{st.name} wall {i + 1}", w.footprint, s_lp, w.base, w.height)
+                if w.external is not None:
+                    self.pset(we, "Pset_WallCommon", {"IsExternal": self.e("IfcBoolean", bool(w.external))})
+                contained.append(we)
+            for i, cw in enumerate(st.curtain_walls):
+                contained.append(self.write_curtain_wall(cw, s_lp, f"{st.name} curtain wall {i + 1}"))
+            for i, c in enumerate(st.columns):
+                contained.append(self.write_column(c, s_lp, st.elevation, f"{st.name} column {i + 1}"))
+            if st.roof is not None:
+                rf = st.roof
+                pl = self.lp(s_lp, (0, 0, rf.top - rf.thickness - st.elevation))
+                contained.append(self.product("IfcRoof", "Roof", pl, [self.extrude(self.poly_profile(rf.outline), 0.0,
+                                                                                    rf.thickness)], "FLAT_ROOF"))
+            self.root("IfcRelContainedInSpatialStructure", None, RelatedElements=contained, RelatingStructure=se)
+        self.root("IfcRelAggregates", None, RelatingObject=building, RelatedObjects=storey_entities)
+        return f
+
+    def write_map_conversion(self, project, mc):
+        f = self.f
+        a = math.radians(mc["rotation"])
+        if self.b.schema == "IFC2X3":
+            self.pset(project, "ePSet_ProjectedCRS", {"Name": self.e("IfcLabel", mc["crs"])})
+            self.pset(project, "ePSet_MapConversion", {
+                "Eastings": self.e("IfcLengthMeasure", mc["eastings"]),
+                "Northings": self.e("IfcLengthMeasure", mc["northings"]),
+                "OrthogonalHeight": self.e("IfcLengthMeasure", mc["orthogonal_height"]),
+                "XAxisAbscissa": self.e("IfcReal", math.cos(a)),
+                "XAxisOrdinate": self.e("IfcReal", math.sin(a)),
+                "Scale": self.e("IfcReal", mc["scale"]),
+            })
+            return
+        metre = self.e("IfcSIUnit", UnitType="LENGTHUNIT", Name="METRE")
+        crs = self.e("IfcProjectedCRS", Name=mc["crs"], Description="Slovenia 1996 / Slovene National Grid",
+                     GeodeticDatum="D96", MapUnit=metre)
+        self.e("IfcMapConversion", SourceCRS=self.ctx, TargetCRS=crs, Eastings=mc["eastings"],
+               Northings=mc["northings"], OrthogonalHeight=mc["orthogonal_height"],
+               XAxisAbscissa=math.cos(a), XAxisOrdinate=math.sin(a), Scale=mc["scale"])
+
+    def write_slab(self, s, s_lp, name):
+        pl = self.lp(s_lp, (0, 0, s.z_offset))
+        el = self.product("IfcSlab", name, pl, [self.extrude(self.poly_profile(s.outline), -s.thickness, s.thickness)],
+                          s.ptype)
+        for j, h in enumerate(s.holes):
+            op_pl = self.lp(pl)
+            op = self.product("IfcOpeningElement", f"{name} opening {j + 1}", op_pl,
+                              [self.extrude(self.poly_profile(h), -s.thickness - 0.1, s.thickness + 0.2)], "OPENING")
+            self.root("IfcRelVoidsElement", None, RelatingBuildingElement=el, RelatedOpeningElement=op)
+        if s.qto and self.b.schema != "IFC2X3":
+            gross = area(s.outline)
+            net = gross - sum(area(h) for h in s.holes)
+            self.qto(el, "Qto_SlabBaseQuantities", [
+                self.e("IfcQuantityLength", Name="Width", LengthValue=self.L(s.thickness)),
+                self.e("IfcQuantityArea", Name="GrossArea", AreaValue=gross),
+                self.e("IfcQuantityArea", Name="NetArea", AreaValue=net),
+            ])
+        return el
+
+    def write_curtain_wall(self, cw, s_lp, name):
+        if not cw.parts:
+            return self.poly_element("IfcCurtainWall", name, cw.footprint, s_lp, cw.base, cw.height)
+        pl = self.lp(s_lp)
+        whole = self.product("IfcCurtainWall", name, pl, None)
+        parts = [self.poly_element(cls, f"{name} {cls[3:].lower()} {i + 1}", fp, pl, cw.base, cw.height, ptype)
+                 for i, (cls, ptype, fp) in enumerate(cw.parts)]
+        self.root("IfcRelAggregates", None, RelatingObject=whole, RelatedObjects=parts)
+        return whole
+
+    def write_column(self, c, s_lp, elevation, name):
+        pl = self.lp(s_lp, (c.pos[0], c.pos[1], c.base - elevation))
+        pos2 = self.e("IfcAxis2Placement2D", Location=self.p2(0, 0))
+        if c.profile[0] == "rect":
+            prof = self.e("IfcRectangleProfileDef", ProfileType="AREA", Position=pos2,
+                          XDim=self.L(c.profile[1]), YDim=self.L(c.profile[2]))
+        else:
+            prof = self.e("IfcCircleProfileDef", ProfileType="AREA", Position=pos2, Radius=self.L(c.profile[1]))
+        h = c.top - c.base
+        dx, dy = c.lean
+        length = math.sqrt(dx * dx + dy * dy + h * h)
+        solid = self.extrude(prof, 0.0, length, (dx / length, dy / length, h / length))
+        ptype = "COLUMN" if c.cls == "IfcColumn" else None
+        return self.product(c.cls, name, pl, [solid], ptype)
+
+
+def compound(deg):
+    """Decimal degrees to IFC compound plane angle (all parts with the same sign)."""
+    sign = -1 if deg < 0 else 1
+    total_us = round(abs(deg) * 3600 * 1_000_000)
+    d, rem = divmod(total_us, 3600 * 1_000_000)
+    m, rem = divmod(rem, 60 * 1_000_000)
+    s, us = divmod(rem, 1_000_000)
+    return [sign * d, sign * m, sign * s, sign * us]
+
+
+def compound_to_deg(c):
+    return c[0] + c[1] / 60 + c[2] / 3600 + c[3] / 3.6e9
+
+
+# ----------------------------------------------------------------------------------------
+# Ground truth
+# ----------------------------------------------------------------------------------------
+class GT:
+    def __init__(self, b: Building):
+        self.b = b
+        self.rows = []
+
+    def P(self, p):
+        q = rot(p, self.b.site_rotation)
+        return (q[0] + self.b.site_offset[0], q[1] + self.b.site_offset[1])
+
+    def V(self, v):
+        return rot(v, self.b.site_rotation)
+
+    def azimuth(self, v):
+        v = self.V(v)
+        tn = self.b.true_north or 0.0
+        nx, ny = -math.sin(math.radians(tn)), math.cos(math.radians(tn))
+        return (math.degrees(math.atan2(v[0], v[1]) - math.atan2(nx, ny))) % 360.0
+
+    def add(self, parameter, value, unit, storey="", p1=None, p2=None, note=""):
+        self.rows.append({
+            "parameter": parameter, "storey": storey,
+            "x1": fmt(p1[0], 6) if p1 else "", "y1": fmt(p1[1], 6) if p1 else "",
+            "x2": fmt(p2[0], 6) if p2 else "", "y2": fmt(p2[1], 6) if p2 else "",
+            "value": value if isinstance(value, str) else fmt(value, 6),
+            "unit": unit, "note": note,
+        })
+
+    def compute(self):
+        b = self.b
+        floor_storeys = [st for st in b.storeys if any(s.ptype != "LANDING" for s in st.slabs)]
+        tops = [st.elevation + s.z_offset for st in b.storeys for s in st.slabs]
+        tops += [st.roof.top for st in b.storeys if st.roof]
+        z_top = max(tops)
+        eligible = [st.elevation + s.z_offset for st in b.storeys for s in st.slabs
+                    if s.ptype in ("FLOOR", "BASESLAB", "NOTDEFINED")]
+        z_base = min(eligible)
+        self.add("building.height", z_top - z_base, "m")
+        self.add("building.storey_count", float(len(floor_storeys)), "1")
+
+        outlines = [storey_outline(st) for st in floor_storeys]
+        ref = outlines[0]
+        assert all(o == ref for o in outlines), "fixtures assume one outline for all storeys"
+        pts = [self.P(p) for p in ref]
+        lng, sht, ldir = min_rect(pts)
+        self.add("building.footprint.length", lng, "m")
+        self.add("building.footprint.width", sht, "m")
+        tn = b.true_north or 0.0
+        nx, ny = -math.sin(math.radians(tn)), math.cos(math.radians(tn))
+        rot_az = (math.degrees(math.atan2(ldir[0], ldir[1]) - math.atan2(nx, ny))) % 180.0
+        self.add("building.footprint.rotation", rot_az, "deg")
+        self.add("project.true_north.angle", tn, "deg",
+                 note="no TrueNorth in file; specification default (project +Y) expected, flagged assumed"
+                 if b.true_north is None else "")
+        if b.latlon is None:
+            self.add("site.latitude", "null", "deg", note="expected null: no RefLatitude")
+            self.add("site.longitude", "null", "deg", note="expected null: no RefLongitude")
+        else:
+            self.add("site.latitude", compound_to_deg(compound(b.latlon[0])), "deg")
+            self.add("site.longitude", compound_to_deg(compound(b.latlon[1])), "deg")
+        self.add("site.elevation", b.site_elevation, "m")
+        if b.map_conversion:
+            mc = b.map_conversion
+            for key in ("eastings", "northings", "orthogonal_height"):
+                self.add(f"site.map_conversion.{key}", mc[key], "m")
+            self.add("site.map_conversion.rotation", mc["rotation"], "deg")
+            self.add("site.map_conversion.scale", mc["scale"], "1")
+            self.add("site.map_conversion.crs", mc["crs"], "")
+
+        sts = sorted(b.storeys, key=lambda s: s.elevation)
+        for idx, st in enumerate(sts, start=1):
+            nxt = sts[idx].elevation if idx < len(sts) else z_top
+            f2f = nxt - st.elevation
+            self.add("storey.elevation", st.elevation, "m", idx)
+            self.add("storey.floor_to_floor", f2f, "m", idx)
+            slabs = [s for s in st.slabs if s.ptype != "LANDING"]
+            if not slabs:
+                continue
+            outline = storey_outline(st)
+            holes = [h for s in slabs for h in s.holes]
+            gross = area(outline)
+            hole_area = sum(area(h) for h in holes)
+            sl, sw, _ = min_rect([self.P(p) for p in outline])
+            self.add("slab.gross_area", gross, "m2", idx)
+            self.add("slab.area", gross - hole_area, "m2", idx)
+            self.add("slab.length", sl, "m", idx)
+            self.add("slab.width", sw, "m", idx)
+            self.add("slab.thickness", slabs[0].thickness, "m", idx)
+            self.add("slab.holes.count", float(len(holes)), "1", idx)
+            self.add("slab.holes.area", hole_area, "m2", idx)
+            supports = wall_footprints(st)
+            n = len(outline)
+            for i in range(n):
+                p, q = outline[i], outline[(i + 1) % n]
+                P1, P2 = self.P(p), self.P(q)
+                L = math.hypot(q[0] - p[0], q[1] - p[1])
+                d = ((q[0] - p[0]) / L, (q[1] - p[1]) / L)
+                self.add("facade.segment", L, "m", idx, P1, P2)
+                self.add("facade.azimuth", self.azimuth((d[1], -d[0])), "deg", idx, P1, P2)
+                self.add("facade.height", f2f, "m", idx, P1, P2)
+                cov, off = support(p, q, supports)
+                self.add("facade.wall_coverage", cov, "1", idx, P1, P2)
+                self.add("facade.offset", off if off is not None else "null", "m", idx, P1, P2,
+                         note="" if off is not None else "expected null: no supporting wall")
+            for c in st.columns:
+                self.add_column(c, idx, sts)
+
+    def add_column(self, c, idx, sts):
+        h = c.top - c.base
+        lean = math.degrees(math.atan2(math.hypot(*c.lean), h))
+        if c.profile[0] == "rect":
+            a, bb = sorted((c.profile[1], c.profile[2]), reverse=True)
+            fp_area, shape = a * bb, "rectangular"
+            max_dim = a
+        else:
+            a = bb = 2 * c.profile[1]
+            fp_area, shape = math.pi * c.profile[1] ** 2, "circular"
+            max_dim = a
+        if c.cls != "IfcColumn":
+            # spec 7.5 proxy rule, applied by the generator to its own parameters
+            if c.cls not in ("IfcBuildingElementProxy", "IfcMember"):
+                return
+            ok = (h >= PROXY_MIN_HEIGHT and h >= PROXY_SLENDER * max_dim and fp_area <= PROXY_MAX_AREA
+                  and lean < LEAN_LIMIT)
+            if not ok:
+                return
+        mid = (c.pos[0] + c.lean[0] / 2, c.pos[1] + c.lean[1] / 2)
+        P = self.P(mid)
+        self.add("column", "", "m", idx, P)
+        self.add("column.base_z", c.base, "m", idx, P)
+        self.add("column.top_z", c.top, "m", idx, P)
+        self.add("column.section.0", a, "m", idx, P)
+        self.add("column.section.1", bb, "m", idx, P)
+        self.add("column.shape", shape, "", idx, P)
+        spans = [s for s in sts if c.base - 0.01 <= s.elevation < c.top - 0.01]
+        self.add("column.spans_storeys", float(len(spans)), "1", idx, P)
+        if lean > LEAN_LIMIT:
+            self.add("column.inclined.bottom", "", "m", idx, P, self.P(c.pos))
+            self.add("column.inclined.top", "", "m", idx, P,
+                     self.P((c.pos[0] + c.lean[0], c.pos[1] + c.lean[1])))
+
+
+def storey_outline(st):
+    slabs = [s for s in st.slabs if s.ptype != "LANDING"]
+    if len(slabs) == 1:
+        return [tuple(p) for p in slabs[0].outline]
+    # split variant: the pieces re-form the original outline; recover it from the base fixture
+    return [tuple(p) for p in st._outline]
+
+
+def wall_footprints(st):
+    out = []
+    for w in st.walls:
+        if w.external is False:
+            continue
+        out.append(w.footprint)
+    for cw in st.curtain_walls:
+        if cw.parts:
+            out.append([p for _, _, fp in cw.parts for p in fp])  # union of parts, as a point set
+        else:
+            out.append(cw.footprint)
+    return out
+
+
+def support(p, q, footprints):
+    """Spec 7.4 with the readings of Q16 and Q18, from the generator's own parameters."""
+    L = math.hypot(q[0] - p[0], q[1] - p[1])
+    ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
+    nx, ny = uy, -ux
+    intervals, offsets = [], []
+    for fp in footprints:
+        s = [(x - p[0]) * ux + (y - p[1]) * uy for x, y in fp]
+        dn = [(x - p[0]) * nx + (y - p[1]) * ny for x, y in fp]
+        if max(abs(v) for v in dn) > WALL_SEARCH + 1e-9:
+            continue
+        lo, hi = min(s), max(s)
+        ov = max(0.0, min(hi, L) - max(lo, 0.0))
+        if hi - lo <= 0 or ov < 0.5 * (hi - lo) - 1e-9:
+            continue
+        intervals.append((max(lo, 0.0), min(hi, L)))
+        offsets.append(max(dn))
+    covered, cur = 0.0, None
+    for lo, hi in sorted(intervals):
+        if cur is None or lo > cur[1]:
+            if cur:
+                covered += cur[1] - cur[0]
+            cur = [lo, hi]
+        else:
+            cur[1] = max(cur[1], hi)
+    if cur:
+        covered += cur[1] - cur[0]
+    return covered / L, (statistics.median(offsets) if offsets else None)
+
+
+def fmt(v, nd):
+    if v is None:
+        return "null"
+    s = f"{float(v):.{nd}f}"
+    return "0." + "0" * nd if s.startswith("-") and float(s) == 0 else s
+
+
+# ----------------------------------------------------------------------------------------
+# Main
+# ----------------------------------------------------------------------------------------
+def write_all(out_root: Path, only=None):
+    ifc_dir = out_root / "benchmark" / "synthetic"
+    gt_dir = out_root / "benchmark" / "ground_truth" / "synthetic"
+    ifc_dir.mkdir(parents=True, exist_ok=True)
+    gt_dir.mkdir(parents=True, exist_ok=True)
+    index = []
+    for b in all_buildings():
+        if only and b.id not in only:
+            continue
+        for st in b.storeys:  # remember the intended outline before any split
+            st._outline = None
+        if b.variant == "split":
+            base = {x.id: x for x in all_buildings()}[b.base_id]
+            for st, bst in zip(b.storeys, base.storeys):
+                st._outline = [s for s in bst.slabs if s.ptype != "LANDING"][0].outline
+        f = Writer(b).build()
+        h = f.header.file_name
+        h.name = f"{b.id}.ifc"
+        h.time_stamp = TIMESTAMP
+        h.author = ("LYNX TRACE fixture generator",)
+        h.organization = ("Lynxcraft d.o.o.",)
+        h.originating_system = f"{GENERATOR} {GEN_VERSION}"
+        h.preprocessor_version = f"IfcOpenShell {ifcopenshell.version}"
+        h.authorization = "none"
+        path = ifc_dir / f"{b.id}.ifc"
+        text = f.to_string()
+        path.write_bytes(text.encode("utf-8"))
+        sha = hashlib.sha256(path.read_bytes()).hexdigest()
+
+        gt = GT(b)
+        gt.compute()
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=["parameter", "storey", "x1", "y1", "x2", "y2", "value", "unit", "note"],
+                           lineterminator="\n")
+        w.writeheader()
+        w.writerows(gt.rows)
+        (gt_dir / f"{b.id}.csv").write_bytes(buf.getvalue().encode("utf-8"))
+        meta = {
+            "id": b.id, "class": "synthetic", "base": b.base_id, "variant": b.variant,
+            "ifc_file": f"benchmark/synthetic/{b.id}.ifc", "sha256": sha,
+            "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
+            "date": GEN_DATE, "tool": f"{GENERATOR} {GEN_VERSION}",
+            "description": b.description,
+            "parameters": strip_private(asdict(b)),
+        }
+        (gt_dir / f"{b.id}.meta.json").write_bytes((json.dumps(meta, indent=2) + "\n").encode("utf-8"))
+        index.append((b.id, b.base_id, b.variant, b.schema, b.unit, b.description))
+    if not only:
+        lines = ["# Synthetic fixtures (class S)", "",
+                 "Generated by `tools/make_fixtures.py`. Do not edit by hand: change the generator and run it again.",
+                 "Ground truth for each file is in `benchmark/ground_truth/synthetic/`.", "",
+                 "Synthetic results show that the code matches its own definitions. They are not evidence of "
+                 "accuracy on real models.", "",
+                 "| ID | Base | Variant | Schema | Unit | Description |", "|---|---|---|---|---|---|"]
+        lines += [f"| {i} | {bb} | {v} | {s} | {u} | {d} |" for i, bb, v, s, u, d in index]
+        (ifc_dir / "README.md").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+    return index
+
+
+def strip_private(d):
+    if isinstance(d, dict):
+        return {k: strip_private(v) for k, v in d.items() if not k.startswith("_")}
+    if isinstance(d, list):
+        return [strip_private(v) for v in d]
+    if isinstance(d, tuple):
+        return [strip_private(v) for v in d]
+    return d
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", type=Path, default=ROOT, help="repository root to write into")
+    ap.add_argument("--only", nargs="*", help="fixture IDs to write")
+    args = ap.parse_args(argv)
+    idx = write_all(args.out, set(args.only) if args.only else None)
+    for row in idx:
+        print(f"wrote {row[0]}")
+
+
+if __name__ == "__main__":
+    main()

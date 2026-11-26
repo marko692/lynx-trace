@@ -46,7 +46,7 @@ Rhino 8 (developer.rhino3d.com):
 | | Content | Status |
 |---|---|---|
 | M0 | PLAN.md, CLAUDE.md, QUESTIONS.md, environment check, documentation read, repository skeleton | done |
-| M1 | Fixture generator with analytical ground truth for S1 and S2, JSON Schema, output skeleton | |
+| M1 | Fixture generator with analytical ground truth for S1 and S2, JSON Schema, output skeleton | done |
 | M2 | Units, storeys, building height, orientation, geolocation | |
 | M3 | Slabs and façade segments. Fixtures S3 and S4 and all variants | |
 | M4 | Columns and the proxy rule | |
@@ -89,3 +89,4 @@ Rhino 8 (developer.rhino3d.com):
 ## Progress log
 
 - M0 (26 Nov 2026): environment checked, documentation read, skeleton, CLAUDE.md, QUESTIONS.md, PLAN.md.
+- M1 (26 Nov 2026): fixture generator for all 24 synthetic models (S1 to S4 and the ten variants of S2 and S4, written in one go because they share one builder), analytical ground truth, JSON Schema, output module. All fixtures pass IfcOpenShell schema validation.

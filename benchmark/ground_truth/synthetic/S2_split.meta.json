@@ -1,0 +1,1391 @@
+{
+  "id": "S2_split",
+  "class": "synthetic",
+  "base": "S2",
+  "variant": "split",
+  "ifc_file": "benchmark/synthetic/S2_split.ifc",
+  "sha256": "271de12fe3631c88605531f39024dec8f45b3d43f4ccbb03d58c1f4bd08a8b60",
+  "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
+  "date": "2026-11-26",
+  "tool": "LYNX TRACE fixture generator 0.1",
+  "description": "Four storeys, rectangle 24.0 by 12.0 m, floor to floor 3.3 m, column grid at 6.0 m, curtain walls on the long facades, solid external walls on the short facades, map conversion, quantity sets. Variant: each slab made of two or three pieces.",
+  "parameters": {
+    "id": "S2_split",
+    "base_id": "S2",
+    "variant": "split",
+    "description": "Four storeys, rectangle 24.0 by 12.0 m, floor to floor 3.3 m, column grid at 6.0 m, curtain walls on the long facades, solid external walls on the short facades, map conversion, quantity sets. Variant: each slab made of two or three pieces.",
+    "storeys": [
+      {
+        "name": "Level 1",
+        "elevation": 0.0,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0,
+                0
+              ],
+              [
+                8.0,
+                0.0
+              ],
+              [
+                8.0,
+                12.0
+              ],
+              [
+                0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "BASESLAB",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          },
+          {
+            "outline": [
+              [
+                8.0,
+                0.0
+              ],
+              [
+                16.0,
+                0.0
+              ],
+              [
+                16.0,
+                12.0
+              ],
+              [
+                8.0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "BASESLAB",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          },
+          {
+            "outline": [
+              [
+                16.0,
+                0.0
+              ],
+              [
+                24.0,
+                0
+              ],
+              [
+                24.0,
+                12.0
+              ],
+              [
+                16.0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "BASESLAB",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          }
+        ],
+        "walls": [
+          {
+            "footprint": [
+              [
+                0,
+                0
+              ],
+              [
+                0.3,
+                0
+              ],
+              [
+                0.3,
+                12.0
+              ],
+              [
+                0,
+                12.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.05,
+            "external": true
+          },
+          {
+            "footprint": [
+              [
+                23.7,
+                0
+              ],
+              [
+                24.0,
+                0
+              ],
+              [
+                24.0,
+                12.0
+              ],
+              [
+                23.7,
+                12.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.05,
+            "external": true
+          }
+        ],
+        "curtain_walls": [
+          {
+            "footprint": [
+              [
+                0.0,
+                -0.2
+              ],
+              [
+                24.0,
+                -0.2
+              ],
+              [
+                24.0,
+                -0.1
+              ],
+              [
+                0.0,
+                -0.1
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.3,
+            "parts": []
+          },
+          {
+            "footprint": [
+              [
+                24.0,
+                12.2
+              ],
+              [
+                0.0,
+                12.2
+              ],
+              [
+                0.0,
+                12.1
+              ],
+              [
+                24.0,
+                12.1
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.3,
+            "parts": []
+          }
+        ],
+        "columns": [
+          {
+            "pos": [
+              6.0,
+              0.3
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              0.3
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              0.3
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              6.0,
+              6.0
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              6.0
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              6.0
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              6.0,
+              11.7
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              11.7
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              11.7
+            ],
+            "base": 0.0,
+            "top": 3.3,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          }
+        ],
+        "roof": null
+      },
+      {
+        "name": "Level 2",
+        "elevation": 3.3,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0,
+                0
+              ],
+              [
+                12.0,
+                0.0
+              ],
+              [
+                12.0,
+                12.0
+              ],
+              [
+                0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          },
+          {
+            "outline": [
+              [
+                12.0,
+                0.0
+              ],
+              [
+                24.0,
+                0
+              ],
+              [
+                24.0,
+                12.0
+              ],
+              [
+                12.0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          }
+        ],
+        "walls": [
+          {
+            "footprint": [
+              [
+                0,
+                0
+              ],
+              [
+                0.3,
+                0
+              ],
+              [
+                0.3,
+                12.0
+              ],
+              [
+                0,
+                12.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.05,
+            "external": true
+          },
+          {
+            "footprint": [
+              [
+                23.7,
+                0
+              ],
+              [
+                24.0,
+                0
+              ],
+              [
+                24.0,
+                12.0
+              ],
+              [
+                23.7,
+                12.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.05,
+            "external": true
+          }
+        ],
+        "curtain_walls": [
+          {
+            "footprint": [
+              [
+                0.0,
+                -0.2
+              ],
+              [
+                24.0,
+                -0.2
+              ],
+              [
+                24.0,
+                -0.1
+              ],
+              [
+                0.0,
+                -0.1
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.3,
+            "parts": []
+          },
+          {
+            "footprint": [
+              [
+                24.0,
+                12.2
+              ],
+              [
+                0.0,
+                12.2
+              ],
+              [
+                0.0,
+                12.1
+              ],
+              [
+                24.0,
+                12.1
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.3,
+            "parts": []
+          }
+        ],
+        "columns": [
+          {
+            "pos": [
+              6.0,
+              0.3
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              0.3
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              0.3
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              6.0,
+              6.0
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              6.0
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              6.0
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              6.0,
+              11.7
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              11.7
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              11.7
+            ],
+            "base": 3.3,
+            "top": 6.6,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          }
+        ],
+        "roof": null
+      },
+      {
+        "name": "Level 3",
+        "elevation": 6.6,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0,
+                0
+              ],
+              [
+                8.0,
+                0.0
+              ],
+              [
+                8.0,
+                12.0
+              ],
+              [
+                0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          },
+          {
+            "outline": [
+              [
+                8.0,
+                0.0
+              ],
+              [
+                16.0,
+                0.0
+              ],
+              [
+                16.0,
+                12.0
+              ],
+              [
+                8.0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          },
+          {
+            "outline": [
+              [
+                16.0,
+                0.0
+              ],
+              [
+                24.0,
+                0
+              ],
+              [
+                24.0,
+                12.0
+              ],
+              [
+                16.0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          }
+        ],
+        "walls": [
+          {
+            "footprint": [
+              [
+                0,
+                0
+              ],
+              [
+                0.3,
+                0
+              ],
+              [
+                0.3,
+                12.0
+              ],
+              [
+                0,
+                12.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.05,
+            "external": true
+          },
+          {
+            "footprint": [
+              [
+                23.7,
+                0
+              ],
+              [
+                24.0,
+                0
+              ],
+              [
+                24.0,
+                12.0
+              ],
+              [
+                23.7,
+                12.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.05,
+            "external": true
+          }
+        ],
+        "curtain_walls": [
+          {
+            "footprint": [
+              [
+                0.0,
+                -0.2
+              ],
+              [
+                24.0,
+                -0.2
+              ],
+              [
+                24.0,
+                -0.1
+              ],
+              [
+                0.0,
+                -0.1
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.3,
+            "parts": []
+          },
+          {
+            "footprint": [
+              [
+                24.0,
+                12.2
+              ],
+              [
+                0.0,
+                12.2
+              ],
+              [
+                0.0,
+                12.1
+              ],
+              [
+                24.0,
+                12.1
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.3,
+            "parts": []
+          }
+        ],
+        "columns": [
+          {
+            "pos": [
+              6.0,
+              0.3
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              0.3
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              0.3
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              6.0,
+              6.0
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              6.0
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              6.0
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              6.0,
+              11.7
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              11.7
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              11.7
+            ],
+            "base": 6.6,
+            "top": 9.899999999999999,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          }
+        ],
+        "roof": null
+      },
+      {
+        "name": "Level 4",
+        "elevation": 9.9,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0,
+                0
+              ],
+              [
+                12.0,
+                0.0
+              ],
+              [
+                12.0,
+                12.0
+              ],
+              [
+                0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          },
+          {
+            "outline": [
+              [
+                12.0,
+                0.0
+              ],
+              [
+                24.0,
+                0
+              ],
+              [
+                24.0,
+                12.0
+              ],
+              [
+                12.0,
+                12.0
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": true,
+            "z_offset": 0.0,
+            "note": "piece of a split slab"
+          }
+        ],
+        "walls": [
+          {
+            "footprint": [
+              [
+                0,
+                0
+              ],
+              [
+                0.3,
+                0
+              ],
+              [
+                0.3,
+                12.0
+              ],
+              [
+                0,
+                12.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.0,
+            "external": true
+          },
+          {
+            "footprint": [
+              [
+                23.7,
+                0
+              ],
+              [
+                24.0,
+                0
+              ],
+              [
+                24.0,
+                12.0
+              ],
+              [
+                23.7,
+                12.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.0,
+            "external": true
+          }
+        ],
+        "curtain_walls": [
+          {
+            "footprint": [
+              [
+                0.0,
+                -0.2
+              ],
+              [
+                24.0,
+                -0.2
+              ],
+              [
+                24.0,
+                -0.1
+              ],
+              [
+                0.0,
+                -0.1
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.3,
+            "parts": []
+          },
+          {
+            "footprint": [
+              [
+                24.0,
+                12.2
+              ],
+              [
+                0.0,
+                12.2
+              ],
+              [
+                0.0,
+                12.1
+              ],
+              [
+                24.0,
+                12.1
+              ]
+            ],
+            "base": 0.0,
+            "height": 3.3,
+            "parts": []
+          }
+        ],
+        "columns": [
+          {
+            "pos": [
+              6.0,
+              0.3
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              0.3
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              0.3
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              6.0,
+              6.0
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              6.0
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              6.0
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              6.0,
+              11.7
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              12.0,
+              11.7
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          },
+          {
+            "pos": [
+              18.0,
+              11.7
+            ],
+            "base": 9.9,
+            "top": 13.2,
+            "profile": [
+              "rect",
+              0.4,
+              0.4
+            ],
+            "lean": [
+              0.0,
+              0.0
+            ],
+            "cls": "IfcColumn"
+          }
+        ],
+        "roof": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              24.0,
+              0
+            ],
+            [
+              24.0,
+              12.0
+            ],
+            [
+              0,
+              12.0
+            ]
+          ],
+          "thickness": 0.3,
+          "top": 13.2
+        }
+      }
+    ],
+    "schema": "IFC4",
+    "unit": "m",
+    "true_north": 0.0,
+    "site_rotation": 0.0,
+    "site_offset": [
+      0.0,
+      0.0
+    ],
+    "latlon": [
+      46.0569,
+      14.5058
+    ],
+    "site_elevation": 295.0,
+    "map_conversion": {
+      "eastings": 462000.0,
+      "northings": 101000.0,
+      "orthogonal_height": 295.0,
+      "rotation": 0.0,
+      "scale": 1.0,
+      "crs": "EPSG:3794"
+    },
+    "write_elevation": true
+  }
+}

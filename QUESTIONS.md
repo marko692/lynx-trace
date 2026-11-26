@@ -113,3 +113,26 @@ Choice: `m`, `m2`, `deg` and `1` (dimensionless, for counts and unit vectors). U
 
 **Q28. Processing time.** (open)
 Choice: three separate runs of `lynxtrace extract` per model, each in its own process, timed from process start to the JSON file being written; the median is reported. Because three runs triple the time, `benchmark run` accepts `--runs` with default 3.
+
+## Added during M1 and M2
+
+**Q29. Façade segments shorter than 0.02 m.** (open)
+Section 7 sets a minimum façade segment of 0.02 m but not what happens to a shorter edge.
+Choice: the shortest such edge is collapsed to its midpoint, repeatedly, then collinear vertices are merged again. A warning counts the collapsed edges. Areas are taken from the union polygon before this step, so they are not changed by it.
+
+**Q30. Collinear merge with two tolerances.** (open)
+Section 7 gives 0.1 degrees and 0.001 m. Choice: a vertex is removed only when both hold: its turning angle is below 0.1 degrees and its distance from the line through its neighbours is below 1 mm. With "either", a 0.09 degree kink between two 20 m edges (17 mm out of line) would be removed.
+
+**Q31. Storey Elevation attribute that disagrees with the storey placement.** (open)
+The top storey's floor-to-floor mixes the Elevation attribute with geometry Z. If the attribute and the placement Z differ by more than 1 mm, the two frames may differ. Choice: report as specified, add a warning, and lower the top storey's floor-to-floor confidence to low (a cross-check disagrees).
+
+**Q32. Mesher precision.** (open)
+The IfcOpenShell default linear deflection (1 mm) lets a tessellated 0.5 m round column lose up to 2 mm of width. Choice: linear deflection 0.1 mm and angular deflection 0.1 rad, fixed in `geometry.py`. The `section` of a round column is still measured on the tessellated mesh, as specified.
+
+**Q33. Which walls can support a storey's façade segment.** (open)
+Section 7.4 does not say whether only walls of the same storey count. A curtain wall modelled once for several storeys is common. Choice: any candidate wall whose vertical extent overlaps the storey's band (elevation to elevation plus floor-to-floor) by more than 0.01 m, whatever storey contains it.
+
+**Q34. Shape of `holes` and `map_conversion` in the output.** (open)
+The canonical tree shows both as value objects. Choice: `holes.value` is `{"count": n, "area": a}` with unit m2. `map_conversion.value` is an object with `eastings`, `northings`, `orthogonal_height` (m), `rotation` (degrees, grid north), `scale`, `crs` and `source`. A field absent from the file stays null; no default is applied.
+
+**Q13 update (M1).** IFC4 names checked in the buildingSMART property set templates shipped with IfcOpenShell (`Pset_IFC4_ADD2.ifc`): `Qto_SlabBaseQuantities` with `Width` ("Nominal width (or thickness) of the slab"), `GrossArea` and `NetArea`. IFC2X3 has no Qto_ templates in that file, and the buildingSMART IFC2x3 pages refused the request (HTTP 403). Choice until a human confirms the IFC2X3 names: no quantity cross-check for IFC2X3 files, so their slab values are at most medium ("no cross-check available").

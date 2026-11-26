@@ -1,0 +1,128 @@
+"""Output document: rounding on output only, schema validation, writing (spec section 6)."""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import jsonschema
+
+from . import tolerances as T
+
+SCHEMA_ID = "lynxtrace/0.1"
+_SCHEMA_PATH = Path(__file__).resolve().parents[2] / "schema" / "lynxtrace-0.1.schema.json"
+
+ROUND_RATIO = 4
+
+
+def schema() -> dict:
+    return json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
+
+
+def validate(doc: dict) -> list[str]:
+    """Return a list of schema violations (empty when the document is valid)."""
+    v = jsonschema.Draft202012Validator(schema())
+    errs = sorted(v.iter_errors(doc), key=lambda e: list(e.absolute_path))
+    return [f"{'/'.join(str(p) for p in e.absolute_path) or '(root)'}: {e.message}" for e in errs]
+
+
+# ------------------------------------------------------------------------------------------
+# Rounding
+# ------------------------------------------------------------------------------------------
+def r(x, nd):
+    if x is None:
+        return None
+    if isinstance(x, bool):
+        return x
+    if isinstance(x, int):
+        return x
+    y = round(float(x), nd)
+    if y == 0:
+        y = 0.0
+    if math.isnan(y) or math.isinf(y):
+        raise ValueError("non-finite number in output")
+    return y
+
+
+def rp(p, nd=T.ROUND_LENGTH):
+    return [r(c, nd) for c in p]
+
+
+_UNIT_ND = {"m": T.ROUND_LENGTH, "m2": T.ROUND_AREA, "deg": T.ROUND_ANGLE, "1": T.ROUND_UNITLESS, "": None}
+
+
+def round_value(vo: dict, nd: int | None = None) -> dict:
+    if vo is None or vo.get("value") is None:
+        return vo
+    v = vo["value"]
+    nd = _UNIT_ND.get(vo.get("unit"), None) if nd is None else nd
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        vo["value"] = r(v, nd) if nd is not None else v
+    elif isinstance(v, list):
+        if v and isinstance(v[0], (list, tuple)):
+            vo["value"] = [rp(p, nd if nd is not None else T.ROUND_LENGTH) for p in v]
+        else:
+            vo["value"] = [r(c, nd if nd is not None else T.ROUND_UNITLESS) for c in v]
+    return vo
+
+
+def round_document(doc: dict) -> dict:
+    p = doc["project"]
+    round_value(p["true_north"], T.ROUND_UNITLESS)
+    s = doc["site"]
+    round_value(s["latitude"], T.ROUND_LATLON)
+    round_value(s["longitude"], T.ROUND_LATLON)
+    round_value(s["elevation"])
+    mc = s["map_conversion"]
+    if mc.get("value") is not None:
+        v = mc["value"]
+        for k in ("eastings", "northings", "orthogonal_height"):
+            v[k] = r(v.get(k), T.ROUND_LENGTH)
+        v["rotation"] = r(v.get("rotation"), T.ROUND_ANGLE)
+        v["scale"] = r(v.get("scale"), T.ROUND_UNITLESS)
+    b = doc["building"]
+    for k in ("height", "storey_count"):
+        round_value(b[k])
+    for k in ("length", "width", "rotation"):
+        round_value(b["footprint"][k])
+    for st in doc["storeys"]:
+        round_value(st["elevation"])
+        round_value(st["floor_to_floor"])
+        sl = st["slab"]
+        for k in ("area", "gross_area", "length", "width", "thickness"):
+            round_value(sl[k])
+        round_value(sl["outline"], T.ROUND_LENGTH)
+        if "outlines_other" in sl and sl["outlines_other"].get("value") is not None:
+            sl["outlines_other"]["value"] = [[rp(q) for q in ring] for ring in sl["outlines_other"]["value"]]
+        h = sl["holes"]
+        if h.get("value") is not None:
+            h["value"]["area"] = r(h["value"]["area"], T.ROUND_AREA)
+        for seg in st["facade_segments"]:
+            seg["start"], seg["end"] = rp(seg["start"]), rp(seg["end"])
+            seg["length"] = r(seg["length"], T.ROUND_LENGTH)
+            seg["height"] = r(seg["height"], T.ROUND_LENGTH)
+            seg["azimuth"] = r(seg["azimuth"], T.ROUND_ANGLE) % 360.0
+            seg["plane"]["origin"] = rp(seg["plane"]["origin"])
+            seg["plane"]["normal"] = rp(seg["plane"]["normal"], T.ROUND_UNITLESS)
+            seg["wall_coverage"] = r(seg["wall_coverage"], ROUND_RATIO)
+            seg["offset_slab_to_wall"] = r(seg["offset_slab_to_wall"], T.ROUND_LENGTH)
+        for c in st["columns"]:
+            c["position"] = rp(c["position"])
+            c["base_z"], c["top_z"] = r(c["base_z"], T.ROUND_LENGTH), r(c["top_z"], T.ROUND_LENGTH)
+            c["section"] = rp(c["section"])
+            if "fill_ratio" in c:
+                c["fill_ratio"] = r(c["fill_ratio"], ROUND_RATIO)
+            if "lean" in c:
+                c["lean"] = r(c["lean"], T.ROUND_ANGLE)
+            for k in ("bottom_point", "top_point"):
+                if k in c:
+                    c[k] = rp(c[k])
+    return doc
+
+
+def dumps(doc: dict) -> str:
+    return json.dumps(doc, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+
+
+def write(doc: dict, path: str | Path) -> None:
+    Path(path).write_bytes(dumps(doc).encode("utf-8"))
