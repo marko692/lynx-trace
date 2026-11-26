@@ -109,6 +109,8 @@ def run(root: Path, runs: int = 3) -> int:
             continue
         timings["models"][mid] = {"class": cls, "runs": [round(t, 3) for t in times],
                                   "median": round(statistics.median(times), 3)}
+        from .report import write_report  # the plan report is written after timing, from the JSON
+        write_report(json.loads(out.read_text(encoding="utf-8")), out.with_suffix(".html"))
         print(f"{cls}/{mid}: {statistics.median(times):.2f} s")
     (results / "timings.json").write_text(json.dumps(timings, indent=2) + "\n", encoding="utf-8")
     fp = results / "extract_failures.json"
