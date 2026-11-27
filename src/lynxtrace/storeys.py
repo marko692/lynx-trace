@@ -56,7 +56,7 @@ def build(f, scale: float, log: Log) -> list[StoreyInfo]:
             elev = None
             vo = null("IfcBuildingStorey has neither an Elevation nor a placement", [s.GlobalId])
         out.append(StoreyInfo(s, s.GlobalId, s.Name, elev, vo, pz))
-    out.sort(key=lambda st: (st.elevation is None, st.elevation if st.elevation is not None else 0.0,
+    out.sort(key=lambda st: (st.elevation is None, round(st.elevation, 3) if st.elevation is not None else 0.0,
                              st.name or "", st.guid))
     for i, st in enumerate(out, start=1):
         st.index = i

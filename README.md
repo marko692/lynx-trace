@@ -27,7 +27,7 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
 | Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) |
 | Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 1.17 s median, 1.77 s slowest (30 models) | not yet measured | 3.62 s median, 38.73 s slowest (4 models) |
+| Processing time | 1.20 s median, 1.68 s slowest (30 models) | not yet measured | 6.57 s median, 39.18 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable |
 
@@ -38,7 +38,7 @@ Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: [results/FAILUR
 
 ## Install
 
-Python 3.11 or 3.12 on Windows, macOS or Linux (tested on Windows 11 with Python 3.12 only).
+Python 3.11 or 3.12. Tested here on Windows 11 with Python 3.12. An independent review on 27 November 2026 reran the 26 November version on Ubuntu with Python 3.12 (results in `docs/known-limits.md`); the current version has not yet been compared across systems (`.github/workflows/ci.yml` is written but has not run).
 
 ```
 python -m venv .venv
@@ -57,9 +57,10 @@ lynxtrace evaluate --results results/ --ground-truth benchmark/ground_truth/ --o
 lynxtrace benchmark run [--runs 3]
 ```
 
-- `--deterministic` leaves out the timestamp and timings, so two runs give byte-identical files.
+- `--deterministic` leaves out the timestamp and timings, so repeated runs on one machine give byte-identical files.
+- `compare A.json B.json --tolerance` compares two results of the same model, for example from two operating systems: it ignores list order and reports only differences above 1 mm, 0.01 degrees or 0.01 m², and every difference in a count, label or null (exit code 4 when it finds any).
 - `--3dm` writes the geometry on named layers for Rhino; `--report` writes a single-file HTML plan report.
-- Exit codes: 0 success, 1 usage error, 2 unreadable or not an IFC file, 3 unsupported schema.
+- Exit codes: 0 success, 1 usage error, 2 unreadable or not an IFC file, 3 unsupported schema, 4 `compare --tolerance` found differences.
 
 Supporting tools:
 

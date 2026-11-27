@@ -2636,11 +2636,11 @@
           },
           {
             "storey_index": 5,
-            "segment_position": 27
+            "segment_position": 28
           },
           {
             "storey_index": 5,
-            "segment_position": 31
+            "segment_position": 32
           }
         ],
         "columns_along": [],
@@ -3159,15 +3159,15 @@
           },
           {
             "storey_index": 5,
-            "segment_position": 25
+            "segment_position": 26
           },
           {
             "storey_index": 5,
-            "segment_position": 29
+            "segment_position": 30
           },
           {
             "storey_index": 5,
-            "segment_position": 33
+            "segment_position": 34
           }
         ],
         "columns_along": [],
@@ -4181,7 +4181,7 @@
           },
           {
             "storey_index": 5,
-            "segment_position": 34
+            "segment_position": 35
           }
         ],
         "columns_along": [
@@ -5206,11 +5206,11 @@
           },
           {
             "storey_index": 5,
-            "segment_position": 23
+            "segment_position": 24
           },
           {
             "storey_index": 5,
-            "segment_position": 35
+            "segment_position": 36
           }
         ],
         "columns_along": [],
@@ -5474,7 +5474,7 @@
           },
           {
             "storey_index": 5,
-            "segment_position": 36
+            "segment_position": 37
           }
         ],
         "columns_along": [
@@ -5764,7 +5764,7 @@
           },
           {
             "storey_index": 5,
-            "segment_position": 37
+            "segment_position": 38
           }
         ],
         "columns_along": [],
@@ -7135,11 +7135,11 @@
           },
           {
             "storey_index": 5,
-            "segment_position": 22
+            "segment_position": 23
           },
           {
             "storey_index": 5,
-            "segment_position": 38
+            "segment_position": 39
           }
         ],
         "columns_along": [],
@@ -7563,7 +7563,7 @@
           },
           {
             "storey_index": 5,
-            "segment_position": 24
+            "segment_position": 25
           }
         ],
         "columns_along": [
@@ -12403,6 +12403,98 @@
       },
       {
         "origin": [
+          4.504,
+          0.194,
+          9.0
+        ],
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "azimuth": 180.0,
+        "extent": {
+          "start": [
+            4.504,
+            0.194
+          ],
+          "end": [
+            22.106,
+            0.194
+          ]
+        },
+        "length": 7.28,
+        "height": 3.0,
+        "area": 21.84,
+        "storey_levels": [
+          9.0
+        ],
+        "segments": [
+          {
+            "storey_index": 5,
+            "segment_position": 0
+          },
+          {
+            "storey_index": 5,
+            "segment_position": 78
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "1S4kav8FL1RQylSmEgz4YB",
+          "23jZ8BYuD3JQAc1sRY1ypr",
+          "0MTjgouej41vc5kR6nZXQG",
+          "1H88Aq3XD3j98yuey8MDDj",
+          "3pG6Qgm9z3BByeQ1OKEmau",
+          "1pRH$qNy55BR7B$JxNXYH$",
+          "1CdYrpLtD2wuxJCq5tooJl",
+          "2OQCgPiQv7IPpLtWt$dHbD",
+          "3C2fvEKUr00BlwuG1or05l",
+          "3VK06fkLr3MfpgZhk2ZxRI",
+          "2ebzGcSDj2Cf3lvWw81TRa",
+          "3AqFO5i0TDCQqSc0OVWUzc",
+          "3RcgO_0A18ORamoBzt$oQ9",
+          "3wNwkdwNf7kBh8Eh5_$5AF",
+          "2M6iV1w3L7VB9hYFPSL_6J",
+          "14qqjZl7f5_O1QcMnFBPgA",
+          "2ejS5cDxLFQhvzUC_qNbGC",
+          "03i6tXqM92pRcyXdK4pHfZ",
+          "1hMpM9NJL5ge_OGm0yLfuO",
+          "2GKCxEc8DCcQXZmul0WfvP",
+          "3ba9sS8vzCi9NHvwEDPExx",
+          "3MORkgOl16lQy8zTVRCs0O",
+          "0FZ2ZM9d5DIBoZIOWtnXUi",
+          "0$jhLwYyD01Oy9ZGgC6CC8",
+          "0PqbLmY4j1RPqNOOK2eDc9",
+          "0NoCl6BDz7XeoXwbToQuxv",
+          "1AdGVsRPb4RRWb4qvI7uRy",
+          "3F1xvX$9TFOQyspn6Ek2Cs",
+          "0K9UoAj6n9HvS0pMeXdVOy",
+          "11b4l8r$L2VO3CaHmD2Nt0",
+          "0BA5pIAPb4QBkmNlgEbu7Z",
+          "27vIv2l_z50whfg_2wR_Jh",
+          "0rH_wyN7P26e3gGvknLdfN",
+          "2xJxW3_1LEheyM8N4ef$kW",
+          "2Zh_HSGGPDUAc40uyeUaqQ",
+          "3nz7uS4R5DovP3jeKI_v93",
+          "25tyzjfSP76hJKtX0Kf9lQ",
+          "3XV8C2cOLDNhkQGD3$xxPe",
+          "3RJ4kV2Lr6Ye3XokonTVkI",
+          "344O7vICcwH8qAEnwJDjSU"
+        ],
+        "confidence": "medium",
+        "warnings": [
+          "for at least one storey the slab top could not be sampled; its elevation is used"
+        ]
+      },
+      {
+        "origin": [
           8.151,
           0.194,
           8.28
@@ -12436,7 +12528,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 0
+            "segment_position": 1
           }
         ],
         "columns_along": [],
@@ -12521,19 +12613,19 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 1
+            "segment_position": 2
           },
           {
             "storey_index": 5,
-            "segment_position": 5
+            "segment_position": 6
           },
           {
             "storey_index": 5,
-            "segment_position": 71
+            "segment_position": 72
           },
           {
             "storey_index": 5,
-            "segment_position": 75
+            "segment_position": 76
           }
         ],
         "columns_along": [],
@@ -12618,7 +12710,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 2
+            "segment_position": 3
           }
         ],
         "columns_along": [],
@@ -12703,11 +12795,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 3
+            "segment_position": 4
           },
           {
             "storey_index": 5,
-            "segment_position": 73
+            "segment_position": 74
           }
         ],
         "columns_along": [],
@@ -12792,7 +12884,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 4
+            "segment_position": 5
           }
         ],
         "columns_along": [],
@@ -12877,19 +12969,19 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 6
+            "segment_position": 7
           },
           {
             "storey_index": 5,
-            "segment_position": 10
+            "segment_position": 11
           },
           {
             "storey_index": 5,
-            "segment_position": 14
+            "segment_position": 15
           },
           {
             "storey_index": 5,
-            "segment_position": 18
+            "segment_position": 19
           }
         ],
         "columns_along": [
@@ -12989,11 +13081,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 7
+            "segment_position": 8
           },
           {
             "storey_index": 5,
-            "segment_position": 69
+            "segment_position": 70
           }
         ],
         "columns_along": [
@@ -13093,15 +13185,15 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 8
+            "segment_position": 9
           },
           {
             "storey_index": 5,
-            "segment_position": 12
+            "segment_position": 13
           },
           {
             "storey_index": 5,
-            "segment_position": 16
+            "segment_position": 17
           }
         ],
         "columns_along": [
@@ -13201,11 +13293,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 9
+            "segment_position": 10
           },
           {
             "storey_index": 5,
-            "segment_position": 67
+            "segment_position": 68
           }
         ],
         "columns_along": [
@@ -13305,11 +13397,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 11
+            "segment_position": 12
           },
           {
             "storey_index": 5,
-            "segment_position": 65
+            "segment_position": 66
           }
         ],
         "columns_along": [],
@@ -13394,11 +13486,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 13
+            "segment_position": 14
           },
           {
             "storey_index": 5,
-            "segment_position": 63
+            "segment_position": 64
           }
         ],
         "columns_along": [],
@@ -13483,11 +13575,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 15
+            "segment_position": 16
           },
           {
             "storey_index": 5,
-            "segment_position": 61
+            "segment_position": 62
           }
         ],
         "columns_along": [
@@ -13587,11 +13679,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 17
+            "segment_position": 18
           },
           {
             "storey_index": 5,
-            "segment_position": 59
+            "segment_position": 60
           }
         ],
         "columns_along": [
@@ -13691,11 +13783,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 19
+            "segment_position": 20
           },
           {
             "storey_index": 5,
-            "segment_position": 57
+            "segment_position": 58
           }
         ],
         "columns_along": [],
@@ -13780,11 +13872,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 20
+            "segment_position": 21
           },
           {
             "storey_index": 5,
-            "segment_position": 42
+            "segment_position": 43
           }
         ],
         "columns_along": [],
@@ -13869,7 +13961,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 21
+            "segment_position": 22
           }
         ],
         "columns_along": [],
@@ -13957,7 +14049,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 26
+            "segment_position": 27
           }
         ],
         "columns_along": [],
@@ -14042,7 +14134,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 28
+            "segment_position": 29
           }
         ],
         "columns_along": [],
@@ -14127,7 +14219,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 30
+            "segment_position": 31
           }
         ],
         "columns_along": [],
@@ -14212,7 +14304,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 32
+            "segment_position": 33
           }
         ],
         "columns_along": [],
@@ -14297,7 +14389,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 39
+            "segment_position": 40
           }
         ],
         "columns_along": [],
@@ -14382,7 +14474,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 40
+            "segment_position": 41
           }
         ],
         "columns_along": [],
@@ -14467,7 +14559,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 41
+            "segment_position": 42
           }
         ],
         "columns_along": [],
@@ -14552,15 +14644,15 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 43
+            "segment_position": 44
           },
           {
             "storey_index": 5,
-            "segment_position": 47
+            "segment_position": 48
           },
           {
             "storey_index": 5,
-            "segment_position": 51
+            "segment_position": 52
           }
         ],
         "columns_along": [],
@@ -14645,7 +14737,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 44
+            "segment_position": 45
           }
         ],
         "columns_along": [],
@@ -14730,7 +14822,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 45
+            "segment_position": 46
           }
         ],
         "columns_along": [],
@@ -14816,7 +14908,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 46
+            "segment_position": 47
           }
         ],
         "columns_along": [],
@@ -14901,7 +14993,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 48
+            "segment_position": 49
           }
         ],
         "columns_along": [],
@@ -14986,7 +15078,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 49
+            "segment_position": 50
           }
         ],
         "columns_along": [],
@@ -15071,7 +15163,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 50
+            "segment_position": 51
           }
         ],
         "columns_along": [],
@@ -15156,11 +15248,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 52
+            "segment_position": 53
           },
           {
             "storey_index": 5,
-            "segment_position": 56
+            "segment_position": 57
           }
         ],
         "columns_along": [
@@ -15252,7 +15344,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 53
+            "segment_position": 54
           }
         ],
         "columns_along": [],
@@ -15337,7 +15429,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 54
+            "segment_position": 55
           }
         ],
         "columns_along": [],
@@ -15422,7 +15514,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 55
+            "segment_position": 56
           }
         ],
         "columns_along": [],
@@ -15507,19 +15599,19 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 58
+            "segment_position": 59
           },
           {
             "storey_index": 5,
-            "segment_position": 62
+            "segment_position": 63
           },
           {
             "storey_index": 5,
-            "segment_position": 66
+            "segment_position": 67
           },
           {
             "storey_index": 5,
-            "segment_position": 70
+            "segment_position": 71
           }
         ],
         "columns_along": [
@@ -15619,15 +15711,15 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 60
+            "segment_position": 61
           },
           {
             "storey_index": 5,
-            "segment_position": 64
+            "segment_position": 65
           },
           {
             "storey_index": 5,
-            "segment_position": 68
+            "segment_position": 69
           }
         ],
         "columns_along": [
@@ -15727,7 +15819,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 72
+            "segment_position": 73
           }
         ],
         "columns_along": [],
@@ -15812,7 +15904,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 74
+            "segment_position": 75
           }
         ],
         "columns_along": [],
@@ -15897,7 +15989,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 76
+            "segment_position": 77
           }
         ],
         "columns_along": [],
@@ -15949,98 +16041,6 @@
       },
       {
         "origin": [
-          4.504,
-          0.194,
-          9.0
-        ],
-        "direction": [
-          1.0,
-          0.0
-        ],
-        "normal": [
-          0.0,
-          -1.0,
-          0.0
-        ],
-        "azimuth": 180.0,
-        "extent": {
-          "start": [
-            4.504,
-            0.194
-          ],
-          "end": [
-            22.106,
-            0.194
-          ]
-        },
-        "length": 7.28,
-        "height": 3.0,
-        "area": 21.84,
-        "storey_levels": [
-          9.0
-        ],
-        "segments": [
-          {
-            "storey_index": 5,
-            "segment_position": 77
-          },
-          {
-            "storey_index": 5,
-            "segment_position": 86
-          }
-        ],
-        "columns_along": [],
-        "bays": [],
-        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
-        "evidence": [
-          "1S4kav8FL1RQylSmEgz4YB",
-          "23jZ8BYuD3JQAc1sRY1ypr",
-          "0MTjgouej41vc5kR6nZXQG",
-          "1H88Aq3XD3j98yuey8MDDj",
-          "3pG6Qgm9z3BByeQ1OKEmau",
-          "1pRH$qNy55BR7B$JxNXYH$",
-          "1CdYrpLtD2wuxJCq5tooJl",
-          "2OQCgPiQv7IPpLtWt$dHbD",
-          "3C2fvEKUr00BlwuG1or05l",
-          "3VK06fkLr3MfpgZhk2ZxRI",
-          "2ebzGcSDj2Cf3lvWw81TRa",
-          "3AqFO5i0TDCQqSc0OVWUzc",
-          "3RcgO_0A18ORamoBzt$oQ9",
-          "3wNwkdwNf7kBh8Eh5_$5AF",
-          "2M6iV1w3L7VB9hYFPSL_6J",
-          "14qqjZl7f5_O1QcMnFBPgA",
-          "2ejS5cDxLFQhvzUC_qNbGC",
-          "03i6tXqM92pRcyXdK4pHfZ",
-          "1hMpM9NJL5ge_OGm0yLfuO",
-          "2GKCxEc8DCcQXZmul0WfvP",
-          "3ba9sS8vzCi9NHvwEDPExx",
-          "3MORkgOl16lQy8zTVRCs0O",
-          "0FZ2ZM9d5DIBoZIOWtnXUi",
-          "0$jhLwYyD01Oy9ZGgC6CC8",
-          "0PqbLmY4j1RPqNOOK2eDc9",
-          "0NoCl6BDz7XeoXwbToQuxv",
-          "1AdGVsRPb4RRWb4qvI7uRy",
-          "3F1xvX$9TFOQyspn6Ek2Cs",
-          "0K9UoAj6n9HvS0pMeXdVOy",
-          "11b4l8r$L2VO3CaHmD2Nt0",
-          "0BA5pIAPb4QBkmNlgEbu7Z",
-          "27vIv2l_z50whfg_2wR_Jh",
-          "0rH_wyN7P26e3gGvknLdfN",
-          "2xJxW3_1LEheyM8N4ef$kW",
-          "2Zh_HSGGPDUAc40uyeUaqQ",
-          "3nz7uS4R5DovP3jeKI_v93",
-          "25tyzjfSP76hJKtX0Kf9lQ",
-          "3XV8C2cOLDNhkQGD3$xxPe",
-          "3RJ4kV2Lr6Ye3XokonTVkI",
-          "344O7vICcwH8qAEnwJDjSU"
-        ],
-        "confidence": "medium",
-        "warnings": [
-          "for at least one storey the slab top could not be sampled; its elevation is used"
-        ]
-      },
-      {
-        "origin": [
           22.106,
           0.194,
           9.0
@@ -16074,7 +16074,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 78
+            "segment_position": 79
           }
         ],
         "columns_along": [],
@@ -16162,11 +16162,11 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 79
+            "segment_position": 80
           },
           {
             "storey_index": 5,
-            "segment_position": 83
+            "segment_position": 84
           }
         ],
         "columns_along": [],
@@ -16254,7 +16254,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 80
+            "segment_position": 81
           }
         ],
         "columns_along": [],
@@ -16342,7 +16342,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 81
+            "segment_position": 82
           }
         ],
         "columns_along": [],
@@ -16430,7 +16430,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 82
+            "segment_position": 83
           }
         ],
         "columns_along": [],
@@ -16518,7 +16518,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 84
+            "segment_position": 85
           }
         ],
         "columns_along": [],
@@ -16606,7 +16606,7 @@
         "segments": [
           {
             "storey_index": 5,
-            "segment_position": 85
+            "segment_position": 86
           }
         ],
         "columns_along": [],
@@ -37706,29 +37706,6 @@
           "lean": 0.06
         },
         {
-          "global_id": "3WwF3ZUyL3_uOcvhLTlqWJ",
-          "ifc_class": "IfcColumn",
-          "position": [
-            22.715,
-            5.862
-          ],
-          "base_z": 6.0,
-          "top_z": 6.967,
-          "section": [
-            0.09,
-            0.08
-          ],
-          "shape": "rectangular",
-          "fill_ratio": 0.999804,
-          "inclined": false,
-          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
-          "evidence": [
-            "3WwF3ZUyL3_uOcvhLTlqWJ"
-          ],
-          "confidence": "high",
-          "lean": 0.06
-        },
-        {
           "global_id": "0PwN5MKCnENu413RHBr2sB",
           "ifc_class": "IfcColumn",
           "position": [
@@ -37747,6 +37724,29 @@
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
             "0PwN5MKCnENu413RHBr2sB"
+          ],
+          "confidence": "high",
+          "lean": 0.06
+        },
+        {
+          "global_id": "3WwF3ZUyL3_uOcvhLTlqWJ",
+          "ifc_class": "IfcColumn",
+          "position": [
+            22.715,
+            5.862
+          ],
+          "base_z": 6.0,
+          "top_z": 6.967,
+          "section": [
+            0.09,
+            0.08
+          ],
+          "shape": "rectangular",
+          "fill_ratio": 0.999804,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "3WwF3ZUyL3_uOcvhLTlqWJ"
           ],
           "confidence": "high",
           "lean": 0.06
@@ -37825,6 +37825,10 @@
       "slab": {
         "outline": {
           "value": [
+            [
+              4.504,
+              0.194
+            ],
             [
               8.151,
               0.194
@@ -38168,10 +38172,6 @@
             [
               4.499,
               1.0
-            ],
-            [
-              4.504,
-              0.194
             ]
           ],
           "unit": "m",
@@ -39890,6 +39890,98 @@
         }
       },
       "facade_segments": [
+        {
+          "start": [
+            4.504,
+            0.194
+          ],
+          "end": [
+            8.151,
+            0.194
+          ],
+          "length": 3.647,
+          "height": 3.0,
+          "azimuth": 180.0,
+          "plane": {
+            "origin": [
+              4.504,
+              0.194,
+              9.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.0,
+          "offset_slab_to_wall": null,
+          "supporting_walls": [],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "1S4kav8FL1RQylSmEgz4YB",
+            "23jZ8BYuD3JQAc1sRY1ypr",
+            "0MTjgouej41vc5kR6nZXQG",
+            "1H88Aq3XD3j98yuey8MDDj",
+            "3pG6Qgm9z3BByeQ1OKEmau",
+            "1pRH$qNy55BR7B$JxNXYH$",
+            "1CdYrpLtD2wuxJCq5tooJl",
+            "2OQCgPiQv7IPpLtWt$dHbD",
+            "3C2fvEKUr00BlwuG1or05l",
+            "3VK06fkLr3MfpgZhk2ZxRI",
+            "2ebzGcSDj2Cf3lvWw81TRa",
+            "3AqFO5i0TDCQqSc0OVWUzc",
+            "3RcgO_0A18ORamoBzt$oQ9",
+            "3wNwkdwNf7kBh8Eh5_$5AF",
+            "2M6iV1w3L7VB9hYFPSL_6J",
+            "14qqjZl7f5_O1QcMnFBPgA",
+            "2ejS5cDxLFQhvzUC_qNbGC",
+            "03i6tXqM92pRcyXdK4pHfZ",
+            "1hMpM9NJL5ge_OGm0yLfuO",
+            "2GKCxEc8DCcQXZmul0WfvP",
+            "3ba9sS8vzCi9NHvwEDPExx",
+            "3MORkgOl16lQy8zTVRCs0O",
+            "0FZ2ZM9d5DIBoZIOWtnXUi",
+            "0$jhLwYyD01Oy9ZGgC6CC8",
+            "0PqbLmY4j1RPqNOOK2eDc9",
+            "0NoCl6BDz7XeoXwbToQuxv",
+            "1AdGVsRPb4RRWb4qvI7uRy",
+            "3F1xvX$9TFOQyspn6Ek2Cs",
+            "0K9UoAj6n9HvS0pMeXdVOy",
+            "11b4l8r$L2VO3CaHmD2Nt0",
+            "0BA5pIAPb4QBkmNlgEbu7Z",
+            "27vIv2l_z50whfg_2wR_Jh",
+            "0rH_wyN7P26e3gGvknLdfN",
+            "2xJxW3_1LEheyM8N4ef$kW",
+            "2Zh_HSGGPDUAc40uyeUaqQ",
+            "3nz7uS4R5DovP3jeKI_v93",
+            "25tyzjfSP76hJKtX0Kf9lQ",
+            "3XV8C2cOLDNhkQGD3$xxPe",
+            "3RJ4kV2Lr6Ye3XokonTVkI",
+            "344O7vICcwH8qAEnwJDjSU"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 3.647,
+            "clear_height": null,
+            "floor_to_floor": 3.0,
+            "area": null,
+            "slab_top": null,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "1S4kav8FL1RQylSmEgz4YB"
+            ],
+            "confidence": "high",
+            "reasons": {
+              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
+              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
+            }
+          },
+          "existing_openings": [],
+          "reasons": {
+            "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
+          }
+        },
         {
           "start": [
             8.151,
@@ -47771,134 +47863,9 @@
           "reasons": {
             "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
           }
-        },
-        {
-          "start": [
-            4.504,
-            0.194
-          ],
-          "end": [
-            8.151,
-            0.194
-          ],
-          "length": 3.647,
-          "height": 3.0,
-          "azimuth": 180.0,
-          "plane": {
-            "origin": [
-              4.504,
-              0.194,
-              9.0
-            ],
-            "normal": [
-              0.0,
-              -1.0,
-              0.0
-            ]
-          },
-          "wall_coverage": 0.0,
-          "offset_slab_to_wall": null,
-          "supporting_walls": [],
-          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
-          "evidence": [
-            "1S4kav8FL1RQylSmEgz4YB",
-            "23jZ8BYuD3JQAc1sRY1ypr",
-            "0MTjgouej41vc5kR6nZXQG",
-            "1H88Aq3XD3j98yuey8MDDj",
-            "3pG6Qgm9z3BByeQ1OKEmau",
-            "1pRH$qNy55BR7B$JxNXYH$",
-            "1CdYrpLtD2wuxJCq5tooJl",
-            "2OQCgPiQv7IPpLtWt$dHbD",
-            "3C2fvEKUr00BlwuG1or05l",
-            "3VK06fkLr3MfpgZhk2ZxRI",
-            "2ebzGcSDj2Cf3lvWw81TRa",
-            "3AqFO5i0TDCQqSc0OVWUzc",
-            "3RcgO_0A18ORamoBzt$oQ9",
-            "3wNwkdwNf7kBh8Eh5_$5AF",
-            "2M6iV1w3L7VB9hYFPSL_6J",
-            "14qqjZl7f5_O1QcMnFBPgA",
-            "2ejS5cDxLFQhvzUC_qNbGC",
-            "03i6tXqM92pRcyXdK4pHfZ",
-            "1hMpM9NJL5ge_OGm0yLfuO",
-            "2GKCxEc8DCcQXZmul0WfvP",
-            "3ba9sS8vzCi9NHvwEDPExx",
-            "3MORkgOl16lQy8zTVRCs0O",
-            "0FZ2ZM9d5DIBoZIOWtnXUi",
-            "0$jhLwYyD01Oy9ZGgC6CC8",
-            "0PqbLmY4j1RPqNOOK2eDc9",
-            "0NoCl6BDz7XeoXwbToQuxv",
-            "1AdGVsRPb4RRWb4qvI7uRy",
-            "3F1xvX$9TFOQyspn6Ek2Cs",
-            "0K9UoAj6n9HvS0pMeXdVOy",
-            "11b4l8r$L2VO3CaHmD2Nt0",
-            "0BA5pIAPb4QBkmNlgEbu7Z",
-            "27vIv2l_z50whfg_2wR_Jh",
-            "0rH_wyN7P26e3gGvknLdfN",
-            "2xJxW3_1LEheyM8N4ef$kW",
-            "2Zh_HSGGPDUAc40uyeUaqQ",
-            "3nz7uS4R5DovP3jeKI_v93",
-            "25tyzjfSP76hJKtX0Kf9lQ",
-            "3XV8C2cOLDNhkQGD3$xxPe",
-            "3RJ4kV2Lr6Ye3XokonTVkI",
-            "344O7vICcwH8qAEnwJDjSU"
-          ],
-          "confidence": "high",
-          "opening": {
-            "length": 3.647,
-            "clear_height": null,
-            "floor_to_floor": 3.0,
-            "area": null,
-            "slab_top": null,
-            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
-            "evidence": [
-              "1S4kav8FL1RQylSmEgz4YB"
-            ],
-            "confidence": "high",
-            "reasons": {
-              "clear_height": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points",
-              "area": "no IfcSlab or IfcRoof lies above this storey's slab at the sample points"
-            }
-          },
-          "existing_openings": [],
-          "reasons": {
-            "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
-          }
         }
       ],
       "columns": [
-        {
-          "global_id": "03LjPhAPb7YwcCfCKjoBp0",
-          "ifc_class": "IfcColumn",
-          "position": [
-            21.022,
-            2.52
-          ],
-          "base_z": 8.97,
-          "top_z": 9.239,
-          "section": [
-            0.22,
-            0.22
-          ],
-          "shape": "other",
-          "fill_ratio": 0.182355,
-          "inclined": true,
-          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the bottom footprint (inclined column, QUESTIONS.md Q23); shape from the fill ratio (informative only)",
-          "evidence": [
-            "03LjPhAPb7YwcCfCKjoBp0"
-          ],
-          "confidence": "high",
-          "lean": 22.24,
-          "bottom_point": [
-            21.022,
-            2.52,
-            8.97
-          ],
-          "top_point": [
-            21.132,
-            2.52,
-            9.239
-          ]
-        },
         {
           "global_id": "0_1$ZiaxXBKAoIe0SzFsy4",
           "ifc_class": "IfcColumn",
@@ -47933,11 +47900,11 @@
           ]
         },
         {
-          "global_id": "13VGtZxGT04gWQa7ANTKuD",
+          "global_id": "03LjPhAPb7YwcCfCKjoBp0",
           "ifc_class": "IfcColumn",
           "position": [
             21.022,
-            7.98
+            2.52
           ],
           "base_z": 8.97,
           "top_z": 9.239,
@@ -47950,18 +47917,18 @@
           "inclined": true,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the bottom footprint (inclined column, QUESTIONS.md Q23); shape from the fill ratio (informative only)",
           "evidence": [
-            "13VGtZxGT04gWQa7ANTKuD"
+            "03LjPhAPb7YwcCfCKjoBp0"
           ],
           "confidence": "high",
           "lean": 22.24,
           "bottom_point": [
             21.022,
-            7.98,
+            2.52,
             8.97
           ],
           "top_point": [
             21.132,
-            7.98,
+            2.52,
             9.239
           ]
         },
@@ -47994,6 +47961,39 @@
           ],
           "top_point": [
             5.468,
+            7.98,
+            9.239
+          ]
+        },
+        {
+          "global_id": "13VGtZxGT04gWQa7ANTKuD",
+          "ifc_class": "IfcColumn",
+          "position": [
+            21.022,
+            7.98
+          ],
+          "base_z": 8.97,
+          "top_z": 9.239,
+          "section": [
+            0.22,
+            0.22
+          ],
+          "shape": "other",
+          "fill_ratio": 0.182355,
+          "inclined": true,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the bottom footprint (inclined column, QUESTIONS.md Q23); shape from the fill ratio (informative only)",
+          "evidence": [
+            "13VGtZxGT04gWQa7ANTKuD"
+          ],
+          "confidence": "high",
+          "lean": 22.24,
+          "bottom_point": [
+            21.022,
+            7.98,
+            8.97
+          ],
+          "top_point": [
+            21.132,
             7.98,
             9.239
           ]

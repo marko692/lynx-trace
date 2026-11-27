@@ -298,7 +298,7 @@ def existing_openings(ctx, st, p, q, L, used_walls, slab_top, f2f) -> list:
             "evidence": [el.GlobalId, host.GlobalId],
             "confidence": C.HIGH if w.external is True else C.for_triggers(["class_inferred"]),
         })
-    out.sort(key=lambda o: (o["position"], o["global_id"]))
+    out.sort(key=lambda o: (round(o["position"], 3), o["global_id"]))
     return out
 
 

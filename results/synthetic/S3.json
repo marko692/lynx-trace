@@ -1167,29 +1167,6 @@
       ],
       "columns": [
         {
-          "global_id": "0uVCzsbzjMNgzgJ5JPgIfz",
-          "ifc_class": "IfcColumn",
-          "position": [
-            12.0,
-            6.0
-          ],
-          "base_z": 0.0,
-          "top_z": 3.2,
-          "section": [
-            0.5,
-            0.5
-          ],
-          "shape": "circular",
-          "fill_ratio": 0.785263,
-          "inclined": false,
-          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
-          "evidence": [
-            "0uVCzsbzjMNgzgJ5JPgIfz"
-          ],
-          "confidence": "high",
-          "lean": 0.0
-        },
-        {
           "global_id": "16YjUNuorGTfo41qZIcbZJ",
           "ifc_class": "IfcColumn",
           "position": [
@@ -1208,6 +1185,29 @@
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
             "16YjUNuorGTfo41qZIcbZJ"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0uVCzsbzjMNgzgJ5JPgIfz",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 0.0,
+          "top_z": 3.2,
+          "section": [
+            0.5,
+            0.5
+          ],
+          "shape": "circular",
+          "fill_ratio": 0.785263,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0uVCzsbzjMNgzgJ5JPgIfz"
           ],
           "confidence": "high",
           "lean": 0.0
@@ -1786,29 +1786,6 @@
       ],
       "columns": [
         {
-          "global_id": "0HnXddpbnNDPkPqKkZWzRs",
-          "ifc_class": "IfcColumn",
-          "position": [
-            12.0,
-            6.0
-          ],
-          "base_z": 3.2,
-          "top_z": 6.4,
-          "section": [
-            0.5,
-            0.5
-          ],
-          "shape": "circular",
-          "fill_ratio": 0.785263,
-          "inclined": false,
-          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
-          "evidence": [
-            "0HnXddpbnNDPkPqKkZWzRs"
-          ],
-          "confidence": "high",
-          "lean": 0.0
-        },
-        {
           "global_id": "2Hx1TaH4TNggXOtwtefAvq",
           "ifc_class": "IfcColumn",
           "position": [
@@ -1827,6 +1804,29 @@
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
             "2Hx1TaH4TNggXOtwtefAvq"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "0HnXddpbnNDPkPqKkZWzRs",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 3.2,
+          "top_z": 6.4,
+          "section": [
+            0.5,
+            0.5
+          ],
+          "shape": "circular",
+          "fill_ratio": 0.785263,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "0HnXddpbnNDPkPqKkZWzRs"
           ],
           "confidence": "high",
           "lean": 0.0
@@ -2378,29 +2378,6 @@
       ],
       "columns": [
         {
-          "global_id": "2kOWX67hvNhR0O2mIVzBa_",
-          "ifc_class": "IfcColumn",
-          "position": [
-            12.0,
-            6.0
-          ],
-          "base_z": 6.4,
-          "top_z": 9.6,
-          "section": [
-            0.5,
-            0.5
-          ],
-          "shape": "circular",
-          "fill_ratio": 0.785263,
-          "inclined": false,
-          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
-          "evidence": [
-            "2kOWX67hvNhR0O2mIVzBa_"
-          ],
-          "confidence": "high",
-          "lean": 0.0
-        },
-        {
           "global_id": "1aYeZcriPIdx9HzFe6y7uD",
           "ifc_class": "IfcColumn",
           "position": [
@@ -2419,6 +2396,29 @@
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
             "1aYeZcriPIdx9HzFe6y7uD"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "2kOWX67hvNhR0O2mIVzBa_",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 6.4,
+          "top_z": 9.6,
+          "section": [
+            0.5,
+            0.5
+          ],
+          "shape": "circular",
+          "fill_ratio": 0.785263,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "2kOWX67hvNhR0O2mIVzBa_"
           ],
           "confidence": "high",
           "lean": 0.0
@@ -2970,29 +2970,6 @@
       ],
       "columns": [
         {
-          "global_id": "1O86ucbErQFhdN4NOMzXtF",
-          "ifc_class": "IfcColumn",
-          "position": [
-            12.0,
-            6.0
-          ],
-          "base_z": 9.6,
-          "top_z": 12.8,
-          "section": [
-            0.5,
-            0.5
-          ],
-          "shape": "circular",
-          "fill_ratio": 0.785263,
-          "inclined": false,
-          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
-          "evidence": [
-            "1O86ucbErQFhdN4NOMzXtF"
-          ],
-          "confidence": "high",
-          "lean": 0.0
-        },
-        {
           "global_id": "3klRy84bvTzQkyotAmJsGl",
           "ifc_class": "IfcColumn",
           "position": [
@@ -3011,6 +2988,29 @@
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
             "3klRy84bvTzQkyotAmJsGl"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "1O86ucbErQFhdN4NOMzXtF",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 9.6,
+          "top_z": 12.8,
+          "section": [
+            0.5,
+            0.5
+          ],
+          "shape": "circular",
+          "fill_ratio": 0.785263,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "1O86ucbErQFhdN4NOMzXtF"
           ],
           "confidence": "high",
           "lean": 0.0
@@ -3562,29 +3562,6 @@
       ],
       "columns": [
         {
-          "global_id": "3nvwU4IHXJ0OfAUtmYKxwO",
-          "ifc_class": "IfcColumn",
-          "position": [
-            12.0,
-            6.0
-          ],
-          "base_z": 12.8,
-          "top_z": 16.0,
-          "section": [
-            0.5,
-            0.5
-          ],
-          "shape": "circular",
-          "fill_ratio": 0.785263,
-          "inclined": false,
-          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
-          "evidence": [
-            "3nvwU4IHXJ0OfAUtmYKxwO"
-          ],
-          "confidence": "high",
-          "lean": 0.0
-        },
-        {
           "global_id": "1mIbwCrp1K8AR9RRwKVFsG",
           "ifc_class": "IfcColumn",
           "position": [
@@ -3603,6 +3580,29 @@
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
             "1mIbwCrp1K8AR9RRwKVFsG"
+          ],
+          "confidence": "high",
+          "lean": 0.0
+        },
+        {
+          "global_id": "3nvwU4IHXJ0OfAUtmYKxwO",
+          "ifc_class": "IfcColumn",
+          "position": [
+            12.0,
+            6.0
+          ],
+          "base_z": 12.8,
+          "top_z": 16.0,
+          "section": [
+            0.5,
+            0.5
+          ],
+          "shape": "circular",
+          "fill_ratio": 0.785263,
+          "inclined": false,
+          "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
+          "evidence": [
+            "3nvwU4IHXJ0OfAUtmYKxwO"
           ],
           "confidence": "high",
           "lean": 0.0

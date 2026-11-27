@@ -232,3 +232,15 @@ Choice: `joints` and `wall_gaps` count the bridges inside the floor plate; `larg
 
 **Q58. Clear-height samples that fall into a joint.** (open)
 A sample on a construction joint hits no slab and is skipped, like a sample over an opening. In fixture S6 the joints are placed off the quarter points of the segments so that every segment keeps samples. Listed in the known limits.
+
+**Q59. What `compare --tolerance` matches and compares.** (open)
+Choice: storeys, columns, roof slabs, existing openings and columns along a plane are matched by GlobalId; façade segments by midpoint, façade planes by the midpoint of their extent and other outlines by centroid (nearest first, within 0.5 m). Lengths and positions: 1 mm; areas: 0.01 m²; angles: 0.01 degrees; latitude and longitude: 1e-7 degrees; unit vectors: by angle. A wall coverage is compared as covered length (1 mm), a column fill ratio as an area difference over its section (0.01 m²). Counts, labels (confidence, shape, relation, class, inclined), nulls, evidence sets, element counts and warning codes must match exactly. Method and reason texts are not compared.
+
+**Q60. Sort keys.** (open)
+Choice: columns by rounded (y, x) then GlobalId; existing openings by rounded position then GlobalId; roof slabs by rounded lowest (y, x) then GlobalId; columns along a plane by rounded distance, storey index, GlobalId; polygons of a union and other outlines by area rounded to 0.01 m², then rounded centroid; storeys by rounded elevation, name, GlobalId; the outline starts at the vertex with the lowest rounded Y, then X.
+
+**Q61. Exit code of `compare --tolerance`.** (open)
+Choice: 4 when any difference is found, so that it cannot be mistaken for a usage error (1).
+
+**Q62. The CI comparison.** (open)
+Choice: Ubuntu is the reference; Windows and macOS are compared with it for each Python version. The comparison job fails when any difference is found, and its report is kept as an artefact either way.

@@ -194,7 +194,7 @@ def plan_shape(meshes) -> tuple[list[Polygon], bool]:
         if not r.is_valid or r.is_empty:
             r, all_ok = p, False
         polys.append(orient(r, sign=1.0))
-    polys.sort(key=lambda p: (-p.area, p.centroid.x, p.centroid.y))
+    polys.sort(key=lambda p: (-round(p.area, 2), round(p.centroid.x, 3), round(p.centroid.y, 3)))
     return polys, all_ok
 
 
@@ -254,7 +254,7 @@ def collapse_short_edges(pts):
 
 def start_lowest(pts):
     """Rotate a ring to start at the vertex with the lowest Y, then lowest X (Q19)."""
-    k = min(range(len(pts)), key=lambda i: (round(pts[i][1], 9), round(pts[i][0], 9)))
+    k = min(range(len(pts)), key=lambda i: (round(pts[i][1], 3), round(pts[i][0], 3), i))
     return pts[k:] + pts[:k]
 
 

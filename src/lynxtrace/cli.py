@@ -6,7 +6,8 @@
     lynxtrace evaluate --results results/ --ground-truth benchmark/ground_truth/ --out results/RESULTS.md
     lynxtrace benchmark run
 
-Exit codes: 0 success, 1 usage error, 2 unreadable or not an IFC file, 3 unsupported schema.
+Exit codes: 0 success, 1 usage error, 2 unreadable or not an IFC file, 3 unsupported schema,
+4 `compare --tolerance` found differences.
 Bad input never produces a traceback.
 """
 from __future__ import annotations
@@ -19,6 +20,8 @@ import sys
 from pathlib import Path
 
 from .io import EXIT_OK, EXIT_UNREADABLE, EXIT_USAGE, LynxError
+
+EXIT_DIFFERENT = 4  # compare --tolerance found differences
 
 log = logging.getLogger("lynxtrace")
 
@@ -48,6 +51,9 @@ def build_parser():
     c.add_argument("a", type=Path)
     c.add_argument("b", type=Path)
     c.add_argument("--out", type=Path, help="write the comparison as Markdown")
+    c.add_argument("--tolerance", action="store_true", help="report only differences above 1 mm, 0.01 degrees or "
+                   "0.01 m2, and every difference in a count, label or null; list order is ignored; exit code 4 "
+                   "when any difference is found")
 
     ev = sub.add_parser("evaluate", help="compare results with ground truth and write RESULTS.md")
     ev.add_argument("--results", type=Path, required=True)
@@ -106,8 +112,16 @@ def cmd_validate(a) -> int:
 
 
 def cmd_compare(a) -> int:
-    from .compare import compare_documents, to_markdown
     da, db = _read_json(a.a), _read_json(a.b)
+    if a.tolerance:
+        from .tolerant import compare_tolerant, to_markdown as tol_md
+        items = compare_tolerant(da, db)
+        md = tol_md(items, a.a.name, a.b.name)
+        if a.out:
+            a.out.write_text(md, encoding="utf-8", newline="\n")
+        print(md)
+        return EXIT_OK if not items else EXIT_DIFFERENT
+    from .compare import compare_documents, to_markdown
     rows = compare_documents(da, db)
     md = to_markdown(rows, a.a.name, a.b.name)
     if a.out:

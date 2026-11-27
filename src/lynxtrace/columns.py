@@ -159,5 +159,5 @@ def extract(ctx) -> dict:
             col["spans_storeys"] = [s.guid for s in spans]
         out.setdefault(st.guid, []).append(col)
     for k in out:
-        out[k].sort(key=lambda c: (round(c["position"][1], 6), round(c["position"][0], 6), c["global_id"]))
+        out[k].sort(key=lambda c: (round(c["position"][1], 3), round(c["position"][0], 3), c["global_id"]))
     return out

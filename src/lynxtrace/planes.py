@@ -120,7 +120,7 @@ def _plane_doc(ctx, pl: _Plane, storey_docs) -> dict:
             if abs(off) <= COLUMN_DIST and -1e-9 <= along <= ext + 1e-9:
                 cols.append({"distance": along, "global_id": c["global_id"], "storey_index": sd["index"],
                              "offset": off})
-    cols.sort(key=lambda c: (c["distance"], c["storey_index"], c["global_id"]))
+    cols.sort(key=lambda c: (round(c["distance"], 3), c["storey_index"], c["global_id"]))
     distinct = []
     for c in cols:
         if not distinct or c["distance"] - distinct[-1] > BAY_MERGE:

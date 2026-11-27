@@ -37,7 +37,7 @@ The block below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
 | Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) |
 | Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 1.17 s median, 1.77 s slowest (30 models) | not yet measured | 3.62 s median, 38.73 s slowest (4 models) |
+| Processing time | 1.20 s median, 1.68 s slowest (30 models) | not yet measured | 6.57 s median, 39.18 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable |
 
@@ -80,7 +80,7 @@ The evaluation found **no failing check** on the 24 synthetic models (`results/F
 | IFC2X3 slab quantity names not verified | The buildingSMART IFC2x3 pages refused the request (HTTP 403). | No quantity cross-check for IFC2X3 files; their slab values are at most medium confidence (Q13). |
 | McNeel help for the Grasshopper File Path parameter | docs.mcneel.com returned "Access Denied". | The re-read mechanism is based on the Grasshopper SDK (`GH_FileWatcher`), which was readable; the File Path parameter is not described. |
 | Grasshopper component not run | No Rhino available. | A human must run the checklist in `docs/grasshopper.md`. |
-| macOS and Linux | Only Windows 11 was available. | Untested on those platforms. |
+| macOS and Linux | Only Windows 11 was available here. An independent review on 27 November 2026 reran the 26 November version on Ubuntu: 410 tests passed, fixtures byte-identical, 0 failing checks, 25 of 29 result files identical (the four differences are explained in `docs/known-limits.md`). | The version after addendum 2 has not been compared across systems; `.github/workflows/ci.yml` (Windows, Ubuntu, macOS; Python 3.11 and 3.12; comparison with `compare --tolerance`) is written but has not run, because the repository is not published (R11). |
 
 ## 4. Definitions and assumptions that need a human decision
 
