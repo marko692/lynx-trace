@@ -104,3 +104,94 @@ Rhino 8 (developer.rhino3d.com):
 See REPORT.md sections 3 and 5: public models to download (Q37) and P07 provenance to confirm (Q35); authored models and blind ground truth; Rhino test of the component; usability test; open questions; macOS and Linux.
 - After v0.1 (26 Nov 2026): with the project lead's approval the four public models were downloaded (hashes pinned in `tools/fetch_public_models.py`) and `benchmark run` extracted them: no extraction failure, traceability 100 %, 0.9 s to 5.2 s per model, self-declared completeness 84.4 % to 100 %. Deviation stays "not yet measured" until blind ground truth exists. Two definition questions raised by these models are recorded as Q38 and Q39.
 - Addendum 1, Musts (26 Nov 2026): opening per façade segment (length, clear height, floor-to-floor, area, evidence) and per-storey totals; façade planes across storeys with `columns_along` and `bays`; open-façade totals; schema, evaluation (`facade.opening_height`, `facade.plane`, `facade.plane.length`, totals), compare, HTML report; generator ground truth for clear heights and planes; new variant `S4_setback`; Grasshopper plane surfaces, plane lines and plane panels; `.3dm` layers; documents and templates. Questions Q40 to Q47. 25 synthetic models, 21 of 21 variants pass. On P05 and P08, roof slabs inside floor storeys blank some clear heights (Q38 update).
+
+## v0.2: addendum 2 (floor plates, test method, cross-platform), plan of 27 November 2026
+
+Specification: `SPEC.md`, `SPEC_ADDENDUM_1.md`, `SPEC_ADDENDUM_2.md` (this one wins where they differ). Rules R1 to R13 stand. Rule R8 as the addendum applies it: no target value exists for any real model; success is measured on the synthetic fixtures; for P05 to P08 the report states what changed.
+
+| | Content (addendum section) | Status |
+|---|---|---|
+| N1 | Floor slabs and roof slabs (B1 Musts), small holes ignored (B3), fixture `S5_roof_slabs` and its roof-parts variant, schema 0.2 started | |
+| N2 | One floor plate from several slabs (B2), fixture `S6_split_slabs` and two variants | |
+| N3 | Same result on every operating system (B4): stable order, `compare --tolerance`, causes of finding 5, CI workflow file, wording | |
+| N4 | Ground truth an architect can finish (B5 Musts) and the architect pack (B6) | |
+| N5 | Development and held-out models (B7): candidates, `--final` guard, log; fetching waits for the human's choice | |
+| N6 | Report and reader (B8 Musts), fixtures, schema 0.2 and documents (B9), full benchmark run, before-and-after table | |
+| N7 | Shoulds, only after N1 to N6 pass: B1 inferred roof and inclined-slab thickness with the `S5` no-type variant; B5 second measurer; B8 geometric attachment of windows and doors | |
+
+One commit per milestone, tests with the code. The "Done when" list of the addendum needs N7 as well, because the `S5` no-type variant tests a B1 Should.
+
+### N1: floor slabs, roof slabs, small holes
+
+- `storeys.py`/`slabs.py`: classify every IfcSlab. Roof slab: predefined type ROOF (occurrence or type object), or a part of an IfcRoof through IfcRelAggregates (any aggregate ancestor that is an IfcRoof). Floor slab: every other IfcSlab except LANDING.
+- Storey slab values, façade segments, façade planes and the footprint use floor slabs only. Roof slabs keep setting Z_top and the top floor-to-floor, and stay candidates for "the slab above" (Q41 unchanged).
+- A storey with only roof slabs: slab values `null` with "the storey contains only roof slabs"; not counted in `storey_count`.
+- New per-storey list `roof_slabs`: GlobalId and plan outline (exterior ring of the slab's own projection).
+- Clear height: the ray-cast also returns the hit triangle; if the face hit from below is inclined more than 1 degree, confidence is at most medium and the method says the height holds at the sample points only.
+- B3: an interior ring is ignored when its area is below 0.01 m² or when an inward buffer of 0.0025 m makes it vanish (narrower than 5 mm). Ignored rings are filled into the net area, not counted, and listed in a `HOLE_IGNORED` warning with their size.
+- Fixture `S5_roof_slabs` (generator, analytic ground truth, R7): two storeys; the upper storey holds one FLOOR slab and two pitched slabs typed ROOF with an overhang (extrusions in tilted planes). Ground truth: storey 2 outline = the floor slab only; Z_top = ridge; clear heights under the sloped underside from the roof planes' equations at the sample points; `roof_slabs` count. Variant `S5_roof_slabs_roofparts`: the same two slabs untyped as parts of an IfcRoof.
+- Schema `lynxtrace-0.2.schema.json` (copy of 0.1 plus `roof_slabs`), output `"schema": "lynxtrace/0.2"`, package 0.2.0; the 0.1 schema file is kept and `validate` checks a document against the version it declares. The Grasshopper core accepts 0.1 and 0.2.
+- QUESTIONS.md: Q38 decided again by the project lead on 27 November 2026 (the hand-over date), with the addendum's reason; Q39 closed by B3.
+
+### N2: one floor plate
+
+- The five outcomes of B2: union into parts; joints closed by a closing at 0.05 m (mitre joins) keeping only added pieces that touch two or more parts; wall gaps by a closing at 0.60 m keeping a bridge only if wall footprints cover at least 80 % of it; no bridge where walls with IsExternal TRUE make up more than half of its covered area; the largest polygon is the floor plate. Walls: every IfcWall and IfcCurtainWall overlapping the storey's band, any IsExternal value, any storey.
+- The floor plate's vertices are put back to the original slab vertices within the snap distance, as in v0.1 (Q4), so buffering adds no noise.
+- Output: `slab.joined` (counts of joint and wall-gap bridges, largest gap, wall GlobalIds); `outlines_other` as objects with `ring`, `area`, `relation`, `evidence`; façade segments along a bridge add its walls to their evidence (the storey's slabs are already listed). Confidence: joints do not lower it; wall-gap bridge sets the new trigger `slabs_joined_across_wall` (medium); a bridge whose walls have no IsExternal sets `ambiguous` (low) and a `SLAB_JOINED_UNKNOWN_WALL` warning.
+- Fixture `S6_split_slabs`: precast strips with 10 mm joints; a second zone beyond a 0.2 m internal wall; a porch beyond a 0.3 m wall with IsExternal TRUE; a 30 mm notch that stays; a 50 by 50 mm hole that is ignored; a 1.0 by 1.0 m shaft that is kept. All rectangles share their edges' lines so the ground truth stays analytic. Variants: walls without IsExternal (porch joined, low confidence); a 0.3 m gap with no wall (zone not joined, "gap not covered by a wall").
+- New ground-truth parameters for the generator: `slab.joined.joints`, `slab.joined.wall_gaps`, `slab.joined.largest_gap`, `slab.outlines_other.count`, `slab.outlines_other.relation`.
+
+### N3: same result on every operating system
+
+- Stable order: every element list sorted by coordinates rounded to 3 decimals, then GlobalId (columns, existing openings, roof slabs, plane `columns_along`); `outlines_other` by area rounded to 0.01 m², then rounded centroid; the outline's start vertex chosen on 3-decimal rounding.
+- `lynxtrace compare A.json B.json --tolerance`: items with a GlobalId (columns, existing openings, roof slabs) matched by GlobalId; segments, planes and other outlines by position; list order ignored; reports every difference above 1 mm, 0.01 degrees or 0.01 m², and every difference in a count, label or `null`; exit 0 only when none.
+- Finding 5: work out, on this machine, why `S3` `fill_ratio` can differ (tessellation of the round column) and why P08 can have 112 or 113 planes (a pair of segments near the 0.1 degree or 10 mm grouping threshold), and write both into `docs/known-limits.md`. No tolerance is widened.
+- `.github/workflows/ci.yml`: Windows, Ubuntu, macOS × Python 3.11, 3.12; tests, fixture regeneration byte for byte, synthetic benchmark; a final job runs `compare --tolerance` across the three systems and stores the report. It never fetches public or held-out models. The file is written, not pushed (R11).
+- Wording: "byte-identical on repeated runs on one machine"; across systems only what a comparison measured, with its date (the review of 27 November 2026 until CI has run).
+
+### N4: ground truth an architect can finish, and the pack
+
+- `scope` and `scope_fixed_on` in every `<ID>.meta.json` (generator writes "everything" for synthetic models). The evaluator reads the scope, rejects rows outside it (listed, not evaluated), counts unmatched extractor items only inside it, and takes completeness denominators from it; RESULTS.md prints each model's scope.
+- Default scopes by rule: authored = everything; public and held-out = all building and storey values, all columns, segments and opening heights of the ground storey and the highest storey with a floor slab (both named by the architect in the metadata before measuring), the planes containing those segments, existing openings on one named façade of the lower storey.
+- No derived rows: the four total parameters leave the templates, the protocol and the generator's ground truth; the evaluator sums the human's own rows when the scope covers every segment involved, otherwise "not evaluated".
+- `PRACTICE:` notes collected under "Definition notes from the measuring architects" in RESULTS.md.
+- `docs/authoring-brief.md` for the architects who model A01 to A04.
+- `lynxtrace benchmark pack --out DIR`: IFC files to be measured (authored, public, held-out), empty templates with metadata, protocol, authoring brief, definitions, SHA-256 list; no result, report, `.3dm` or code. A test checks the folder's contents.
+
+### N5: development and held-out models
+
+- P05 to P08 labelled **development models** in RESULTS.md, REPORT.md and README.md, with the addendum's sentence.
+- `benchmark/public_heldout/` (git-ignored), IDs P09 and P10, `CANDIDATES.md` with at least four candidates (source address, licence, authoring tool, building type, file size), found first in the sources already allowed (STEP Tools listing, the buildingSMART repositories that P07 and P08 moved to). Authoring tool and size are taken from listings and READMEs, not from opening the files. Anything else needs a question first (R11).
+- `benchmark run` skips held-out models; `benchmark run --final` includes them, refuses if `git status --porcelain` is not empty or the tag `definitions-frozen` is missing, and appends date, commit and hashes to `results/HELDOUT_LOG.md` (first run, then repeats). A test checks the refusal.
+- `docs/definition-changes.md` and the rule that, after the tag, a definition change needs an entry there. The tag itself is set by a human.
+- Fetching P09 and P10 waits until a human picks two candidates.
+
+### N6: report, reader, documents, full run
+
+- HTML report: no unit after dimensionless values; `outlines_other` in grey and roof slabs dashed in the plan, with their relation; per storey the number of windows and doors in the storey band and how many were attached (numbers into RESULTS.md and known limits).
+- IFC2X3 base-quantity names checked in the documentation (Q13, R12), with the browser if the direct fetch is refused again.
+- `docs/definition-changes.md` entries for B1 to B3; definitions, known limits, protocol, README, REPORT updated; REPORT gets a before-and-after table for every P05 to P08 value that B1 to B3 changed (computed from the committed 26 November results and the new run).
+- New open question beside Q40, not implemented: façade line at the slab edge or at the outer face of the supporting wall (P05 storey 2 lies 0.1 m inside the storey below).
+- Full benchmark run, results committed.
+
+### N7: Shoulds
+
+- B1: an untyped slab whose top surface is inclined more than 5 degrees over more than half of its plan area becomes a roof slab (medium, `SLAB_INFERRED_ROOF`); a floor slab inclined more than 1 degree gets `thickness: null`. Variant `S5_roof_slabs_untyped`.
+- B5: `<ID>.second.csv` and the human-to-human deviation in RESULTS.md.
+- B8: windows and doors without a host-wall relationship attached by geometry (centre within 0.3 m of the segment line, inside the band), medium confidence.
+
+### Risks for v0.2
+
+| Risk | Effect | Mitigation |
+|---|---|---|
+| The 0.60 m closing can create pieces at concave corners that touch two parts without being a gap | Wrong bridges on real models | Wall-cover rule (80 %), external-wall rule; S6 tests both; report counts and walls in `slab.joined` |
+| Buffering adds floating-point vertices | Noise in outlines, cross-platform drift | Restore original vertices after joining; sort keys on 3 decimals |
+| CI cannot run here (no push, R11), and macOS wheels for the pinned packages are unverified | Cross-platform claim still unmeasured | Workflow written and checked locally for syntax; REPORT says it has not run |
+| Grouping thresholds (0.1 degree, 10 mm) decide on noisy geometry | Plane counts differ between systems (finding 5) | Explained in known limits, not hidden or widened |
+| Held-out candidates need metadata without opening the files | Thin candidate descriptions | Use listings and READMEs; say "not stated" where they are silent |
+| Schema change to 0.2 breaks readers of 0.1 results | Grasshopper reader, compare | Both versions accepted; 0.1 schema kept |
+| Changing definitions after looking at P05 to P08 | Those models are no longer an untouched test set | Labelled development models; held-out P09 and P10 extracted only with `--final` after the tag |
+
+### Questions to record as the work reaches them
+
+Q38 decided again (N1); Q39 closed by B3 (N1); roof part = any IfcRoof aggregate ancestor (N1); inclination of the element above taken from the hit face (N1); the B2 method in Shapely, its touch tolerance and how each other outline's relation is chosen (N2); wall cover measured as area of the union of wall footprints inside the bridge (N2); sort keys (N3); `compare --tolerance` matching rules (N3); scope format and how the architect names the façade for openings (N4); totals removed from synthetic ground truth too (N4); what counts as a dirty working tree for `--final` (N5); schema 0.2 started in N1 rather than N6 (N1); window and door counts per band (N6); the façade-line question beside Q40 (N6).
