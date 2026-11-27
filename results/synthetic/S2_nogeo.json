@@ -689,7 +689,7 @@
         "area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against the slab quantity set",
           "evidence": [
             "3QcVs$po9GrQPuZpUhmQvZ"
           ],
@@ -698,7 +698,7 @@
         "gross_area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against the slab quantity set",
           "evidence": [
             "3QcVs$po9GrQPuZpUhmQvZ"
           ],
@@ -725,7 +725,7 @@
         "thickness": {
           "value": 0.25,
           "unit": "m",
-          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against Qto_SlabBaseQuantities",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against the slab quantity set",
           "evidence": [
             "3QcVs$po9GrQPuZpUhmQvZ"
           ],
@@ -786,6 +786,20 @@
             "0HusHqUIjG7xpo6SYHYaDg",
             "3RM1qYDVrNyQgUOmWxxfOM",
             "3z4Kw6oFDSnhPWA4R472jp"
+          ],
+          "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "1ras1oY$5NB9AAemkL0ojc"
           ],
           "confidence": "high"
         }
@@ -1259,7 +1273,7 @@
         "area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against the slab quantity set",
           "evidence": [
             "3z4Kw6oFDSnhPWA4R472jp"
           ],
@@ -1268,7 +1282,7 @@
         "gross_area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against the slab quantity set",
           "evidence": [
             "3z4Kw6oFDSnhPWA4R472jp"
           ],
@@ -1295,7 +1309,7 @@
         "thickness": {
           "value": 0.25,
           "unit": "m",
-          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against Qto_SlabBaseQuantities",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against the slab quantity set",
           "evidence": [
             "3z4Kw6oFDSnhPWA4R472jp"
           ],
@@ -1356,6 +1370,20 @@
             "3Wf_TSpH9SPOF48Zl_djrn",
             "1qe05ZnpXMJAniPTXkFUe5",
             "00W_Ns9LzIRPHrm4Vn5UEC"
+          ],
+          "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "3FYZ6R6EDS$g69osjN3KUR"
           ],
           "confidence": "high"
         }
@@ -1829,7 +1857,7 @@
         "area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against the slab quantity set",
           "evidence": [
             "00W_Ns9LzIRPHrm4Vn5UEC"
           ],
@@ -1838,7 +1866,7 @@
         "gross_area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against the slab quantity set",
           "evidence": [
             "00W_Ns9LzIRPHrm4Vn5UEC"
           ],
@@ -1865,7 +1893,7 @@
         "thickness": {
           "value": 0.25,
           "unit": "m",
-          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against Qto_SlabBaseQuantities",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against the slab quantity set",
           "evidence": [
             "00W_Ns9LzIRPHrm4Vn5UEC"
           ],
@@ -1926,6 +1954,20 @@
             "2vOKv_JXvGuwmUj4NBla1F",
             "1TyTc5NRrGyxNjHpw$z1f5",
             "2ZBqT0SHLSGQb0KE6k6GE1"
+          ],
+          "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "2WBuC_refV4B3NVTFla9Rp"
           ],
           "confidence": "high"
         }
@@ -2399,7 +2441,7 @@
         "area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against the slab quantity set",
           "evidence": [
             "2ZBqT0SHLSGQb0KE6k6GE1"
           ],
@@ -2408,7 +2450,7 @@
         "gross_area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against the slab quantity set",
           "evidence": [
             "2ZBqT0SHLSGQb0KE6k6GE1"
           ],
@@ -2435,7 +2477,7 @@
         "thickness": {
           "value": 0.25,
           "unit": "m",
-          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against Qto_SlabBaseQuantities",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); cross-checked against the slab quantity set",
           "evidence": [
             "2ZBqT0SHLSGQb0KE6k6GE1"
           ],
@@ -2496,6 +2538,20 @@
             "0KLyEovpHSdOZOELY5Ldx7",
             "1Wa6_2elnNegBhT1qCpZNw",
             "1c1wqACSDOqefeYor$dYJj"
+          ],
+          "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "2N2TuOQNHRt9hKldhmkhAm"
           ],
           "confidence": "high"
         }

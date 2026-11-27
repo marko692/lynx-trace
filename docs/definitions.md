@@ -1,6 +1,8 @@
-# Parameter definitions (LYNX TRACE v0.1)
+# Parameter definitions (LYNX TRACE v0.2)
 
 Addendum 1 adds the **opening dimensions** of each façade segment (A1 below) and **façade planes** across storeys with the **open façade** totals (A2 below). The call's terms "open façade", "opening dimensions" and "floor heights" are used where they apply: the floor heights are `floor_to_floor` (7.1) and the clear height of each opening (A1).
+
+Addendum 2 (v0.2) changes three definitions: floor and roof slabs (B1, in 7.3), one floor plate from several slabs (B2, in 7.3) and holes too small to be openings (B3, in 7.3). Every change is recorded with its date, reason and the models it affects in `definition-changes.md`.
 
 These are the definitions the extractor implements and the evaluation checks. The human ground-truth protocol (`ground-truth-protocol.md`) uses the same definitions in plainer words. Where the specification left a choice open, the choice is marked with its number in `QUESTIONS.md` (for example Q16).
 
@@ -47,12 +49,12 @@ All constants live in `src/lynxtrace/tolerances.py`.
 - **One floor plate from several slabs** (addendum 2, B2). The union of the floor slabs' plan projections gives the parts. Parts closer than 0.05 m are joined: a closing at that distance (buffer out by half, in by half, mitre joins) adds area, and only the pieces of it that touch two or more parts are kept (joints); a piece that touches one part is a notch or slot and is discarded, so no single slab changes shape. The same is repeated at 0.60 m, keeping a piece only where the footprints of walls (every IfcWall and IfcCurtainWall overlapping the storey's band, any IsExternal value, any storey) cover at least 80 % of it, and only if walls with IsExternal TRUE make up at most half of its covered area: slabs on the two sides of an external wall are inside and outside the envelope. The largest polygon after joining is the **floor plate**; `outline` and every value derived from it use the floor plate. `slab.joined` gives the number of joint and wall-gap bridges, the largest gap closed (diameter of the largest circle inside the bridge, Q55) and the walls that justified wall-gap bridges. `outlines_other` lists the polygons that were not joined, each with `ring`, `area`, `relation` ("beyond an external wall", "gap wider than 0.60 m" or "gap not covered by a wall", Q54) and `evidence`. A façade segment that runs along a wall-gap bridge lists the bridge's slabs and walls in its evidence. Confidence: joints do not lower it; a wall-gap bridge makes the plate values medium (`slabs_joined_across_wall`); a bridge across a wall without IsExternal makes them low (`ambiguous`, warning `SLAB_JOINED_UNKNOWN_WALL`). **The three thresholds (0.05 m, 0.60 m, 80 %) are conventions** (construction joints; walls up to a thick party wall), set after looking at P07 and P08.
 - `length` and `width` are the long and short sides of the minimum-area rotated rectangle of the outline.
 - `thickness`: each slab's vertical extent. Thicknesses that agree within 1 mm form a group; the group with the largest plan area wins; its area-weighted mean is reported (Q15). If the slabs differ by more than 5 mm, a warning lists them.
-- Cross-check (Q13, Q14): for IFC4 files, each slab's `Qto_SlabBaseQuantities` `Width` (thickness), `GrossArea` and `NetArea` are compared with that slab's own geometry. More than 10 mm or 1 % apart: low confidence and a warning. A slab without the quantity set: medium ("no cross-check available"). IFC2X3 files are not cross-checked yet, because the IFC2X3 quantity names could not be verified.
+- Cross-check (Q13, Q14): for IFC4 files, each slab's `Qto_SlabBaseQuantities` `Width` (thickness), `GrossArea` and `NetArea` are compared with that slab's own geometry. More than 10 mm or 1 % apart: low confidence and a warning. A slab without the quantity set: medium ("no cross-check available"). For IFC2X3 files, `NominalWidth` (thickness), `GrossArea` and `NetArea` in any IfcElementQuantity of the slab are compared in the same way; IFC2X3 names no quantity set for slabs (Q13, checked on 27 November 2026 against the IFC2x3 TC1 documentation of IfcSlab).
 - A storey without slabs returns `null` values with a reason.
 
 ## 7.4 Façade segments, per storey
 
-- The façade line of v0.1 is the slab edge. The segments are the edges of the storey's outline, in counter-clockwise order.
+- The façade line is the slab edge (the edge of the floor plate since B2). The segments are the edges of the storey's outline, in counter-clockwise order. A floor slab that stops inside the walls therefore gives segments, and façade planes, of its own; whether the façade line should instead be the outer face of the supporting wall is open (Q71, with the AMALTEA mentor).
 - `start`, `end`, `length`; `height` = the storey's `floor_to_floor`.
 - `azimuth`: direction of the outward normal, clockwise from true north, 0 to 360. For an edge direction d on a counter-clockwise ring the outward normal is (d.y, −d.x).
 - `plane`: origin = segment start at the storey elevation; normal = the outward normal (Q19).
@@ -85,7 +87,9 @@ Per storey: `facade.total_length` (sum of the segment lengths) and `facade.total
 
 ## A3 Existing openings, per segment (addendum 1, Should)
 
-`existing_openings` lists the IfcWindow and IfcDoor elements in the walls that support the segment: the host wall is found through IfcRelFillsElement, IfcOpeningElement and IfcRelVoidsElement and must be a supporting wall of the segment; the element's centre must lie on the segment and its lowest point in the storey's band (Q48). Each entry gives `global_id`, `ifc_class`, `center` (plan), `position` (centre along the segment from its start), `start`, `end`, `width`, `sill_height` (above the slab top), `height`, `evidence` (element and host wall) and `confidence`. All values come from the element's geometry.
+`existing_openings` lists the IfcWindow and IfcDoor elements in the walls that support the segment: the host wall is found through IfcRelFillsElement, IfcOpeningElement and IfcRelVoidsElement and must be a supporting wall of the segment; the element's centre must lie on the segment and its lowest point in the storey's band (Q48). Each entry gives `global_id`, `ifc_class`, `center` (plan), `position` (centre along the segment from its start), `start`, `end`, `width`, `sill_height` (above the slab top), `height`, `evidence` (element and host wall) and `confidence`. All values come from the element's geometry. An element that qualifies for several segments of the storey is listed only on the segment whose line is nearest to its centre (on a tie, the first in order; Q73).
+
+`storey.facade.existing_openings` (addendum 2, B8) counts the IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation − 0.01 m to elevation + floor-to-floor − 0.01 m): `windows_in_band`, `doors_in_band`, and how many of each are listed on one of the storey's segments (`windows_attached`, `doors_attached`). Interior doors count. A storey without a band gives `null` with a reason (Q72).
 
 ## A2 Façade planes and the open façade (addendum 1)
 

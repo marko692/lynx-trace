@@ -30,3 +30,25 @@ These changes were made after inspecting extractor output on P05 to P08. Those f
 - **Evidence:** P07 "Level 1": ten FLOOR slabs in four polygons of 64.91, 64.78, 25.42 and 25.42 m², 0.417 to 0.492 m apart; the outline covered one of the two dwellings. P08 "02 tweede verdieping": ten polygons with gaps of 0.010, 0.069 to 0.082 and 0.19 to 0.20 m, adding up to 338 m² against an outline of 235.59 m².
 - **Thresholds:** 0.05 m, 0.60 m and 80 % are conventions, set after looking at P07 and P08.
 - **Affects:** P07, P08 and any model whose floor slabs do not touch; synthetic fixtures S6_split_slabs and its two variants (new). The earlier synthetic fixtures are unchanged: their slabs touch or overlap.
+
+### Measured effect of B1 to B3 on P05 to P08
+
+REPORT.md section 2 lists every value of P05 to P08 that changed between the results of 26 November 2026 (v0.1 with addendum 1) and those of 27 November 2026 (v0.2), made with `tools/before_after.py`. In short: **B1** took the roof slabs out of the floor plates of the P05 and P06 attic storeys and of P08 storeys 3 (18 roof slabs) and 5 (44 roof slabs), and left P07 "Roof" with only roof slabs, so its slab values are `null` and `storey_count` fell from 3 to 2. **B2** closed joints only, on P08 storeys 4 (six joints, the widest 0.012 m; the plate grew from 235.59 to 315.90 m² gross) and 6 (one joint of 0.044 m); no wall-gap bridge was made on any public model. On P07 "Level 1" the gaps between the two dwellings stay open, because the walls in them are marked IsExternal TRUE. **B3** filled one sliver each on P07 "Level 1" and P08 storey 2. One change in the table is not caused by B1 to B3: P07 "Level 2" has two polygons of exactly 59.37 m² (the two dwellings), and the stable sort of N3 (Q60) now picks the other one as the outline (9 vertices instead of 8, opening area 125.16 instead of 124.97 m²). Which dwelling is "the largest polygon" is a tie that the definition does not settle (Q74).
+
+## 27 November 2026 (addendum 2, N6; before `definitions-frozen`; no ground truth existed)
+
+### IFC2X3 slab quantities are cross-checked (Q13)
+
+- **Before:** IFC2X3 slabs had no quantity cross-check, so their slab values were at most medium confidence.
+- **After:** `NominalWidth`, `GrossArea` and `NetArea` in any IfcElementQuantity of the slab are cross-checked as for IFC4. A value changes only in confidence, never in size (R2).
+- **Reason:** addendum 2, B8 asked to verify the IFC2X3 names; the IFC2x3 TC1 page for IfcSlab could be read on 27 November 2026.
+- **Evidence:** the page's "Quantity Use Definition" (Q13).
+- **Affects:** P08: 16 slabs carry the quantities and disagree with their geometry by 6 % to 100 %, so the slab areas of storeys 3 to 6 are now low confidence. P07 has no such quantities. Synthetic fixtures: none carry IFC2X3 quantities; a test adds them.
+
+### A window or door is listed on one segment only (Q73)
+
+- **Before:** a window or door was listed on every segment that its host wall supports and whose span contains its centre.
+- **After:** it is listed only on the segment whose line is nearest to its centre.
+- **Reason:** found on the P08 results during N6: five windows were listed twice.
+- **Evidence:** P08 storey 5 ("03 derde verdieping"): two parallel segments 0.114 m apart on either side of a slot in the floor plate, at y = 15.5 m and 15.614 m, both supported by the same wall.
+- **Affects:** P08 storey 5 (10 listings become 5); the per-storey counts (B8, Q72) are unchanged. No synthetic fixture has such a slot.

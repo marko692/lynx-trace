@@ -1613,6 +1613,20 @@
             "0EcQQmZGLTvPrrRpe_MdCl"
           ],
           "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "199T924R5OmvpkMIeYWPT9"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -2259,6 +2273,20 @@
             "1t307FavXTHRw5clU0wiLZ"
           ],
           "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "3QzotDd2XMWeqVZ3b25q6M"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -2870,6 +2898,20 @@
             "1MiWzLA9vSTOI3c$Pr5_kr",
             "1Omrq8AWHNUgeYwyCyeRFi",
             "0FFZJMiKLMs8naGhYaGQAr"
+          ],
+          "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "2qU58qeHfGEwNakJHRAQ9E"
           ],
           "confidence": "high"
         }
@@ -3485,6 +3527,20 @@
             "3JZDSMsH1GnwqLsrOEJxUp"
           ],
           "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "0nb$phnxLPP81LgwQnUJBT"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -4098,6 +4154,20 @@
             "20eh0OrTfSJPJ6lyVH9EeK"
           ],
           "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "3cYn8tQcjIh9Uj$lzFJiwO"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -4709,6 +4779,20 @@
             "0qr9mqaULNveQjtjwG2Fv6",
             "1xaCnzehzOvBgoFVp0VfsT",
             "2QR14N$v1QkvRRMViXpDmJ"
+          ],
+          "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "1ZG7O7sn5SxfQtZQO3flAE"
           ],
           "confidence": "high"
         }

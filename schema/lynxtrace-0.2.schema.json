@@ -673,6 +673,9 @@
             },
             "total_opening_area": {
               "$ref": "#/$defs/value"
+            },
+            "existing_openings": {
+              "$ref": "#/$defs/value"
             }
           }
         },

@@ -125,6 +125,7 @@ def extract(path, deterministic: bool = False) -> tuple[dict, object]:
     t6 = time.perf_counter()
     for st, sd in zip(ctx.storeys, storey_docs):
         sd["facade"] = facades.storey_totals(st, sd["facade_segments"], slab_results[st.guid])
+        sd["facade"]["existing_openings"] = facades.opening_counts(ctx, st, sd["facade_segments"])
     facade_planes, open_facade = planes.build(ctx, storey_docs)
     t["planes"] = time.perf_counter() - t6
 

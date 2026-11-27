@@ -13,7 +13,7 @@ def codes(doc):
 def test_slab_with_quantity_set_cross_check_is_high():
     sl = result("S2")[0]["storeys"][1]["slab"]
     assert sl["thickness"]["confidence"] == "high"
-    assert "cross-checked against Qto_SlabBaseQuantities" in sl["area"]["method"]
+    assert "cross-checked against the slab quantity set" in sl["area"]["method"]
 
 
 def test_slab_without_quantity_set_is_medium():

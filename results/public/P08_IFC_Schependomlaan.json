@@ -17884,6 +17884,20 @@
             "16GzHPPq1BKv2r3QIxB1$6"
           ],
           "confidence": "high"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 48,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "1Q6PG1Po9C5hoyWBnJmRby"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -19712,6 +19726,20 @@
             "3XRFYXp0L3jv3w1tgjXD2W"
           ],
           "confidence": "medium"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 84,
+            "doors_in_band": 68,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "2SWZMQPyD9pfT9q87pgXa1"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -26177,7 +26205,7 @@
             "13klpZHlDB8wG49s9DUIV8",
             "0K6QmOqO9ATe9WGMwhBHoC"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "gross_area": {
           "value": 337.97,
@@ -26230,7 +26258,7 @@
             "13klpZHlDB8wG49s9DUIV8",
             "0K6QmOqO9ATe9WGMwhBHoC"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "length": {
           "value": 22.66,
@@ -27659,6 +27687,20 @@
             "1fRPC59i5A$Bo5RZ$znSER"
           ],
           "confidence": "medium"
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 89,
+            "doors_in_band": 51,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "0u4wgLe6n0ABVaiXyikbkA"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -32765,7 +32807,7 @@
             "1uDn0xT8LBkP15zQc9MVDW",
             "2bOVZypgn3veu4GI9jl2pr"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "gross_area": {
           "value": 315.9,
@@ -32807,7 +32849,7 @@
             "1uDn0xT8LBkP15zQc9MVDW",
             "2bOVZypgn3veu4GI9jl2pr"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "length": {
           "value": 21.508,
@@ -33381,6 +33423,20 @@
             "3iLtr1ui53ofDOXEJX4gjT",
             "1adPyP$S5FOuoo6jijMkB5"
           ]
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 69,
+            "doors_in_band": 25,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "0wPqxf9KX0nPDjgzD8mXwD"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -38264,7 +38320,7 @@
             "3XV8C2cOLDNhkQGD3$xxPe",
             "3RJ4kV2Lr6Ye3XokonTVkI"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "gross_area": {
           "value": 271.2,
@@ -38311,7 +38367,7 @@
             "3XV8C2cOLDNhkQGD3$xxPe",
             "3RJ4kV2Lr6Ye3XokonTVkI"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "length": {
           "value": 17.612,
@@ -39887,6 +39943,25 @@
             "1HB2RkFMD9UQq5pmmS3kII",
             "0uG931DjD31hhRwgBkGmit"
           ]
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 17,
+            "doors_in_band": 13,
+            "windows_attached": 5,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "2Hyat1fsPEGfyYPyim12A1",
+            "3ZKKU$3lPCq8PEyTGjaGdU",
+            "3kTNDXm3L6jgBFZ2taLcKJ",
+            "30Awpp2EX78eiSUY7FvQt3",
+            "0xmEoRha9E$xhaP7dhI3oe",
+            "3vBRjYZSX1a8J6d0CTn4Yh"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -44176,103 +44251,7 @@
             ],
             "confidence": "high"
           },
-          "existing_openings": [
-            {
-              "global_id": "3ZKKU$3lPCq8PEyTGjaGdU",
-              "ifc_class": "IfcWindow",
-              "center": [
-                9.986,
-                15.407
-              ],
-              "position": 0.514,
-              "start": 0.044,
-              "end": 0.984,
-              "width": 0.94,
-              "sill_height": 1.404,
-              "height": 1.76,
-              "evidence": [
-                "3ZKKU$3lPCq8PEyTGjaGdU",
-                "0uG931DjD31hhRwgBkGmit"
-              ],
-              "confidence": "high"
-            },
-            {
-              "global_id": "0xmEoRha9E$xhaP7dhI3oe",
-              "ifc_class": "IfcWindow",
-              "center": [
-                11.057,
-                15.407
-              ],
-              "position": 1.585,
-              "start": 1.115,
-              "end": 2.055,
-              "width": 0.94,
-              "sill_height": 1.404,
-              "height": 1.76,
-              "evidence": [
-                "0xmEoRha9E$xhaP7dhI3oe",
-                "0uG931DjD31hhRwgBkGmit"
-              ],
-              "confidence": "high"
-            },
-            {
-              "global_id": "3vBRjYZSX1a8J6d0CTn4Yh",
-              "ifc_class": "IfcWindow",
-              "center": [
-                12.133,
-                15.407
-              ],
-              "position": 2.661,
-              "start": 2.191,
-              "end": 3.131,
-              "width": 0.94,
-              "sill_height": 1.404,
-              "height": 1.76,
-              "evidence": [
-                "3vBRjYZSX1a8J6d0CTn4Yh",
-                "0uG931DjD31hhRwgBkGmit"
-              ],
-              "confidence": "high"
-            },
-            {
-              "global_id": "30Awpp2EX78eiSUY7FvQt3",
-              "ifc_class": "IfcWindow",
-              "center": [
-                13.204,
-                15.407
-              ],
-              "position": 3.732,
-              "start": 3.262,
-              "end": 4.202,
-              "width": 0.94,
-              "sill_height": 1.404,
-              "height": 1.76,
-              "evidence": [
-                "30Awpp2EX78eiSUY7FvQt3",
-                "0uG931DjD31hhRwgBkGmit"
-              ],
-              "confidence": "high"
-            },
-            {
-              "global_id": "3kTNDXm3L6jgBFZ2taLcKJ",
-              "ifc_class": "IfcWindow",
-              "center": [
-                14.275,
-                15.407
-              ],
-              "position": 4.803,
-              "start": 4.333,
-              "end": 5.273,
-              "width": 0.94,
-              "sill_height": 1.404,
-              "height": 1.76,
-              "evidence": [
-                "3kTNDXm3L6jgBFZ2taLcKJ",
-                "0uG931DjD31hhRwgBkGmit"
-              ],
-              "confidence": "high"
-            }
-          ]
+          "existing_openings": []
         },
         {
           "start": [
@@ -48174,7 +48153,7 @@
             "0SX7yPVRb06hAYFrxAJ8KC",
             "3gkzTZGgn9L8ymV7puXSKG"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "gross_area": {
           "value": 146.84,
@@ -48193,7 +48172,7 @@
             "0SX7yPVRb06hAYFrxAJ8KC",
             "3gkzTZGgn9L8ymV7puXSKG"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "length": {
           "value": 13.227,
@@ -48350,6 +48329,20 @@
             "3z8lK3Ks97n8dXJTJuwYh1",
             "1FgbE$IVbDyuVsaYa7Qy5Q"
           ]
+        },
+        "existing_openings": {
+          "value": {
+            "windows_in_band": 0,
+            "doors_in_band": 0,
+            "windows_attached": 0,
+            "doors_attached": 0
+          },
+          "unit": "1",
+          "method": "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band (elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment as existing openings; interior doors count too",
+          "evidence": [
+            "0oaSdYqubDuuJF4k9AqHjC"
+          ],
+          "confidence": "high"
         }
       },
       "facade_segments": [
@@ -50100,6 +50093,48 @@
         ]
       },
       {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 331.09 m2, quantity set 12.29 m2.",
+        "global_ids": [
+          "0QMRbnWY93Av6dpvLwMXTd"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 323.04 m2, quantity set 4.24 m2.",
+        "global_ids": [
+          "0QMRbnWY93Av6dpvLwMXTd"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 3.04 m2, quantity set 0.00 m2.",
+        "global_ids": [
+          "2qB4dVXdn65uKV2yWsW_6l"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 3.04 m2, quantity set 0.00 m2.",
+        "global_ids": [
+          "2qB4dVXdn65uKV2yWsW_6l"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 3.04 m2, quantity set 0.00 m2.",
+        "global_ids": [
+          "1dQx3P9dH7vhwAJwVUYYGE"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 3.04 m2, quantity set 0.00 m2.",
+        "global_ids": [
+          "1dQx3P9dH7vhwAJwVUYYGE"
+        ]
+      },
+      {
         "code": "SHORT_EDGES_COLLAPSED",
         "message": "Storey '02 tweede verdieping': 4 outline edge(s) shorter than 0.02 m collapsed to their midpoint.",
         "global_ids": [
@@ -50223,6 +50258,20 @@
           "3LCPmQCcP9UfP49BhFjY_v",
           "1uDn0xT8LBkP15zQc9MVDW",
           "2bOVZypgn3veu4GI9jl2pr"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 235.59 m2, quantity set 19.58 m2.",
+        "global_ids": [
+          "2WhALKJ6HDCBIy$zrtx8Xo"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 219.85 m2, quantity set 3.85 m2.",
+        "global_ids": [
+          "2WhALKJ6HDCBIy$zrtx8Xo"
         ]
       },
       {
@@ -50363,6 +50412,160 @@
         ]
       },
       {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 233.54 m2, quantity set 19.27 m2.",
+        "global_ids": [
+          "1S4kav8FL1RQylSmEgz4YB"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 217.65 m2, quantity set 3.38 m2.",
+        "global_ids": [
+          "1S4kav8FL1RQylSmEgz4YB"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 4.31 m2, quantity set 3.88 m2.",
+        "global_ids": [
+          "3wNwkdwNf7kBh8Eh5_$5AF"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 4.31 m2, quantity set 3.88 m2.",
+        "global_ids": [
+          "3wNwkdwNf7kBh8Eh5_$5AF"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 0.75 m2, quantity set 0.64 m2.",
+        "global_ids": [
+          "2M6iV1w3L7VB9hYFPSL_6J"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 0.75 m2, quantity set 0.64 m2.",
+        "global_ids": [
+          "2M6iV1w3L7VB9hYFPSL_6J"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 5.67 m2, quantity set 5.33 m2.",
+        "global_ids": [
+          "14qqjZl7f5_O1QcMnFBPgA"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 5.67 m2, quantity set 5.33 m2.",
+        "global_ids": [
+          "14qqjZl7f5_O1QcMnFBPgA"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 2.59 m2, quantity set 1.98 m2.",
+        "global_ids": [
+          "2ejS5cDxLFQhvzUC_qNbGC"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 2.59 m2, quantity set 1.98 m2.",
+        "global_ids": [
+          "2ejS5cDxLFQhvzUC_qNbGC"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 11.04 m2, quantity set 10.13 m2.",
+        "global_ids": [
+          "03i6tXqM92pRcyXdK4pHfZ"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 11.04 m2, quantity set 10.13 m2.",
+        "global_ids": [
+          "03i6tXqM92pRcyXdK4pHfZ"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 4.31 m2, quantity set 3.88 m2.",
+        "global_ids": [
+          "3ba9sS8vzCi9NHvwEDPExx"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 4.31 m2, quantity set 3.88 m2.",
+        "global_ids": [
+          "3ba9sS8vzCi9NHvwEDPExx"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 0.75 m2, quantity set 0.64 m2.",
+        "global_ids": [
+          "3MORkgOl16lQy8zTVRCs0O"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 0.75 m2, quantity set 0.64 m2.",
+        "global_ids": [
+          "3MORkgOl16lQy8zTVRCs0O"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 5.67 m2, quantity set 5.33 m2.",
+        "global_ids": [
+          "0FZ2ZM9d5DIBoZIOWtnXUi"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 5.67 m2, quantity set 5.33 m2.",
+        "global_ids": [
+          "0FZ2ZM9d5DIBoZIOWtnXUi"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 2.58 m2, quantity set 2.38 m2.",
+        "global_ids": [
+          "0$jhLwYyD01Oy9ZGgC6CC8"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 2.58 m2, quantity set 2.38 m2.",
+        "global_ids": [
+          "0$jhLwYyD01Oy9ZGgC6CC8"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 1.01 m2, quantity set 0.87 m2.",
+        "global_ids": [
+          "1blRjj5854xvDlLga$sV2m"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 1.01 m2, quantity set 0.87 m2.",
+        "global_ids": [
+          "1blRjj5854xvDlLga$sV2m"
+        ]
+      },
+      {
         "code": "SHORT_EDGES_COLLAPSED",
         "message": "Storey '04 dak': 24 outline edge(s) shorter than 0.02 m collapsed to their midpoint.",
         "global_ids": [
@@ -50394,6 +50597,20 @@
           "2qj4JD$qL8rwGXap2mJd2_",
           "0SX7yPVRb06hAYFrxAJ8KC",
           "3gkzTZGgn9L8ymV7puXSKG"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab gross area from geometry 140.86 m2, quantity set 12.69 m2.",
+        "global_ids": [
+          "3FNJ$2Wdn2kP$lyqGxZYDn"
+        ]
+      },
+      {
+        "code": "QTO_AREA_DISAGREES",
+        "message": "Slab net area from geometry 135.37 m2, quantity set 7.20 m2.",
+        "global_ids": [
+          "3FNJ$2Wdn2kP$lyqGxZYDn"
         ]
       }
     ]

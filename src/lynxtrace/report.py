@@ -48,13 +48,23 @@ def _vo_row(label, vo, nd=3):
     v = vo["value"]
     if isinstance(v, dict) and set(v) == {"count", "area"}:
         shown = f"{v['count']} hole(s), {v['area']:.2f}"
+    elif isinstance(v, dict) and "windows_in_band" in v:
+        shown = (f"windows: {v['windows_attached']} of {v['windows_in_band']} attached; "
+                 f"doors: {v['doors_attached']} of {v['doors_in_band']} attached")
+    elif isinstance(v, list) and v and isinstance(v[0], dict) and "relation" in v[0]:
+        shown = _e("; ".join(f"{o['area']:.2f} m², {o['relation']}" for o in v))
+    elif isinstance(v, dict) and "joints" in v:
+        shown = _e(f"{v['joints']} joint(s), {v['wall_gaps']} wall gap(s), largest "
+                   + (f"{v['largest_gap']:.3f} m" if v.get("largest_gap") is not None else "none"))
     elif isinstance(v, dict):
         shown = _e(", ".join(f"{k}: {x}" for k, x in v.items()))
     else:
         shown = _num(v, nd) if not isinstance(v, list) else _e(v)
     ev = vo.get("evidence", [])
     evs = f"<details><summary>{len(ev)} GlobalId(s)</summary><code>{_e(', '.join(ev))}</code></details>"
-    return (f"<tr><th>{_e(label)}</th><td class=num>{shown} {_e(vo.get('unit', ''))}</td><td>{_conf(vo.get('confidence'))}"
+    unit = vo.get("unit", "")
+    unit = "" if unit == "1" else unit  # no unit after dimensionless values (addendum 2, B8)
+    return (f"<tr><th>{_e(label)}</th><td class=num>{shown} {_e(unit)}</td><td>{_conf(vo.get('confidence'))}"
             f"</td><td>{_e(vo.get('method'))}</td><td>{evs}</td></tr>")
 
 
@@ -76,6 +86,19 @@ class _Frame:
 
 def _plan_svg(doc, st, frame: _Frame) -> str:
     out = [f'<svg viewBox="0 0 {frame.w} {frame.h}" role="img" aria-label="plan of {_e(st.get("name"))}">']
+    for o in (st["slab"].get("outlines_other") or {}).get("value") or []:  # left out, with the reason
+        pts = " ".join(f"{frame.p(x, y)[0]:.1f},{frame.p(x, y)[1]:.1f}" for x, y in o["ring"])
+        out.append(f'<polygon points="{pts}" fill="#9aa3b2" fill-opacity="0.35" stroke="#7b8494" stroke-width="1">'
+                   f'<title>not joined: {_e(o["relation"])}, {o["area"]:.2f} m²</title></polygon>')
+        cx, cy = frame.p(sum(p[0] for p in o["ring"]) / len(o["ring"]), sum(p[1] for p in o["ring"]) / len(o["ring"]))
+        out.append(f'<text x="{cx:.1f}" y="{cy:.1f}" font-size="10" text-anchor="middle" fill="var(--muted)">'
+                   f'{_e(o["relation"])}</text>')
+    for rs in st.get("roof_slabs") or []:  # roof slabs: dashed, left out of the floor plate
+        if not rs.get("outline"):
+            continue
+        pts = " ".join(f"{frame.p(x, y)[0]:.1f},{frame.p(x, y)[1]:.1f}" for x, y in rs["outline"])
+        out.append(f'<polygon points="{pts}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4">'
+                   f'<title>roof slab {_e(rs["global_id"])} (not part of the floor plate)</title></polygon>')
     ring = (st["slab"].get("outline") or {}).get("value")
     if ring:
         pts = " ".join(f"{frame.p(x, y)[0]:.1f},{frame.p(x, y)[1]:.1f}" for x, y in ring)
@@ -123,6 +146,8 @@ def render(doc: dict) -> str:
         ring = (st["slab"].get("outline") or {}).get("value") or []
         all_pts += [tuple(p) for p in ring]
         all_pts += [tuple(c["position"]) for c in st.get("columns", [])]
+        all_pts += [tuple(q) for o in (st["slab"].get("outlines_other") or {}).get("value") or [] for q in o["ring"]]
+        all_pts += [tuple(q) for rs in st.get("roof_slabs") or [] for q in rs.get("outline") or []]
     frame = _Frame(all_pts)
     tn = doc["project"]["true_north"]
     h = [f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,"
@@ -132,7 +157,8 @@ def render(doc: dict) -> str:
          f" · lynxtrace {_e(doc['log'].get('lynxtrace_version'))}</p>",
          "<p class=note>Values are computed from the model's geometry. Colours show confidence (green high, amber "
          "medium, red low). Hover a line or column for its numbers. Coordinates are the IFC project coordinates in "
-         "metres.</p>",
+         "metres. In the plans, grey areas are slabs that were not joined to the floor plate (with the reason) and "
+         "dashed outlines are roof slabs.</p>",
          "<h2>Building</h2><div class=wrap><table><tr><th>Value</th><th>Result</th><th>Confidence</th><th>Method</th>"
          "<th>Evidence</th></tr>",
          _vo_row("height", b["height"]), _vo_row("storey count", b["storey_count"], 0),
@@ -170,8 +196,13 @@ def render(doc: dict) -> str:
               _vo_row("slab area", sl["area"], 2), _vo_row("slab gross area", sl["gross_area"], 2),
               _vo_row("slab length", sl["length"]), _vo_row("slab width", sl["width"]),
               _vo_row("slab thickness", sl["thickness"]), _vo_row("holes", sl["holes"]),
+              _vo_row("joined slabs", sl.get("joined")), _vo_row("slabs not joined", sl.get("outlines_other")),
               _vo_row("façade total length", st["facade"]["total_length"]),
-              _vo_row("façade total opening area", st["facade"]["total_opening_area"], 2)]
+              _vo_row("façade total opening area", st["facade"]["total_opening_area"], 2),
+              _vo_row("windows and doors in this storey's band", st["facade"].get("existing_openings"))]
+        if st.get("roof_slabs"):
+            h.append(f"<tr><th>roof slabs</th><td colspan=4>{len(st['roof_slabs'])} roof slab(s), left out of the floor "
+                     "plate; dashed in the plan</td></tr>")
         h.append("</table></div>")
         if (sl.get("outline") or {}).get("value"):
             h.append(_plan_svg(doc, st, frame))

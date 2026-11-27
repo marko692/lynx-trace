@@ -54,7 +54,7 @@ All lengths in metres, areas in square metres, angles in degrees.
 | Parameter | What to measure |
 |---|---|
 | `building.height` | From the top of the lowest floor slab (ground floor or base slab) to the highest point of any slab or roof. |
-| `building.storey_count` | Storeys that contain at least one slab (stair landings do not count). |
+| `building.storey_count` | Storeys that contain at least one floor slab (stair landings and roof slabs do not count; a roof slab is a slab typed ROOF or a part of a roof). |
 | `building.footprint.length`, `.width` | Lay all floor-slab outlines on top of each other. Draw the smallest rectangle, at any angle, that encloses them. Its long and short sides. |
 | `building.footprint.rotation` | The direction of that rectangle's long side, as a compass bearing from true north, 0 to 180 degrees. |
 | `project.true_north.angle` | The angle from the project's Y axis to true north, anticlockwise positive. Write `0` if the model has no true north, and say so in the note. |
@@ -62,12 +62,12 @@ All lengths in metres, areas in square metres, angles in degrees.
 | `site.elevation` | The site's reference elevation. |
 | `storey.elevation` | The storey's elevation as stated in the model. |
 | `storey.floor_to_floor` | The next storey's elevation minus this one. For the top storey: the highest point of any roof or slab minus this storey's elevation. |
-| `slab.gross_area` | The area inside the outer edge of the storey's floor slabs (all slabs of the storey together, stair landings excluded), without subtracting openings. |
-| `slab.area` | The same, minus the openings that lie inside the outline (stair and shaft openings). |
+| `slab.gross_area` | The area inside the outer edge of the storey's **floor plate**, without subtracting openings. The floor plate is the storey's floor slabs taken together: stair landings and roof slabs are left out. Slabs that meet at a joint of up to 5 cm, or on the two sides of an internal wall with a gap of up to 60 cm, count as one plate; a slab beyond an external wall (a porch, a balcony) does not. If the floor slabs still form separate pieces, use the largest. |
+| `slab.area` | The same, minus the openings that lie inside the outline (stair and shaft openings). Ignore slivers between slabs that are smaller than 0.01 m² or narrower than 5 mm: they are not openings. |
 | `slab.holes.count`, `.area` | Number of such openings and their total area. |
-| `slab.length`, `.width` | The smallest rectangle, at any angle, around the storey's slab outline: long side and short side. |
-| `slab.thickness` | The slab thickness that covers most of the storey's slab area. |
-| `facade.segment` | One row per straight edge of the storey's slab outline. `x1,y1` start, `x2,y2` end, walking anticlockwise seen from above; `value` = its length. Ignore edges shorter than 2 cm. |
+| `slab.length`, `.width` | The smallest rectangle, at any angle, around the outline of the storey's floor plate: long side and short side. |
+| `slab.thickness` | The thickness of the floor slabs that covers most of the floor plate's area. |
+| `facade.segment` | One row per straight edge of the outline of the storey's floor plate. `x1,y1` start, `x2,y2` end, walking anticlockwise seen from above; `value` = its length. Ignore edges shorter than 2 cm. |
 | `facade.azimuth` | For the same edge: the compass bearing (0 to 360, clockwise from true north) of the direction pointing **out of** the building, square to the edge. |
 | `facade.height` | For the same edge: the storey's floor-to-floor height. |
 | `facade.opening_height` | For the same edge: the clear height of the opening, from the top of this storey's floor slab to the underside of the slab or roof above it, measured about 0.25 m inside the façade. |

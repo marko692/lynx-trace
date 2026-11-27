@@ -168,7 +168,28 @@ def storey_segments(ctx, st, res):
         if warnings:
             seg["warnings"] = warnings
         out.append(seg)
+    _one_segment_per_opening(out)
     return out
+
+
+def _line_distance(seg, c) -> float:
+    (px, py), (qx, qy) = seg["start"], seg["end"]
+    L = seg["length"]
+    return abs((c[0] - px) * (qy - py) / L - (c[1] - py) * (qx - px) / L)
+
+
+def _one_segment_per_opening(segs) -> None:
+    """A window or door that qualifies for several segments of one storey (two parallel segments on either side of a
+    narrow slot in the outline, both supported by its host wall) is kept only on the segment whose line is nearest to
+    its centre; on a tie, on the first segment in order (Q73)."""
+    best = {}
+    for i, s in enumerate(segs):
+        for o in s["existing_openings"]:
+            d = round(_line_distance(s, o["center"]), 6)
+            if o["global_id"] not in best or d < best[o["global_id"]][0]:
+                best[o["global_id"]] = (d, i)
+    for i, s in enumerate(segs):
+        s["existing_openings"] = [o for o in s["existing_openings"] if best[o["global_id"]][1] == i]
 
 
 def ceiling_candidates(ctx):
@@ -300,6 +321,29 @@ def existing_openings(ctx, st, p, q, L, used_walls, slab_top, f2f) -> list:
         })
     out.sort(key=lambda o: (round(o["position"], 3), o["global_id"]))
     return out
+
+
+def opening_counts(ctx, st, segs) -> dict:
+    """Windows and doors in the storey's band, and how many of each were attached to a façade segment
+    (addendum 2, B8; Q72). The band is the storey elevation to elevation plus floor-to-floor."""
+    f2f = st.f2f_vo.get("value")
+    if st.elevation is None or f2f is None:
+        return null("the storey has no elevation or no floor-to-floor height, so it has no band", [st.guid])
+    attached = {o["global_id"] for s in segs for o in s.get("existing_openings", [])}
+    counts = {"windows_in_band": 0, "doors_in_band": 0, "windows_attached": 0, "doors_attached": 0}
+    ev = [st.guid]
+    for key, els in (("windows", ctx.elements["window"]), ("doors", ctx.elements["door"])):
+        for el in els:
+            m = ctx.meshes.get(el.GlobalId)
+            if m is None or m.empty or not (st.elevation - 0.01 <= m.zmin < st.elevation + f2f - 0.01):
+                continue
+            counts[f"{key}_in_band"] += 1
+            if el.GlobalId in attached:
+                counts[f"{key}_attached"] += 1
+                ev.append(el.GlobalId)
+    return value(counts, "1", "IfcWindow and IfcDoor elements whose lowest point lies in the storey's band "
+                 "(elevation to elevation plus floor-to-floor), and how many of them are attached to a façade segment "
+                 "as existing openings; interior doors count too", ev, C.HIGH)
 
 
 def storey_totals(st, segs, res) -> dict:

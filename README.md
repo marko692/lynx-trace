@@ -1,6 +1,6 @@
-# LYNX TRACE v0.1 (proof of concept)
+# LYNX TRACE v0.2 (proof of concept)
 
-LYNX TRACE reads an IFC building model and returns the building parameters that a parametric façade model needs: floor heights, slab outlines and dimensions, façade segments with their length, orientation, wall support and opening dimensions (length, clear height, area), façade planes across storeys with the total length and area of the open façade, columns along each plane, building height and footprint, true north and geolocation. Every value is computed from the model's geometry and lists the GlobalIds of the IFC elements it came from. A value that cannot be computed is returned as `null` with a reason, never as a guess.
+LYNX TRACE reads an IFC building model and returns the building parameters that a parametric façade model needs: floor heights, floor plates and their dimensions (one plate per storey, joined from several slabs where they meet at joints or across walls; roof slabs listed apart), façade segments with their length, orientation, wall support and opening dimensions (length, clear height, area), façade planes across storeys with the total length and area of the open façade, columns along each plane, the windows and doors per storey, building height and footprint, true north and geolocation. Every value is computed from the model's geometry and lists the GlobalIds of the IFC elements it came from. A value that cannot be computed is returned as `null` with a reason, never as a guess.
 
 Lynxcraft d.o.o. built this proof of concept for the AMALTEA open call, Challenge 1 ("IFC extraction to inform parametric façade design modelling").
 
@@ -28,7 +28,7 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured | not yet measured |
 | Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) | not yet measured |
 | Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) | not yet measured |
-| Processing time | 1.13 s median, 2.15 s slowest (30 models) | not yet measured | 6.19 s median, 27.63 s slowest (4 models) | not yet measured |
+| Processing time | 1.01 s median, 1.37 s slowest (30 models) | not yet measured | 3.47 s median, 14.28 s slowest (4 models) | not yet measured |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable | not applicable |
 | Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable | not applicable |
 
@@ -57,7 +57,7 @@ lynxtrace extract MODEL.ifc --out result.json [--deterministic] [--3dm out.3dm] 
 lynxtrace validate result.json
 lynxtrace compare a.json b.json [--out diff.md]
 lynxtrace evaluate --results results/ --ground-truth benchmark/ground_truth/ --out results/RESULTS.md
-lynxtrace benchmark run [--runs 3]
+lynxtrace benchmark run [--runs 3] [--final]   (--final also extracts the held-out models; it refuses unless a human has set the git tag definitions-frozen)
 lynxtrace benchmark pack --out DIR          (the folder the measuring architects receive: no extractor output)
 ```
 
@@ -71,20 +71,22 @@ Supporting tools:
 ```
 python tools/make_fixtures.py          # rebuild the synthetic models and their ground truth
 python tools/fetch_public_models.py    # download the four public models (not committed)
+python tools/fetch_public_models.py --heldout   # download the held-out P09 and P10: size and hash checked, file not opened
+python tools/before_after.py OLD_DIR NEW_DIR    # values that differ between two sets of results
 python tools/export_3dm.py result.json out.3dm --module 1.5
 python -m pytest -q                    # all tests; the network is blocked during tests
 ```
 
 ## Output
 
-One JSON document per model, described by `schema/lynxtrace-0.1.schema.json`. Each value is a value object:
+One JSON document per model, described by `schema/lynxtrace-0.2.schema.json` (`schema/lynxtrace-0.1.schema.json` is kept for v0.1 results; `lynxtrace validate` picks the schema a document declares). Each value is a value object:
 
 ```json
 {"value": 13.2, "unit": "m", "method": "Z_top minus Z_base ...", "evidence": ["<GlobalId>", "<GlobalId>"], "confidence": "high"}
 {"value": null, "reason": "IfcSite has no RefLatitude", "evidence": ["<GlobalId of IfcSite>"]}
 ```
 
-Confidence levels and their triggers are in `docs/confidence.md`; every definition is in `docs/definitions.md`.
+Confidence levels and their triggers are in `docs/confidence.md`; every definition is in `docs/definitions.md`, and every change to a definition, with its date, in `docs/definition-changes.md`.
 
 ## Repository
 
@@ -93,13 +95,15 @@ Confidence levels and their triggers are in `docs/confidence.md`; every definiti
 | `src/lynxtrace/` | the package: extraction, evaluation, comparison, reports |
 | `schema/` | JSON Schema of the output |
 | `grasshopper/` | `core.py` (pure Python) and `lynxtrace_reader.py` (Rhino 8 Grasshopper script, untested in Rhino) |
-| `tools/` | fixture generator, public-model fetcher, ground-truth templates, `.3dm` export |
-| `benchmark/synthetic/` | 24 synthetic IFC models (S1 to S4 and variants) |
+| `tools/` | fixture generator, public-model fetcher, ground-truth templates, `.3dm` export, comparison of result sets and the before-and-after table |
+| `benchmark/synthetic/` | 30 synthetic IFC models (S1 to S6 and variants) |
 | `benchmark/authored/` | empty: architects add A01 to A04 here |
 | `benchmark/public/` | `SOURCES.md`; the downloaded files are not committed |
+| `benchmark/public_heldout/` | the candidates and the human's choice of held-out models P09 and P10, their sources; the files are not committed and not opened before the definitions are frozen |
 | `benchmark/ground_truth/` | ground truth per class; authored and public are empty templates |
 | `results/` | results JSON, HTML plan reports, RESULTS.md, RESULTS.csv, FAILURES.md |
-| `docs/` | definitions, confidence, ground-truth protocol, Grasshopper guide, usability test, known limits |
+| `docs/` | definitions and definition changes, confidence, ground-truth protocol, authoring brief, Grasshopper guide, usability test, known limits |
+| `.github/workflows/ci.yml` | tests and result comparison on Windows, Ubuntu and macOS (written, not run: the repository is not published) |
 | `PLAN.md`, `QUESTIONS.md`, `REPORT.md` | plan and progress, open questions and choices, final report |
 
 ## Licence

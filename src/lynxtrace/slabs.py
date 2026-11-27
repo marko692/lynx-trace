@@ -16,6 +16,9 @@ from .storeys import UNTYPED, slab_class, slab_type
 # Quantity names checked in the buildingSMART templates shipped with IfcOpenShell (Q13).
 QTO_NAMES = {
     "IFC4": ("Qto_SlabBaseQuantities", "Width", "GrossArea", "NetArea"),
+    # IFC2x3 TC1, IfcSlab "Quantity Use Definition" (standards.buildingsmart.org, read 27 Nov 2026): the names are
+    # NominalWidth, GrossArea and NetArea in an IfcElementQuantity whose name the page does not fix (Q13).
+    "IFC2X3": (None, "NominalWidth", "GrossArea", "NetArea"),
 }
 
 
@@ -36,10 +39,16 @@ def _qto(slab, schema):
     if names is None:
         return None
     qsets = ifcopenshell.util.element.get_psets(slab, qtos_only=True)
-    q = qsets.get(names[0])
-    if not q:
-        return None
-    return {"thickness": q.get(names[1]), "gross": q.get(names[2]), "net": q.get(names[3]), "name": names[0]}
+    if names[0] is None:  # IFC2X3: any element quantity that holds the slab quantity names
+        found = [(k, q) for k, q in sorted(qsets.items()) if any(n in q for n in names[1:])]
+        if not found:
+            return None
+        qname, q = found[0]
+    else:
+        qname, q = names[0], qsets.get(names[0])
+        if not q:
+            return None
+    return {"thickness": q.get(names[1]), "gross": q.get(names[2]), "net": q.get(names[3]), "name": qname}
 
 
 def filter_holes(poly: Polygon):
@@ -206,7 +215,7 @@ def storey_slab(ctx, st):
         t_conf = C.worst(t_conf, C.TRIGGERS["cross_check_disagrees"])
     if disagree_a:
         a_conf = C.worst(a_conf, C.TRIGGERS["cross_check_disagrees"])
-    xcheck = ("; cross-checked against Qto_SlabBaseQuantities" if not missing_qto else
+    xcheck = ("; cross-checked against the slab quantity set" if not missing_qto else
               "; no quantity-set cross-check available for " + ("all slabs" if len(missing_qto) == len(per)
                                                                else f"{len(missing_qto)} of {len(per)} slabs"))
     n = len(guids)

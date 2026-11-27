@@ -242,6 +242,21 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
         for k, v in sorted(extract_failures.items()):
             md.append(f"| {k} | {v['code']} | {v['message']} |")
         md.append("")
+    wd_rows = []
+    for cls in ("public", "public_heldout", "authored"):
+        for me, doc in data[cls]:
+            tot = {"windows_in_band": 0, "windows_attached": 0, "doors_in_band": 0, "doors_attached": 0}
+            for st in doc.get("storeys", []):
+                v = ((st.get("facade") or {}).get("existing_openings") or {}).get("value") or {}
+                for k in tot:
+                    tot[k] += int(v.get(k, 0))
+            wd_rows.append(f"| {me.id} | {tot['windows_attached']} of {tot['windows_in_band']} | "
+                           f"{tot['doors_attached']} of {tot['doors_in_band']} |")
+    if wd_rows:
+        md += ["## Existing windows and doors attached to façade segments", "",
+               "Windows and doors whose lowest point lies in a storey's band, and how many of them were attached to "
+               "a façade segment as existing openings (addendum 2, B8). Interior doors are counted too.", "",
+               "| Model | Windows attached | Doors attached |", "|---|---|---|"] + wd_rows + [""]
     notes = [(me.id, r) for cls in E.CLASSES for me, _ in data[cls] for r in (me.unmatched or {}).get("practice", [])]
     md += ["## Definition notes from the measuring architects", ""]
     if notes:
