@@ -26,4 +26,4 @@ Not a candidate without a question first: the **SDK - S1** folder (the Sixty5 pr
 3. Architects measure them blind from the pack (`lynxtrace benchmark pack`).
 4. After the tag `definitions-frozen`, `lynxtrace benchmark run --final` extracts them once and logs the run in `results/HELDOUT_LOG.md`.
 
-Choice: not made yet.
+Choice (27 November 2026, by the project lead): **C1 as P09** (sports hall, IFC4, Revit 2020) and **C2 as P10** (clinic, architectural model, IFC2X3). Fetched with hashes only; see `SOURCES.md`.

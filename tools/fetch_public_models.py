@@ -146,7 +146,18 @@ def write_sources(fetched: dict) -> None:
 
 # Held-out models P09 and P10 (addendum 2, B7). Empty until a human picks two candidates in
 # benchmark/public_heldout/CANDIDATES.md; each entry then gets id, file, title, url and licence.
-HELDOUT = []
+HELDOUT = [  # chosen by the project lead on 27 November 2026: candidates C1 and C2
+    {"id": "P09", "file": "P09_example_project_location.ifc", "expected_mb": 2.82,
+     "sha256": "2c12c00c675e43fb872af8bec583c29e887e75a40c614d8585abcc2baf7590ed",
+     "title": "Example project location: sports hall, Amersfoort (IFC4, Revit 2020 per README)",
+     "url": GH + "IFC%204.0.2.1%20(IFC%204)/Example%20project%20location/example%20project%20location.ifc",
+     "licence": "no folder-specific licence; repository contributions under CC BY 4.0"},
+    {"id": "P10", "file": "P10_Clinic_Architectural.ifc", "expected_mb": 12.4,
+     "sha256": "2ac970ce065ecac4e0c9e5f453a257169e90d0067f419b7e33533a64ef837880",
+     "title": "Medical-Dental Clinic, architectural model (IFC2X3)",
+     "url": GH + "IFC%202.3.0.1%20(IFC%202x3)/Medical-Dental%20Clinic/Clinic_Architectural.ifc",
+     "licence": "CC BY 4.0, attribution BSI (2020) (folder README)"},
+]
 HELDOUT_DIR = ROOT / "benchmark" / "public_heldout"
 
 
@@ -169,8 +180,17 @@ def fetch_heldout() -> int:
                 part = Path(tmp) / "download.part"
                 with urllib.request.urlopen(req, timeout=300) as resp, open(part, "wb") as fh:
                     shutil.copyfileobj(resp, fh)
+                size_mb = part.stat().st_size / 1e6
+                if abs(size_mb - m["expected_mb"]) > 0.1 * m["expected_mb"]:  # size only: the file is not read
+                    print(f"{m['id']}: got {size_mb:.2f} MB, expected about {m['expected_mb']} MB (a Git LFS pointer?); "
+                          "nothing kept", file=sys.stderr)
+                    return 1
                 shutil.move(str(part), dest)
-        lines.append(f"| {m['id']} | {m['title']} | `{m['file']}` | {dest.stat().st_size} | `{sha256(dest)}` | "
+        digest = sha256(dest)
+        if m.get("sha256") and digest != m["sha256"]:
+            print(f"{m['id']}: SHA-256 {digest} does not match the pinned {m['sha256']}", file=sys.stderr)
+            return 1
+        lines.append(f"| {m['id']} | {m['title']} | `{m['file']}` | {dest.stat().st_size} | `{digest}` | "
                      f"{dt.date.today().isoformat()} | {m['licence']} | {m['url']} |")
     (HELDOUT_DIR / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return 0
