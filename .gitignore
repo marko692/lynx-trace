@@ -11,3 +11,8 @@ benchmark/public/*
 !benchmark/public/README.md
 # Scratch output of tests
 tests/_tmp/
+# Held-out public models (addendum 2, B7): never committed; CANDIDATES.md, SOURCES.md and README.md are.
+benchmark/public_heldout/*
+!benchmark/public_heldout/CANDIDATES.md
+!benchmark/public_heldout/SOURCES.md
+!benchmark/public_heldout/README.md

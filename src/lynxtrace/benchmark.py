@@ -70,19 +70,73 @@ def platform_info() -> dict:
             "ifcopenshell": ifcopenshell.version}
 
 
-def models(root: Path) -> list[tuple[str, str, Path]]:
+HELDOUT = "public_heldout"
+FROZEN_TAG = "definitions-frozen"
+
+
+def models(root: Path, include_heldout: bool = False) -> list[tuple[str, str, Path]]:
+    """Every benchmark model; held-out models only with include_heldout (addendum 2, B7)."""
     out = []
     for cls in CLASSES:
+        if cls == HELDOUT and not include_heldout:
+            continue
         d = root / "benchmark" / cls
         if d.exists():
             out += [(cls, p.stem, p) for p in sorted(d.glob("*.ifc"))]
     return out
 
 
-def run(root: Path, runs: int = 3) -> int:
+def _git(root: Path, *args):
+    p = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    return p.returncode, p.stdout.strip()
+
+
+def final_guard(root: Path) -> tuple[bool, str, dict]:
+    """--final runs only on a clean working tree that carries the tag definitions-frozen (B7, Q68)."""
+    rc, out = _git(root, "rev-parse", "--is-inside-work-tree")
+    if rc != 0:
+        return False, f"{root} is not a git working tree", {}
+    rc, out = _git(root, "status", "--porcelain")
+    if rc != 0 or out:
+        return False, "the working tree is dirty (git status --porcelain is not empty); commit or remove the changes", {}
+    rc, tag_commit = _git(root, "rev-parse", "-q", "--verify", f"refs/tags/{FROZEN_TAG}^{{commit}}")
+    if rc != 0 or not tag_commit:
+        return False, f"the git tag {FROZEN_TAG} is missing; a human sets it after reviewing N1 to N6", {}
+    _, head = _git(root, "rev-parse", "HEAD")
+    return True, "", {"commit": head, "tag_commit": tag_commit}
+
+
+def _log_heldout(root: Path, info: dict, found: list) -> None:
+    import datetime as _dt
+    import hashlib
+    log = root / "results" / "HELDOUT_LOG.md"
+    text = log.read_text(encoding="utf-8") if log.exists() else (
+        "# Held-out runs\n\nEvery `lynxtrace benchmark run --final` is logged here. Each held-out model gets one first "
+        "run; later runs are repeats (addendum 2, B7).\n\n| Date (UTC) | Commit | Tag commit | Model | SHA-256 | Run |\n"
+        "|---|---|---|---|---|---|\n")
+    date = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+    rows = []
+    for cls, mid, path in found:
+        if cls != HELDOUT:
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        kind = "repeat" if digest in text else "first"
+        rows.append(f"| {date} | {info['commit']} | {info['tag_commit']} | {mid} | {digest} | {kind} |")
+    if rows:
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text(text + "\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+
+
+def run(root: Path, runs: int = 3, final: bool = False) -> int:
     root = Path(root).resolve()
     results = root / "results"
-    found = models(root)
+    info = {}
+    if final:
+        ok, why, info = final_guard(root)
+        if not ok:
+            print(f"refusing --final: {why}", file=sys.stderr)
+            return 1
+    found = models(root, include_heldout=final)
     if not found:
         print(f"no IFC models under {root / 'benchmark'}", file=sys.stderr)
         return 1
@@ -112,7 +166,17 @@ def run(root: Path, runs: int = 3) -> int:
         from .report import write_report  # the plan report is written after timing, from the JSON
         write_report(json.loads(out.read_text(encoding="utf-8")), out.with_suffix(".html"))
         print(f"{cls}/{mid}: {statistics.median(times):.2f} s")
+    old_t = results / "timings.json"
+    if not final and old_t.exists():  # keep the timings of held-out models from an earlier --final run
+        try:
+            for k, v in json.loads(old_t.read_text(encoding="utf-8")).get("models", {}).items():
+                if v.get("class") == HELDOUT:
+                    timings["models"].setdefault(k, v)
+        except ValueError:
+            pass
     (results / "timings.json").write_text(json.dumps(timings, indent=2) + "\n", encoding="utf-8", newline="\n")
+    if final:
+        _log_heldout(root, info, found)
     fp = results / "extract_failures.json"
     if failures:
         fp.write_text(json.dumps(failures, indent=2) + "\n", encoding="utf-8", newline="\n")

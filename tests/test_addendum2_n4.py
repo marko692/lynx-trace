@@ -40,7 +40,7 @@ def test_synthetic_metadata_declares_everything():
 
 
 def test_templates_declare_scope_and_hold_no_totals():
-    for cls in ("authored", "public"):
+    for cls in ("authored", "public", "public_heldout"):
         for p in sorted((ROOT / "benchmark" / "ground_truth" / cls).glob("*.csv")):
             params = {r["parameter"] for r in csv.DictReader(open(p, newline="", encoding="utf-8"))}
             assert not {p_ for p_ in params if "total" in p_}, p.name

@@ -32,14 +32,16 @@ The block below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 
 ### KPI overview
 
-| KPI | Class S: synthetic | Class A: authored | Class P: public |
-|---|---|---|---|
-| Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) |
-| Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 1.12 s median, 1.63 s slowest (30 models) | not yet measured | 6.22 s median, 35.27 s slowest (4 models) |
-| Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
-| Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable |
+| KPI | Class S: synthetic | Class A: authored | Class P: public, development models | Class P: public, held-out models |
+|---|---|---|---|---|
+| Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured | not yet measured |
+| Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) | not yet measured |
+| Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) | not yet measured |
+| Processing time | 1.13 s median, 2.15 s slowest (30 models) | not yet measured | 6.19 s median, 27.63 s slowest (4 models) | not yet measured |
+| Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable | not applicable |
+| Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable | not applicable |
+
+P05 to P08 are development models: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed.
 
 
 Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: [results/FAILURES.md](results/FAILURES.md).
@@ -53,6 +55,8 @@ How to read the class S numbers:
 - Processing times include Python start-up. The synthetic files are small (7 kB to 320 kB). The public models (2.4 MB to 49 MB) took 0.9 s to 5.2 s each, median of three runs, on the machine named in `results/RESULTS.md`.
 
 How to read the class P numbers:
+
+- P05 to P08 are **development models**: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed. Two further public models, P09 and P10, are held out: a human picks them from `benchmark/public_heldout/CANDIDATES.md`, they are fetched without being opened, and only `lynxtrace benchmark run --final` extracts them, after a human sets the git tag `definitions-frozen` (it refuses otherwise) and with every run logged in `results/HELDOUT_LOG.md`.
 
 - The four public models were extracted without an error and every value carries a GlobalId that resolves in the file (traceability 100 %). Their **dimensional deviation is not yet measured**, because no human ground truth exists yet. Nothing is claimed about their accuracy.
 - Completeness for class P is **self-declared**: the share of required values that are not null. P07 reaches 84.4 % because its lowest storey ("T/FDN", the foundation level) contains no slab, so its slab values are null with a reason.

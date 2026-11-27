@@ -57,6 +57,8 @@ MODELS = {
         "facade planes"},
     "public": {"P05": "KIT FZK-Haus", "P06": "KIT Institute Var 2", "P07": "Duplex Apartment (architecture)",
                "P08": "Schependomlaan design model"},
+    "public_heldout": {"P09": "held-out model 1 (chosen by a human from benchmark/public_heldout/CANDIDATES.md)",
+                       "P10": "held-out model 2 (chosen by a human from benchmark/public_heldout/CANDIDATES.md)"},
 }
 
 

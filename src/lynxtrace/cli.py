@@ -67,6 +67,8 @@ def build_parser():
     br = bsub.add_parser("run")
     br.add_argument("--root", type=Path, default=Path.cwd(), help="repository root (default: current folder)")
     br.add_argument("--runs", type=int, default=3, help="timed runs per model for the processing-time median")
+    br.add_argument("--final", action="store_true", help="include the held-out models; refuses without the git tag "
+                    "definitions-frozen or on a dirty working tree; logs to results/HELDOUT_LOG.md")
     bp = bsub.add_parser("pack", help="write the folder the measuring architects receive (no extractor output)")
     bp.add_argument("--out", type=Path, required=True)
     bp.add_argument("--root", type=Path, default=Path.cwd(), help="repository root (default: current folder)")
@@ -146,7 +148,7 @@ def cmd_benchmark(a) -> int:
         from .benchmark import pack
         return pack(a.root, a.out)
     from .benchmark import run
-    return run(a.root, runs=a.runs)
+    return run(a.root, runs=a.runs, final=a.final)
 
 
 def main(argv=None) -> int:

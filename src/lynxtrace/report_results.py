@@ -19,6 +19,7 @@ from .scope import Scope
 TOP_SENTENCE = ("Synthetic results show that the code matches its own definitions. They are not evidence of "
                 "accuracy on real models.")
 NYM = "not yet measured"
+DEV = 'P05 to P08 are development models: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed.'
 
 
 def _gt_for(gt_dir: Path, cls: str, model_id: str) -> Path | None:
@@ -138,17 +139,19 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
     v_pass = sum(1 for me, _ in variants if me.checks and all(c.passed for c in me.checks))
     pairs = sorted((results / "compare").glob("*.md")) if (results / "compare").exists() else []
     md += ["## KPI overview", "",
-           "| KPI | Class S: synthetic | Class A: authored | Class P: public |", "|---|---|---|---|"]
+           "| KPI | Class S: synthetic | Class A: authored | Class P: public, development models | "
+           "Class P: public, held-out models |", "|---|---|---|---|---|"]
     labels = ["Dimensional deviation", "Completeness", "Traceability", "Processing time"]
     for i, lab in enumerate(labels):
         md.append(f"| {lab} | {sums['synthetic'][i]} | {sums['authored'][i] if data['authored'] else NYM} | "
-                  f"{sums['public'][i] if data['public'] else NYM} |")
+                  f"{sums['public'][i] if data['public'] else NYM} | "
+                  f"{sums['public_heldout'][i] if data['public_heldout'] else NYM} |")
     md.append("| Usability without programming | not automatable: see `docs/usability-test.md` | "
-              f"{NYM} (usability test not run) | not applicable |")
+              f"{NYM} (usability test not run) | not applicable | not applicable |")
     md.append(f"| Tolerance of modelling conventions | {v_pass} of {len(variants)} variants pass against their "
               f"ground truth | " + (f"{len(pairs)} comparison(s) in `results/compare/`" if pairs else NYM)
-              + " | not applicable |")
-    md.append("")
+              + " | not applicable | not applicable |")
+    md += ["", DEV, ""]
     for cls in E.CLASSES:
         dev, comp, trace, tm, n = sums[cls]
         for k, v in zip(labels, (dev, comp, trace, tm)):
@@ -156,11 +159,17 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
 
     # ---------------- per class ----------------
     for cls, title in (("synthetic", "Class S: synthetic models"), ("authored", "Class A: authored models"),
-                       ("public", "Class P: public models")):
+                       ("public", "Class P: public models, development models"),
+                       ("public_heldout", "Class P: public models, held-out")):
         md += [f"## {title}", ""]
         items = data[cls]
         if cls == "synthetic":
             md += [TOP_SENTENCE, ""]
+        if cls == "public":
+            md += [DEV, ""]
+        if cls == "public_heldout":
+            md += ["Held-out models (P09, P10) are extracted only by `lynxtrace benchmark run --final`, after a human "
+                   "has set the git tag `definitions-frozen`; every run is logged in `results/HELDOUT_LOG.md`.", ""]
         if not items:
             if cls == "authored":
                 md += ["No authored models yet. Architects add A01 to A04 to `benchmark/authored/` (see its README). "
@@ -168,6 +177,8 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
             elif cls == "public":
                 md += ["No public model has been extracted. Run `python tools/fetch_public_models.py`, then "
                        f"`lynxtrace benchmark run`. Every KPI for this class: {NYM}.", ""]
+            elif cls == "public_heldout":
+                md += [f"No held-out model has been extracted. Every KPI for this class: {NYM}.", ""]
             else:
                 md += ["No synthetic results.", ""]
         else:

@@ -15,8 +15,8 @@ from pathlib import Path
 from .orientation import north_angle
 from .scope import Scope
 
-CLASSES = ("synthetic", "authored", "public")
-CLASS_LETTER = {"synthetic": "S", "authored": "A", "public": "P"}
+CLASSES = ("synthetic", "authored", "public", "public_heldout")
+CLASS_LETTER = {"synthetic": "S", "authored": "A", "public": "P (development)", "public_heldout": "P (held-out)"}
 
 # Synthetic tolerances (spec 9.1). EPS absorbs the six-decimal formatting of the ground truth.
 TOL_LENGTH = 0.001

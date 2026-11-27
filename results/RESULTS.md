@@ -8,14 +8,16 @@ Environment of the timed runs: platform: Windows-11-10.0.26300-SP0, cpu: Intel(R
 
 ## KPI overview
 
-| KPI | Class S: synthetic | Class A: authored | Class P: public |
-|---|---|---|---|
-| Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) |
-| Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 1.12 s median, 1.63 s slowest (30 models) | not yet measured | 6.22 s median, 35.27 s slowest (4 models) |
-| Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
-| Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable |
+| KPI | Class S: synthetic | Class A: authored | Class P: public, development models | Class P: public, held-out models |
+|---|---|---|---|---|
+| Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured | not yet measured |
+| Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) | not yet measured |
+| Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) | not yet measured |
+| Processing time | 1.13 s median, 2.15 s slowest (30 models) | not yet measured | 6.19 s median, 27.63 s slowest (4 models) | not yet measured |
+| Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable | not applicable |
+| Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable | not applicable |
+
+P05 to P08 are development models: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed.
 
 ## Class S: synthetic models
 
@@ -23,38 +25,38 @@ Synthetic results show that the code matches its own definitions. They are not e
 
 | Model | Scope | Checks passed | Completeness | Traceability | Length and position deviation (median / p95 / max) | Angle deviation (median / p95 / max) | Processing time (median of runs) | Note |
 |---|---|---|---|---|---|---|---|---|
-| S1 | everything | 71 / 71 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.00 s |  |
-| S2 | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.16 s |  |
-| S2_ifc2x3 | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.03 s |  |
-| S2_mm | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.01 s |  |
-| S2_noelev | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.09 s |  |
-| S2_noext | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.02 s |  |
-| S2_nogeo | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.05 s |  |
-| S2_north30 | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.03 s |  |
-| S2_proxy | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.07 s |  |
-| S2_rot17 | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.526 / 0.574 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.17 s |  |
-| S2_split | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.03 s |  |
-| S2_untyped | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.07 s |  |
-| S3 | everything | 465 / 465 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.33 s |  |
-| S4 | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.45 s |  |
-| S4_ifc2x3 | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.46 s |  |
+| S1 | everything | 71 / 71 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.83 s |  |
+| S2 | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.04 s |  |
+| S2_ifc2x3 | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.90 s |  |
+| S2_mm | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.13 s |  |
+| S2_noelev | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.93 s |  |
+| S2_noext | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.09 s |  |
+| S2_nogeo | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.09 s |  |
+| S2_north30 | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.04 s |  |
+| S2_proxy | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.13 s |  |
+| S2_rot17 | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.526 / 0.574 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.07 s |  |
+| S2_split | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.24 s |  |
+| S2_untyped | everything | 437 / 437 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.05 s |  |
+| S3 | everything | 465 / 465 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.23 s |  |
+| S4 | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.44 s |  |
+| S4_ifc2x3 | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.41 s |  |
 | S4_mm | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.34 s |  |
-| S4_noelev | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.35 s |  |
-| S4_noext | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.62 s |  |
+| S4_noelev | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.45 s |  |
+| S4_noext | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.94 s |  |
 | S4_nogeo | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.63 s |  |
-| S4_north30 | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.39 s |  |
-| S4_proxy | everything | 469 / 469 | 100.0 % | 100.0 % | 0.000 / 0.043 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.56 s |  |
-| S4_rot17 | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.621 / 0.665 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.45 s |  |
-| S4_setback | everything | 480 / 480 | 100.0 % | 100.0 % | 0.000 / 0.254 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.63 s |  |
-| S4_split | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.48 s |  |
-| S4_untyped | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.43 s |  |
-| S5_roof_slabs | everything | 107 / 107 | 100.0 % | 100.0 % | 0.000 / 0.053 / 0.425 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.00 s |  |
-| S5_roof_slabs_roofparts | everything | 107 / 107 | 100.0 % | 100.0 % | 0.000 / 0.053 / 0.425 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.83 s |  |
-| S6_split_slabs | everything | 91 / 91 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.93 s |  |
-| S6_split_slabs_noext | everything | 119 / 119 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.99 s |  |
-| S6_split_slabs_nowall | everything | 63 / 63 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.96 s |  |
+| S4_north30 | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.53 s |  |
+| S4_proxy | everything | 469 / 469 | 100.0 % | 100.0 % | 0.000 / 0.043 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 2.15 s |  |
+| S4_rot17 | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.621 / 0.665 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.54 s |  |
+| S4_setback | everything | 480 / 480 | 100.0 % | 100.0 % | 0.000 / 0.254 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.50 s |  |
+| S4_split | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.61 s |  |
+| S4_untyped | everything | 478 / 478 | 100.0 % | 100.0 % | 0.000 / 0.037 / 0.450 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.42 s |  |
+| S5_roof_slabs | everything | 107 / 107 | 100.0 % | 100.0 % | 0.000 / 0.053 / 0.425 mm | 0.0000 / 0.0000 / 0.0000 deg | 1.01 s |  |
+| S5_roof_slabs_roofparts | everything | 107 / 107 | 100.0 % | 100.0 % | 0.000 / 0.053 / 0.425 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.92 s |  |
+| S6_split_slabs | everything | 91 / 91 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.96 s |  |
+| S6_split_slabs_noext | everything | 119 / 119 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.97 s |  |
+| S6_split_slabs_nowall | everything | 63 / 63 | 100.0 % | 100.0 % | 0.000 / 0.000 / 0.000 mm | 0.0000 / 0.0000 / 0.0000 deg | 0.95 s |  |
 
-Totals for this class (30 models): deviation 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum); completeness 100.0 % (mean over 30 models, against ground truth); traceability 100.0 % (lowest of 30 models); processing time 1.12 s median, 1.63 s slowest (30 models).
+Totals for this class (30 models): deviation 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum); completeness 100.0 % (mean over 30 models, against ground truth); traceability 100.0 % (lowest of 30 models); processing time 1.13 s median, 2.15 s slowest (30 models).
 
 ### Tolerance of modelling conventions (synthetic variants)
 
@@ -91,16 +93,24 @@ Each variant is evaluated against its own ground truth, which the generator deri
 
 No authored models yet. Architects add A01 to A04 to `benchmark/authored/` (see its README). Every KPI for this class: not yet measured.
 
-## Class P: public models
+## Class P: public models, development models
+
+P05 to P08 are development models: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed.
 
 | Model | Scope | Checks passed | Completeness | Traceability | Length and position deviation (median / p95 / max) | Angle deviation (median / p95 / max) | Processing time (median of runs) | Note |
 |---|---|---|---|---|---|---|---|---|
-| P05_AC20-FZK-Haus | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 100.0 % | 100.0 % | not yet measured | not yet measured | 2.39 s | ground-truth template not filled in yet |
-| P06_AC20-Institute-Var-2 | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 98.5 % | 100.0 % | not yet measured | not yet measured | 10.05 s | ground-truth template not filled in yet |
-| P07_Duplex_A_20110907 | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 67.3 % | 100.0 % | not yet measured | not yet measured | 1.65 s | ground-truth template not filled in yet |
-| P08_IFC_Schependomlaan | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 96.1 % | 100.0 % | not yet measured | not yet measured | 35.27 s | ground-truth template not filled in yet |
+| P05_AC20-FZK-Haus | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 100.0 % | 100.0 % | not yet measured | not yet measured | 2.47 s | ground-truth template not filled in yet |
+| P06_AC20-Institute-Var-2 | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 98.5 % | 100.0 % | not yet measured | not yet measured | 9.91 s | ground-truth template not filled in yet |
+| P07_Duplex_A_20110907 | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 67.3 % | 100.0 % | not yet measured | not yet measured | 1.53 s | ground-truth template not filled in yet |
+| P08_IFC_Schependomlaan | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 96.1 % | 100.0 % | not yet measured | not yet measured | 27.63 s | ground-truth template not filled in yet |
 
-Totals for this class (4 models): deviation not yet measured; completeness self-declared: 90.5 % (mean over 4 models); traceability 100.0 % (lowest of 4 models); processing time 6.22 s median, 35.27 s slowest (4 models).
+Totals for this class (4 models): deviation not yet measured; completeness self-declared: 90.5 % (mean over 4 models); traceability 100.0 % (lowest of 4 models); processing time 6.19 s median, 27.63 s slowest (4 models).
+
+## Class P: public models, held-out
+
+Held-out models (P09, P10) are extracted only by `lynxtrace benchmark run --final`, after a human has set the git tag `definitions-frozen`; every run is logged in `results/HELDOUT_LOG.md`.
+
+No held-out model has been extracted. Every KPI for this class: not yet measured.
 
 ## Definition notes from the measuring architects
 

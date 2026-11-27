@@ -10,6 +10,7 @@ Lynxcraft d.o.o. built this proof of concept for the AMALTEA open call, Challeng
 - Not an AI tool. There are no AI or network calls at run time; the same file always gives the same result.
 - It does not edit or write IFC files, does not extract curtain-wall panel detail, and does not map to any third-party design tool.
 - **Open façade, opening dimensions, floor heights**: the call's terms. Here the open façade is read as the façade planes (their length and height) and the building's overall length and width; this reading is to be confirmed with the AMALTEA mentor (QUESTIONS.md Q40).
+- P05 to P08 are **development models**: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed. Two held-out public models (P09, P10) are kept for a final run after the definitions are frozen (`benchmark/public_heldout/`).
 - **Not yet validated on real models.** The synthetic results below show that the code matches its own definitions. They are not evidence of accuracy on real models. Accuracy on real models will only be reported once architects have measured ground truth blind (see `docs/ground-truth-protocol.md`).
 
 ## Results
@@ -22,14 +23,16 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 
 ### KPI overview
 
-| KPI | Class S: synthetic | Class A: authored | Class P: public |
-|---|---|---|---|
-| Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) |
-| Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 1.12 s median, 1.63 s slowest (30 models) | not yet measured | 6.22 s median, 35.27 s slowest (4 models) |
-| Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
-| Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable |
+| KPI | Class S: synthetic | Class A: authored | Class P: public, development models | Class P: public, held-out models |
+|---|---|---|---|---|
+| Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured | not yet measured |
+| Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) | not yet measured |
+| Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) | not yet measured |
+| Processing time | 1.13 s median, 2.15 s slowest (30 models) | not yet measured | 6.19 s median, 27.63 s slowest (4 models) | not yet measured |
+| Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable | not applicable |
+| Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable | not applicable |
+
+P05 to P08 are development models: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed.
 
 
 Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: [results/FAILURES.md](results/FAILURES.md).

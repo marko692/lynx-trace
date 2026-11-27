@@ -256,3 +256,15 @@ Choice: per storey in scope, `facade.total_length` is checked against the sum of
 
 **Q66. The architect pack.** (open)
 Choice: `benchmark pack --out DIR` copies the IFC files of the authored, public and held-out classes, the templates whose metadata names nobody in `measured_by`, the protocol, the authoring brief and the definitions, writes a README and `SHA256SUMS.txt`, and refuses to write into a folder that is not empty or to include any `.html`, `.3dm`, `.py` or result `.json` file.
+
+**Q67. How held-out models are reported.** (open)
+Choice: held-out models are their own column and section in RESULTS.md ("Class P: public, held-out models"), beside the development models P05 to P08, and are never merged with them. Their results go to `results/public_heldout/`; their ground truth to `benchmark/ground_truth/public_heldout/`, with the same default scope as the other public models.
+
+**Q68. What counts as a dirty working tree for `--final`.** (open)
+Choice: any output of `git status --porcelain`, that is, modified, staged or untracked files that are not ignored. The tag is checked with `git rev-parse --verify refs/tags/definitions-frozen^{commit}`. The log records the date (UTC), the commit, the tag's commit, each held-out file's SHA-256 and "first" or "repeat" (a hash already in the log is a repeat).
+
+**Q69. Describing and fetching held-out candidates without opening them.** (open)
+Choice: candidate facts come only from listings and READMEs; file sizes from the GitHub file page, not from the file. `fetch_public_models.py --heldout` downloads the chosen files and records size and SHA-256 only, with no header check (the public-model fetch checks the IFC header; the held-out fetch does not). Searching the Open IFC Model Repository, the buildingSMART IFC examples or Trimble Connect needs a question first (R11).
+
+**Q70. Held-out timings across runs.** (open)
+Choice: a run without `--final` keeps the held-out models' timings from the last `--final` run in `results/timings.json`, so the processing-time KPI of that class is not lost.

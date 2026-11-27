@@ -144,10 +144,45 @@ def write_sources(fetched: dict) -> None:
     (OUT / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+# Held-out models P09 and P10 (addendum 2, B7). Empty until a human picks two candidates in
+# benchmark/public_heldout/CANDIDATES.md; each entry then gets id, file, title, url and licence.
+HELDOUT = []
+HELDOUT_DIR = ROOT / "benchmark" / "public_heldout"
+
+
+def fetch_heldout() -> int:
+    """Download the chosen held-out models and record size and SHA-256 only. The files are not opened:
+    no header check, no parsing (B7)."""
+    if not HELDOUT:
+        print("no held-out model has been chosen yet: see benchmark/public_heldout/CANDIDATES.md", file=sys.stderr)
+        return 1
+    HELDOUT_DIR.mkdir(parents=True, exist_ok=True)
+    lines = ["# Held-out models: sources and hashes", "", "Fetched by `tools/fetch_public_models.py --heldout`; "
+             "not opened, extracted or viewed.", "",
+             "| ID | Model | File | Bytes | SHA-256 | Downloaded | Licence | Address |",
+             "|---|---|---|---|---|---|---|---|"]
+    for m in HELDOUT:
+        dest = HELDOUT_DIR / m["file"]
+        if not dest.exists():
+            req = urllib.request.Request(m["url"], headers={"User-Agent": USER_AGENT})
+            with tempfile.TemporaryDirectory() as tmp:
+                part = Path(tmp) / "download.part"
+                with urllib.request.urlopen(req, timeout=300) as resp, open(part, "wb") as fh:
+                    shutil.copyfileobj(resp, fh)
+                shutil.move(str(part), dest)
+        lines.append(f"| {m['id']} | {m['title']} | `{m['file']}` | {dest.stat().st_size} | `{sha256(dest)}` | "
+                     f"{dt.date.today().isoformat()} | {m['licence']} | {m['url']} |")
+    (HELDOUT_DIR / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--sources", action="store_true", help="only rewrite SOURCES.md from the files present")
+    ap.add_argument("--heldout", action="store_true", help="fetch the chosen held-out models (hashes only)")
     args = ap.parse_args(argv)
+    if args.heldout:
+        return fetch_heldout()
     OUT.mkdir(parents=True, exist_ok=True)
     today = dt.date.today().isoformat()
     previous = {}
