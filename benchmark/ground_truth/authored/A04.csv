@@ -21,12 +21,8 @@ facade.segment,1,,,,,,m,"TEMPLATE: one row per facade segment: x1,y1 start and x
 facade.azimuth,1,,,,,,deg,"TEMPLATE: same x1..y2 as the segment row; outward direction, clockwise from true north"
 facade.height,1,,,,,,m,TEMPLATE: same x1..y2 as the segment row; the storey's floor-to-floor
 facade.opening_height,1,,,,,,m,TEMPLATE: same x1..y2 as the segment row; clear height from slab top to the underside above
-facade.total_length,1,,,,,,m,TEMPLATE: one row per storey: sum of its facade segment lengths
-facade.total_opening_area,1,,,,,,m2,TEMPLATE: one row per storey: sum of length x clear height
 facade.plane,,,,,,,m,"TEMPLATE: one row per facade plane: x1,y1 first and x2,y2 last point in plan; value = plane height"
 facade.plane.length,,,,,,,m,TEMPLATE: same x1..y2 as the plane row: length covered by facade segments
-building.open_facade.total_length,,,,,,,m,TEMPLATE: sum of the lengths of all facade planes
-building.open_facade.total_area,,,,,,,m2,TEMPLATE: sum over all facade segments of length x floor-to-floor
 facade.existing_opening,1,,,,,,m,"TEMPLATE: one row per window or door in an external wall: x1,y1 = centre in plan; value = width"
 facade.existing_opening.sill,1,,,,,,m,"TEMPLATE: same x1,y1: sill height above the storey's slab top"
 facade.existing_opening.height,1,,,,,,m,"TEMPLATE: same x1,y1: height of the window or door"

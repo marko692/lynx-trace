@@ -172,3 +172,74 @@ def update_results_block(doc_path: Path, results_md: Path) -> bool:
     tail = rest.split(END, 1)[1]
     doc_path.write_text(head + block + tail, encoding="utf-8", newline="\n")
     return True
+
+
+PACK_CLASSES = ("authored", "public", "public_heldout")
+PACK_DOCS = ("ground-truth-protocol.md", "authoring-brief.md", "definitions.md")
+PACK_FORBIDDEN_SUFFIXES = (".html", ".3dm", ".py", ".pyc")
+
+
+def pack(root: Path, out: Path) -> int:
+    """`lynxtrace benchmark pack --out DIR` (addendum 2, B6): the folder the measuring architects receive.
+
+    It holds the IFC files to be measured, the empty ground-truth templates with their metadata files,
+    the protocol, the authoring brief, the definitions and a list of SHA-256 hashes. It holds no
+    result, report, .3dm file or extractor code."""
+    import hashlib
+    import shutil
+
+    root, out = Path(root).resolve(), Path(out).resolve()
+    if out.exists() and any(out.iterdir()):
+        print(f"{out} exists and is not empty; choose a new folder", file=sys.stderr)
+        return 1
+    out.mkdir(parents=True, exist_ok=True)
+    copied = []
+    for cls in PACK_CLASSES:
+        for ifc in sorted((root / "benchmark" / cls).glob("*.ifc")) if (root / "benchmark" / cls).exists() else []:
+            dest = out / "models" / cls / ifc.name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ifc, dest)
+            copied.append(dest)
+        gt = root / "benchmark" / "ground_truth" / cls
+        for csv_path in sorted(gt.glob("*.csv")) if gt.exists() else []:
+            if csv_path.name.endswith(".second.csv"):
+                continue
+            meta_path = csv_path.with_suffix(".meta.json")
+            meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+            if meta.get("measured_by"):
+                continue  # already measured: not an empty template
+            for src in (csv_path, meta_path):
+                if src.exists():
+                    dest = out / "ground_truth" / cls / src.name
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dest)
+                    copied.append(dest)
+    for name in PACK_DOCS:
+        dest = out / "docs" / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / "docs" / name, dest)
+        copied.append(dest)
+    readme = out / "README.txt"
+    readme.write_text(
+        "LYNX TRACE ground-truth pack\n\n"
+        "This folder holds the IFC models to be measured, the empty ground-truth templates, the protocol, the\n"
+        "authoring brief and the definitions. It holds no LYNX TRACE result, report, .3dm file or code.\n"
+        "Read docs/ground-truth-protocol.md first. Declare the scope in each metadata file before measuring.\n"
+        "Do not look at any LYNX TRACE output until you have handed in your measurements.\n"
+        "SHA256SUMS.txt lists the SHA-256 hash of every file in this folder.\n", encoding="utf-8", newline="\n")
+    copied.append(readme)
+    bad = [p for p in out.rglob("*") if p.is_file() and (p.suffix in PACK_FORBIDDEN_SUFFIXES or
+           (p.suffix == ".json" and not p.name.endswith(".meta.json")))]
+    if bad:
+        print(f"refusing: the pack would contain extractor output or code: {bad}", file=sys.stderr)
+        shutil.rmtree(out)
+        return 1
+    lines = []
+    for p in sorted(out.rglob("*")):
+        if p.is_file():
+            lines.append(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}")
+    (out / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    n_ifc = sum(1 for p in copied if p.suffix == ".ifc")
+    n_tpl = sum(1 for p in copied if p.suffix == ".csv")
+    print(f"wrote {out}: {n_ifc} IFC file(s), {n_tpl} empty template(s), {len(PACK_DOCS)} documents")
+    return 0

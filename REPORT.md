@@ -37,7 +37,7 @@ The block below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
 | Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) |
 | Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 1.20 s median, 1.68 s slowest (30 models) | not yet measured | 6.57 s median, 39.18 s slowest (4 models) |
+| Processing time | 1.12 s median, 1.63 s slowest (30 models) | not yet measured | 6.22 s median, 35.27 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable |
 
@@ -136,7 +136,7 @@ Each item is described in full in `QUESTIONS.md`, with the conservative choice t
 ## 5. What a human still has to do
 
 1. **Authored models**: architects model A01 to A04 in real authoring tools and export them to `benchmark/authored/`, with A02 exported from two different tools (naming in `benchmark/authored/README.md`).
-2. **Blind ground truth**: architects fill in `benchmark/ground_truth/authored/A01.csv` to `A04.csv` and `public/P05.csv` to `P08.csv`, following `docs/ground-truth-protocol.md`, without seeing any LYNX TRACE output first. The public-model results are already in `results/public/`, so whoever measures P05 to P08 must not open that folder before finishing. Only then do classes A and P get deviation and completeness figures.
+2. **Blind ground truth**: give the measuring architects the folder written by `lynxtrace benchmark pack --out DIR` (IFC files, empty templates, protocol, authoring brief, definitions, hashes; no result, report, `.3dm` or code) and nothing else until they hand in. Each architect first declares the scope in the metadata file (addendum 2, B5). The architects fill in `benchmark/ground_truth/authored/A01.csv` to `A04.csv` and `public/P05.csv` to `P08.csv`, following `docs/ground-truth-protocol.md`, without seeing any LYNX TRACE output first. The public-model results are already in `results/public/`, so whoever measures P05 to P08 must not open that folder before finishing. Only then do classes A and P get deviation and completeness figures.
 3. **Rhino test**: run the checklist in `docs/grasshopper.md` in Rhino 8 and record the result.
 4. **Usability test**: run `docs/usability-test.md` with at least one architect who does not program.
 5. **Decide the open questions** in section 4 (or confirm the choices), in particular Q39 (tiny holes) raised by the public models, and confirm the IFC2X3 base-quantity names (Q13).

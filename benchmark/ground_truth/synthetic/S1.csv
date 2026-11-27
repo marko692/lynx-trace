@@ -58,8 +58,6 @@ facade.existing_opening,1,11.875000,3.500000,,,1.000000,m,IfcDoor; value = width
 facade.existing_opening.position,1,11.875000,3.500000,,,3.500000,m,"centre, along the segment from its start"
 facade.existing_opening.sill,1,11.875000,3.500000,,,0.000000,m,above this storey's slab top
 facade.existing_opening.height,1,11.875000,3.500000,,,2.200000,m,
-facade.total_length,1,,,,,40.000000,m,
-facade.total_opening_area,1,,,,,120.000000,m2,
 facade.plane,,0.000000,0.000000,12.000000,0.000000,3.300000,m,value = plane height; x1..y2 = plan extent
 facade.plane.length,,0.000000,0.000000,12.000000,0.000000,12.000000,m,
 facade.plane,,12.000000,0.000000,12.000000,8.000000,3.300000,m,value = plane height; x1..y2 = plan extent
@@ -68,5 +66,3 @@ facade.plane,,12.000000,8.000000,0.000000,8.000000,3.300000,m,value = plane heig
 facade.plane.length,,12.000000,8.000000,0.000000,8.000000,12.000000,m,
 facade.plane,,0.000000,8.000000,0.000000,0.000000,3.300000,m,value = plane height; x1..y2 = plan extent
 facade.plane.length,,0.000000,8.000000,0.000000,0.000000,8.000000,m,
-building.open_facade.total_length,,,,,,40.000000,m,
-building.open_facade.total_area,,,,,,132.000000,m2,

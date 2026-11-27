@@ -27,7 +27,7 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
 | Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) |
 | Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 1.20 s median, 1.68 s slowest (30 models) | not yet measured | 6.57 s median, 39.18 s slowest (4 models) |
+| Processing time | 1.12 s median, 1.63 s slowest (30 models) | not yet measured | 6.22 s median, 35.27 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
 | Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable |
 
@@ -55,6 +55,7 @@ lynxtrace validate result.json
 lynxtrace compare a.json b.json [--out diff.md]
 lynxtrace evaluate --results results/ --ground-truth benchmark/ground_truth/ --out results/RESULTS.md
 lynxtrace benchmark run [--runs 3]
+lynxtrace benchmark pack --out DIR          (the folder the measuring architects receive: no extractor output)
 ```
 
 - `--deterministic` leaves out the timestamp and timings, so repeated runs on one machine give byte-identical files.

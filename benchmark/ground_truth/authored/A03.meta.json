@@ -8,5 +8,14 @@
   "date": "",
   "tool": "",
   "blind": "confirm: the extractor output was not seen before measuring (yes/no)",
+  "scope": {
+    "building": true,
+    "storeys": true,
+    "columns": true,
+    "facade_segments": "all",
+    "facade_planes": "all",
+    "existing_openings": "all"
+  },
+  "scope_fixed_on": "",
   "notes": ""
 }

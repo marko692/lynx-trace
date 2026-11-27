@@ -5,6 +5,7 @@
     lynxtrace compare a.json b.json
     lynxtrace evaluate --results results/ --ground-truth benchmark/ground_truth/ --out results/RESULTS.md
     lynxtrace benchmark run
+    lynxtrace benchmark pack --out DIR
 
 Exit codes: 0 success, 1 usage error, 2 unreadable or not an IFC file, 3 unsupported schema,
 4 `compare --tolerance` found differences.
@@ -66,6 +67,9 @@ def build_parser():
     br = bsub.add_parser("run")
     br.add_argument("--root", type=Path, default=Path.cwd(), help="repository root (default: current folder)")
     br.add_argument("--runs", type=int, default=3, help="timed runs per model for the processing-time median")
+    bp = bsub.add_parser("pack", help="write the folder the measuring architects receive (no extractor output)")
+    bp.add_argument("--out", type=Path, required=True)
+    bp.add_argument("--root", type=Path, default=Path.cwd(), help="repository root (default: current folder)")
     return p
 
 
@@ -138,6 +142,9 @@ def cmd_evaluate(a) -> int:
 
 
 def cmd_benchmark(a) -> int:
+    if a.action == "pack":
+        from .benchmark import pack
+        return pack(a.root, a.out)
     from .benchmark import run
     return run(a.root, runs=a.runs)
 

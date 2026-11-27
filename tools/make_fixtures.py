@@ -34,6 +34,7 @@ import ifcopenshell.guid
 GENERATOR = "LYNX TRACE fixture generator"
 GEN_VERSION = "0.1"
 GEN_DATE = "2026-11-26"
+SCOPE_DATE = "2026-11-27"  # addendum 2, B5: every metadata file declares its scope
 TIMESTAMP = "2026-01-01T00:00:00"
 CREATION_EPOCH = 1767225600  # 2026-01-01T00:00:00Z
 NAMESPACE = uuid.UUID("5b0c3f8e-2a51-4c1e-9a4e-6c7d1f0a9b11")
@@ -1007,7 +1008,6 @@ class GT:
             self.add("slab.holes.area", hole_area, "m2", idx)
             supports = wall_footprints(st)
             n = len(outline)
-            seg_len_sum, open_area_sum = 0.0, 0.0
             for i in range(n):
                 p, q = outline[i], outline[(i + 1) % n]
                 P1, P2 = self.P(p), self.P(q)
@@ -1023,14 +1023,11 @@ class GT:
                 ch = clear_height(b, st, p, q)
                 self.add("facade.opening_height", ch, "m", idx, P1, P2,
                          note="clear height: underside of the slab or roof above minus this storey's slab top")
-                seg_len_sum += L
-                open_area_sum += L * ch
                 self.planes_in.append((P1, P2, st.elevation, f2f, L))
             for w in st.walls:
                 for op in w.openings:
                     self.add_existing_opening(op, idx, st)
-            self.add("facade.total_length", seg_len_sum, "m", idx)
-            self.add("facade.total_opening_area", open_area_sum, "m2", idx)
+            # totals are not ground-truth rows; the evaluator derives them from these rows (addendum 2, B5)
             for c in st.columns:
                 self.add_column(c, idx, sts)
 
@@ -1060,7 +1057,6 @@ class GT:
                     break
             else:
                 groups.append({"d": d, "p0": P1, "m": [(P1, P2, lvl, f2f, L)]})
-        tot_len = tot_area = 0.0
         for g in groups:
             d, p0 = g["d"], g["p0"]
 
@@ -1081,10 +1077,7 @@ class GT:
             height = max(lv + f for _, _, lv, f, _ in g["m"]) - min(lv for _, _, lv, _, _ in g["m"])
             self.add("facade.plane", height, "m", "", s0, s1, note="value = plane height; x1..y2 = plan extent")
             self.add("facade.plane.length", length, "m", "", s0, s1)
-            tot_len += length
-            tot_area += sum(L * f for _, _, _, f, L in g["m"])
-        self.add("building.open_facade.total_length", tot_len, "m")
-        self.add("building.open_facade.total_area", tot_area, "m2")
+        # building.open_facade totals are derived by the evaluator from the plane and segment rows (B5)
 
     def add_column(self, c, idx, sts):
         h = c.top - c.base
@@ -1262,6 +1255,9 @@ def write_all(out_root: Path, only=None):
             "ifc_file": f"benchmark/synthetic/{b.id}.ifc", "sha256": sha,
             "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
             "date": GEN_DATE, "tool": f"{GENERATOR} {GEN_VERSION}",
+            "scope": {"building": True, "storeys": True, "columns": True, "facade_segments": "all",
+                      "facade_planes": "all", "existing_openings": "all"},
+            "scope_fixed_on": SCOPE_DATE,
             "description": b.description,
             "parameters": strip_private(asdict(b)),
         }

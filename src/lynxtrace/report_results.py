@@ -14,6 +14,7 @@ from pathlib import Path
 import ifcopenshell
 
 from . import evaluate as E
+from .scope import Scope
 
 TOP_SENTENCE = ("Synthetic results show that the code matches its own definitions. They are not evidence of "
                 "accuracy on real models.")
@@ -77,10 +78,15 @@ def collect(results: Path, gt_dir: Path, bench_dir: Path) -> dict:
                     f = ifcopenshell.open(str(ifc_path))
                 except Exception:
                     f = None
-            me = E.evaluate_model(mid, cls, doc, rows or None, f)
-            me.note = "" if gtp else "no ground-truth file"
-            if gtp and not rows:
-                me.note = "ground-truth template not filled in yet"
+            meta = _meta(gt_dir, gtp.stem, cls) if gtp else {}
+            scope = Scope.from_meta(meta)
+            me = E.evaluate_model(mid, cls, doc, rows or None, f, scope)
+            if not me.note:
+                me.note = "" if gtp else "no ground-truth file"
+                if gtp and not rows:
+                    me.note = "ground-truth template not filled in yet"
+                if gtp and rows and scope is None:
+                    me.note = "no scope declared in the metadata; scope inferred from the rows"
             out[cls].append((me, doc))
     return out
 
@@ -165,9 +171,9 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
             else:
                 md += ["No synthetic results.", ""]
         else:
-            md += ["| Model | Checks passed | Completeness | Traceability | Length and position deviation "
+            md += ["| Model | Scope | Checks passed | Completeness | Traceability | Length and position deviation "
                    "(median / p95 / max) | Angle deviation (median / p95 / max) | Processing time (median of runs) "
-                   "| Note |", "|---|---|---|---|---|---|---|---|"]
+                   "| Note |", "|---|---|---|---|---|---|---|---|---|"]
             for me, doc in items:
                 if me.has_ground_truth:
                     npass = sum(c.passed for c in me.checks)
@@ -180,8 +186,11 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
                     comp = f"self-declared {_pct(me.completeness)}"
                 t = tmodels.get(me.id)
                 tm = f"{t['median']:.2f} s" if t else NYM
-                md.append(f"| {me.id} | {checks} | {comp} | {_pct(me.traceability)} | {dev_mm} | {dev_deg} | {tm} | "
-                          f"{me.note} |")
+                scope_txt = me.scope.describe() if me.scope is not None else "not declared"
+                rej = len(me.unmatched.get("rejected", [])) if me.unmatched else 0
+                note = me.note + (f"; {rej} row(s) outside the scope were not evaluated" if rej else "")
+                md.append(f"| {me.id} | {scope_txt} | {checks} | {comp} | {_pct(me.traceability)} | {dev_mm} | {dev_deg} "
+                          f"| {tm} | {note} |")
                 csv_rows += [
                     {"class": cls, "model": me.id, "kpi": "checks passed", "value": checks},
                     {"class": cls, "model": me.id, "kpi": "completeness", "value": comp},
@@ -222,6 +231,24 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
         for k, v in sorted(extract_failures.items()):
             md.append(f"| {k} | {v['code']} | {v['message']} |")
         md.append("")
+    notes = [(me.id, r) for cls in E.CLASSES for me, _ in data[cls] for r in (me.unmatched or {}).get("practice", [])]
+    md += ["## Definition notes from the measuring architects", ""]
+    if notes:
+        md += ["Notes starting with `PRACTICE:` mark places where the defined value is not the value the architect "
+               "would hand to a façade designer. They are not failures.", "",
+               "| Model | Parameter | Storey | Where | Note |", "|---|---|---|---|---|"]
+        for mid, r in notes:
+            where = ", ".join(r[k] for k in ("x1", "y1", "x2", "y2") if r.get(k))
+            md.append(f"| {mid} | {r['parameter']} | {r.get('storey', '')} | {where} | {r['note']} |")
+    else:
+        md += ["None yet: no architect has measured a model."]
+    md.append("")
+    nev = [(me.id, t) for cls in E.CLASSES for me, _ in data[cls] if me.scope is not None
+           for t in (me.unmatched or {}).get("not_evaluated", [])]
+    if nev:
+        md += ["## Totals not evaluated", "", "Totals are derived from the measured rows only where the declared scope "
+               "covers every segment involved.", ""]
+        md += [f"- {mid}: {t}" for mid, t in nev] + [""]
     n_fail = sum(1 for cls in E.CLASSES for me, _ in data[cls] for c in me.checks if not c.passed)
     md += ["## Failures", "", f"{n_fail} failing checks in total. Every one is listed with its cause in "
            "[FAILURES.md](FAILURES.md).", ""]
@@ -246,6 +273,15 @@ def _write_failures(path: Path, data: dict, extract_failures: dict) -> None:
         lines += ["## Extraction failures", ""]
         for k, v in sorted(extract_failures.items()):
             lines.append(f"- **{k}**: exit code {v['code']}: {v['message']}")
+        lines.append("")
+    rejected = [(me.id, r) for cls in E.CLASSES for me, _ in data[cls] for r in (me.unmatched or {}).get("rejected", [])]
+    if rejected:
+        any_fail = True
+        lines += ["## Rows outside the declared scope (not evaluated)", "", "| Model | Parameter | Storey | Where |",
+                  "|---|---|---|---|"]
+        for mid, r in rejected:
+            lines.append(f"| {mid} | {r['parameter']} | {r.get('storey', '')} | "
+                         f"{', '.join(r[k] for k in ('x1', 'y1', 'x2', 'y2') if r.get(k))} |")
         lines.append("")
     for cls in E.CLASSES:
         rows = []

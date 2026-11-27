@@ -8,6 +8,15 @@
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",
+  "scope": {
+    "building": true,
+    "storeys": true,
+    "columns": true,
+    "facade_segments": "all",
+    "facade_planes": "all",
+    "existing_openings": "all"
+  },
+  "scope_fixed_on": "2026-11-27",
   "description": "Six storeys, quadrilateral plan with fa\u00e7ade planes at 12 and 25 degrees to the orthogonal grid, external walls on two fa\u00e7ades, a curtain wall with its own body, a curtain wall made of plates and mullions, columns, one inclined column. Variant: storey Elevation attribute empty (placement Z still set).",
   "parameters": {
     "id": "S4_noelev",

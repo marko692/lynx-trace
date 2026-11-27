@@ -8,5 +8,25 @@
   "date": "",
   "tool": "",
   "blind": "confirm: the extractor output was not seen before measuring (yes/no)",
+  "scope": {
+    "building": true,
+    "storeys": true,
+    "columns": true,
+    "facade_segments": [
+      "<index of the ground storey, the one with the main entrance>",
+      "<index of the highest storey that has a floor slab>"
+    ],
+    "facade_planes": "containing measured segments",
+    "existing_openings": {
+      "storey": "<the lower of the two storeys above>",
+      "facade": [
+        "<x1>",
+        "<y1>",
+        "<x2>",
+        "<y2>"
+      ]
+    }
+  },
+  "scope_fixed_on": "",
   "notes": ""
 }

@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .orientation import north_angle
+from .scope import Scope
 
 CLASSES = ("synthetic", "authored", "public")
 CLASS_LETTER = {"synthetic": "S", "authored": "A", "public": "P"}
@@ -45,6 +46,8 @@ KIND = {  # parameter -> kind of comparison
     "facade.existing_opening": "length", "facade.existing_opening.position": "length",
     "facade.existing_opening.sill": "length", "facade.existing_opening.height": "length",
     "building.open_facade.total_length": "length", "building.open_facade.total_area": "area",
+    "facade.total_length (derived)": "length", "facade.total_opening_area (derived)": "area",
+    "building.open_facade.total_length (derived)": "length", "building.open_facade.total_area (derived)": "area",
     "column": "position", "column.base_z": "length", "column.top_z": "length",
     "column.section.0": "length", "column.section.1": "length", "column.shape": "text",
     "column.spans_storeys": "count", "column.inclined.bottom": "point", "column.inclined.top": "point",
@@ -223,8 +226,17 @@ def _match(gt_items, res_items, key_gt, key_res):
     return out
 
 
-def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[list[Check], dict]:
-    """Compare one result document with its ground-truth rows. Returns (checks, unmatched counts)."""
+def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0, scope: Scope | None = None) -> tuple[list[Check], dict]:
+    """Compare one result document with its ground-truth rows. Returns (checks, info).
+
+    With a declared scope (addendum 2, B5) rows outside it are rejected and not evaluated, unmatched
+    extractor items count only inside it, and totals are derived from the human's own rows where the
+    scope covers every segment involved. Without one (scope None) the scope is inferred from the rows,
+    as in v0.1."""
+    rejected = []
+    if scope is not None:
+        rejected = [r for r in rows if not scope.row_in(r)]
+        rows = [r for r in rows if scope.row_in(r)]
     checks: list[Check] = []
     seg_rows: dict[str, dict[tuple, list]] = {}
     col_rows: dict[str, dict[tuple, list]] = {}
@@ -252,8 +264,12 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
         checks.append(_check_scalar(doc, r, tolerance_scale))
 
     unmatched = {"gt_segments": 0, "result_segments": 0, "gt_columns": 0, "result_columns": 0, "gt_planes": 0,
-                 "result_planes": 0}
-    if plane_rows:
+                 "result_planes": 0, "rejected": rejected, "not_evaluated": [],
+                 "practice": [r for r in rows if (r.get("note") or "").strip().upper().startswith("PRACTICE:")]}
+    strict = scope is not None
+    seg_storey_set = {str(st.get("index")) for st in doc.get("storeys", [])
+                      if (scope.segment_storey(str(st.get("index"))) if strict else str(st.get("index")) in seg_rows)}
+    if plane_rows or (strict and scope.planes != "none"):
         planes = doc.get("building", {}).get("facade_planes", [])
         gpl = list(plane_rows.items())
         mid = lambda e: ((e["start"][0] + e["end"][0]) / 2, (e["start"][1] + e["end"][1]) / 2)
@@ -265,6 +281,8 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
                 checks.append(_check_plane(r, key, pl, tolerance_scale))
         unmatched["gt_planes"] = len(gpl) - len(m)
         extra = [pl for j, pl in enumerate(planes) if j not in set(m.values())]
+        if strict and scope.planes == "containing":
+            extra = [pl for pl in extra if any(str(r["storey_index"]) in seg_storey_set for r in pl["segments"])]
         unmatched["result_planes"] = len(extra)
         for pl in extra:
             e = pl["extent"]
@@ -287,9 +305,14 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
                     continue
                 act = o["area"] if r["parameter"] == "slab.outline_other" else o["relation"]
                 checks.append(_judge(r["parameter"], sk, k, KIND[r["parameter"]], _expected(r), act, tolerance_scale))
-    for sk, groups in sorted(eo_rows.items()):
+    eo_keys = sorted(set(eo_rows) | ({str(st.get("index")) for st in doc.get("storeys", [])}
+                                     if strict and scope.openings != "none" else set()))
+    for sk in eo_keys:
+        groups = eo_rows.get(sk, {})
         st = _storey(doc, sk)
         eos = [o for s in (st.get("facade_segments", []) if st else []) for o in s.get("existing_openings", [])]
+        if strict:
+            eos = [o for o in eos if scope.opening_in(sk, o["center"][0], o["center"][1])]
         gl = list(groups.items())
         m = _match(gl, eos, lambda g: g[0], lambda o: tuple(o["center"]))
         for i, (key, grs) in enumerate(gl):
@@ -316,8 +339,9 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
                     checks.append(_check_segment(r, key, seg, tolerance_scale))
             unmatched["gt_segments"] += len(gsegs) - len(m)
             extra = [s for j, s in enumerate(segs) if j not in set(m.values())]
-            unmatched["result_segments"] += len(extra) if gsegs else 0
-            if gsegs:
+            count_extra = (sk in seg_storey_set) if strict else bool(gsegs)
+            unmatched["result_segments"] += len(extra) if count_extra else 0
+            if count_extra:
                 for s in extra:
                     checks.append(Check("facade.segment", sk, _seg_key(s), None, s["length"], None, "", False,
                                         "segment in the result has no ground-truth segment within 0.5 m"))
@@ -331,13 +355,61 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
                     checks.append(_check_column(r, key, col, tolerance_scale))
             unmatched["gt_columns"] += len(gcols) - len(m)
             extra = [c for j, c in enumerate(cols) if j not in set(m.values())]
-            if gcols or col_rows:
+            if (scope.columns if strict else (gcols or col_rows)):
                 unmatched["result_columns"] += len(extra)
                 for c in extra:
                     checks.append(Check("column", sk, f"({c['position'][0]:.3f}, {c['position'][1]:.3f})", None,
                                         c["position"], None, "", False,
                                         "column in the result has no ground-truth column within 0.5 m"))
+    _derived_totals(doc, seg_rows, plane_rows, scope, checks, unmatched, tolerance_scale)
     return checks, unmatched
+
+
+def _derived_totals(doc, seg_rows, plane_rows, scope, checks, info, ts):
+    """Totals summed from the human's own rows, where the scope covers every segment involved (B5, Q65)."""
+    def val(grs, name):
+        for r in grs:
+            if r["parameter"] == name and r["value"] not in ("", "null"):
+                return _f(r["value"])
+        return None
+
+    for sk, groups in sorted(seg_rows.items()):
+        st = _storey(doc, sk)
+        if st is None:
+            continue
+        if scope is not None and not scope.segment_storey(sk):
+            continue
+        lengths = [val(g, "facade.segment") for g in groups.values()]
+        if lengths and all(v is not None for v in lengths):
+            n = len(lengths)
+            checks.append(_judge("facade.total_length (derived)", sk, "", "length", sum(lengths),
+                                 _vo(_get(st, "facade", "total_length")), ts * n))
+            heights = [val(g, "facade.opening_height") for g in groups.values()]
+            if all(h is not None for h in heights):
+                checks.append(_judge("facade.total_opening_area (derived)", sk, "", "area",
+                                     sum(L * h for L, h in zip(lengths, heights)),
+                                     _vo(_get(st, "facade", "total_opening_area")), ts * n))
+            else:
+                info["not_evaluated"].append(f"facade.total_opening_area of storey {sk}: an opening height is missing")
+    b = doc.get("building", {})
+    if scope is None or scope.planes != "all":
+        info["not_evaluated"].append("building.open_facade.total_length: the scope does not cover every façade plane")
+    elif plane_rows:
+        lengths = [val(g, "facade.plane.length") for g in plane_rows.values()]
+        if all(v is not None for v in lengths):
+            checks.append(_judge("building.open_facade.total_length (derived)", "", "", "length", sum(lengths),
+                                 _vo(_get(b, "open_facade", "total_length")), ts * len(lengths)))
+    if scope is None or scope.segments != "all":
+        info["not_evaluated"].append("building.open_facade.total_area: the scope does not cover every façade segment")
+    elif seg_rows:
+        terms = []
+        for groups in seg_rows.values():
+            for g in groups.values():
+                L, h = val(g, "facade.segment"), val(g, "facade.height")
+                terms.append(None if L is None or h is None else L * h)
+        if all(t is not None for t in terms):
+            checks.append(_judge("building.open_facade.total_area (derived)", "", "", "area", sum(terms),
+                                 _vo(_get(b, "open_facade", "total_area")), ts * len(terms)))
 
 
 def _centroid(ring):
@@ -497,6 +569,7 @@ class ModelEval:
     deviations_mm: list = field(default_factory=list)
     deviations_deg: list = field(default_factory=list)
     note: str = ""
+    scope: object = None
 
 
 def non_null_values(doc: dict):
@@ -566,10 +639,16 @@ def percentile(values, q):
     return v[lo] + (v[hi] - v[lo]) * (k - lo)
 
 
-def evaluate_model(model_id: str, cls: str, doc: dict, rows: list[dict] | None, ifc_file=None) -> ModelEval:
+def evaluate_model(model_id: str, cls: str, doc: dict, rows: list[dict] | None, ifc_file=None,
+                   scope: Scope | None = None) -> ModelEval:
     me = ModelEval(model_id, cls, bool(rows))
+    me.scope = scope
+    if rows and scope is not None and not scope.fixed:
+        me.has_ground_truth = False
+        me.note = scope.problem
+        rows = None
     if rows:
-        me.checks, me.unmatched = compare(doc, rows)
+        me.checks, me.unmatched = compare(doc, rows, scope=scope)
         me.completeness, _, _ = ground_truth_completeness(me.checks)
         me.completeness_kind = "ground truth"
         for c in me.checks:

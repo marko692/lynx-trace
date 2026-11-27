@@ -8,6 +8,15 @@
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",
+  "scope": {
+    "building": true,
+    "storeys": true,
+    "columns": true,
+    "facade_segments": "all",
+    "facade_planes": "all",
+    "existing_openings": "all"
+  },
+  "scope_fixed_on": "2026-11-27",
   "description": "Four storeys, rectangle 24.0 by 12.0 m, floor to floor 3.3 m, column grid at 6.0 m, curtain walls on the long facades, solid external walls on the short facades, map conversion, quantity sets. Variant: written as IFC2X3 (no quantity sets: their IFC2X3 names are not verified, see Q13).",
   "parameters": {
     "id": "S2_ifc2x3",

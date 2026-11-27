@@ -6,6 +6,17 @@ This protocol tells you how to measure the reference values ("ground truth") for
 
 **Do not look at any LYNX TRACE output for a model before you have finished measuring it.** That means no result JSON, no RESULTS.md, no `.3dm` export and no Grasshopper preview of that model. If you saw any of them, say so in the metadata file (`"blind": "no"`); the values are then reported as not blind.
 
+## What you receive
+
+You receive one folder, made by `lynxtrace benchmark pack`: the IFC files, the empty templates with their metadata files, this protocol, the authoring brief, the definitions and a list of SHA-256 hashes. It holds no LYNX TRACE result, report, `.3dm` file or code. You receive nothing else until you hand in.
+
+## Declare the scope first
+
+Before you measure, fill in `scope` and `scope_fixed_on` (today's date) in the metadata file, and do not change them afterwards. The evaluator only reads rows inside the scope; rows outside it are listed and not evaluated.
+
+- **Authored models (A01 to A04):** everything. The template already says so.
+- **Public and held-out models:** all building and storey values, all columns, the façade segments and opening heights of **two storeys** (the ground storey, which is the one with the main entrance, and the highest storey that has a floor slab), the façade planes that contain those segments, and the existing openings on **one façade of the lower of the two storeys**. Replace the placeholders in the template: the two storey numbers under `facade_segments`, the lower storey under `existing_openings.storey`, and the start and end point of the chosen façade segment under `existing_openings.facade`. Choose them from the model in your authoring tool or viewer, not from any LYNX TRACE output.
+
 ## What you hand in
 
 For each building, two files in `benchmark/ground_truth/authored/` (or `public/`):
@@ -60,12 +71,8 @@ All lengths in metres, areas in square metres, angles in degrees.
 | `facade.azimuth` | For the same edge: the compass bearing (0 to 360, clockwise from true north) of the direction pointing **out of** the building, square to the edge. |
 | `facade.height` | For the same edge: the storey's floor-to-floor height. |
 | `facade.opening_height` | For the same edge: the clear height of the opening, from the top of this storey's floor slab to the underside of the slab or roof above it, measured about 0.25 m inside the façade. |
-| `facade.total_length` | Per storey (`storey` column, no coordinates): the sum of the storey's façade segment lengths. |
-| `facade.total_opening_area` | Per storey: the sum over its segments of length times clear height. |
 | `facade.plane` | One row per façade plane: a vertical plane that holds the façade segments of one or more storeys (same direction, in line within 10 mm). `x1,y1` and `x2,y2` = the first and last point of the plane in plan, walking anticlockwise; `value` = its height, from the lowest floor-slab top on the plane to the highest slab top plus floor-to-floor height on it. Leave `storey` empty. |
 | `facade.plane.length` | Same coordinates as the plane row: the length along the plane that is covered by façade segments (gaps not counted). |
-| `building.open_facade.total_length` | The sum of the lengths of all façade planes. |
-| `building.open_facade.total_area` | The sum over all façade segments of length times floor-to-floor height. |
 | `facade.existing_opening` | One row per window or door in an external wall: `x1,y1` = its centre in plan; `value` = its width. |
 | `facade.existing_opening.position`, `.sill`, `.height` | Same `x1,y1`: distance of its centre along the façade segment from the segment's start; sill height above this storey's floor-slab top; its height. |
 | `column` | One row per column in the storey that contains it: `x1,y1` = centre of the column's plan footprint; leave `value` empty. A column that runs through several storeys is listed once, in the storey that contains it. |
@@ -73,6 +80,12 @@ All lengths in metres, areas in square metres, angles in degrees.
 | `column.section.0`, `.section.1` | The column's cross-section: larger side, then smaller side (for a round column: the diameter twice). |
 
 The full technical definitions are in `docs/definitions.md`. If a value is genuinely unclear for your building, measure your best reading, explain it in the `note` column, and do not change the definition.
+
+Do not measure totals (total façade length, total opening area, open-façade totals). The evaluator sums your own rows where your scope covers every segment involved.
+
+## When the defined value is not the one you would use
+
+Measure the value as defined. If it is not the value you would hand to a façade designer, start the row's `note` with `PRACTICE:` and say what you would use instead and why, for example `PRACTICE: the façade line is the outer face of the wall, 0.1 m outside the slab edge`. These notes are collected in RESULTS.md under "Definition notes from the measuring architects". They are not failures, and they help decide the definitions.
 
 ## How to read values
 

@@ -12,6 +12,8 @@ import io
 import json
 from pathlib import Path
 
+from lynxtrace.scope import DEFAULT_PUBLIC, EVERYTHING
+
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ["parameter", "storey", "x1", "y1", "x2", "y2", "value", "unit", "note"]
 ROWS = [
@@ -37,12 +39,8 @@ ROWS = [
     ("facade.azimuth", "1", "deg", "same x1..y2 as the segment row; outward direction, clockwise from true north"),
     ("facade.height", "1", "m", "same x1..y2 as the segment row; the storey's floor-to-floor"),
     ("facade.opening_height", "1", "m", "same x1..y2 as the segment row; clear height from slab top to the underside above"),
-    ("facade.total_length", "1", "m", "one row per storey: sum of its facade segment lengths"),
-    ("facade.total_opening_area", "1", "m2", "one row per storey: sum of length x clear height"),
     ("facade.plane", "", "m", "one row per facade plane: x1,y1 first and x2,y2 last point in plan; value = plane height"),
     ("facade.plane.length", "", "m", "same x1..y2 as the plane row: length covered by facade segments"),
-    ("building.open_facade.total_length", "", "m", "sum of the lengths of all facade planes"),
-    ("building.open_facade.total_area", "", "m2", "sum over all facade segments of length x floor-to-floor"),
     ("facade.existing_opening", "1", "m", "one row per window or door in an external wall: x1,y1 = centre in plan; value = width"),
     ("facade.existing_opening.sill", "1", "m", "same x1,y1: sill height above the storey's slab top"),
     ("facade.existing_opening.height", "1", "m", "same x1,y1: height of the window or door"),
@@ -76,10 +74,12 @@ def main():
                 for p, st, unit, note in ROWS:
                     w.writerow([p, st, "", "", "", "", "", unit, f"TEMPLATE: {note}"])
                 csv_path.write_text(buf.getvalue(), encoding="utf-8", newline="\n")
-            if not meta_path.exists():
+            if not measured:
                 meta = {"id": mid, "class": cls, "model": desc, "ifc_file": "", "sha256": "",
                         "measured_by": "", "date": "", "tool": "",
                         "blind": "confirm: the extractor output was not seen before measuring (yes/no)",
+                        "scope": EVERYTHING if cls == "authored" else DEFAULT_PUBLIC,
+                        "scope_fixed_on": "",
                         "notes": ""}
                 meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
             print(f"template {csv_path.relative_to(ROOT)}")

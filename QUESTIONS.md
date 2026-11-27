@@ -244,3 +244,15 @@ Choice: 4 when any difference is found, so that it cannot be mistaken for a usag
 
 **Q62. The CI comparison.** (open)
 Choice: Ubuntu is the reference; Windows and macOS are compared with it for each Python version. The comparison job fails when any difference is found, and its report is kept as an artefact either way.
+
+**Q63. The scope format.** (open)
+Choice: `scope` holds `building`, `storeys` and `columns` (true or false), `facade_segments` ("all", "none" or a list of storey numbers), `facade_planes` ("all", "none" or "containing measured segments") and `existing_openings` ("all", "none" or the storey and the façade as start and end point `[x1, y1, x2, y2]`). An opening row belongs to the declared façade when its centre lies within 0.5 m of that line. A scope with placeholders, or with an empty `scope_fixed_on`, is "not fixed yet" and the model is not evaluated. Synthetic metadata declares everything, fixed on 27 November 2026.
+
+**Q64. What "rejects rows outside it" means.** (open)
+Choice: such rows are listed in FAILURES.md under "Rows outside the declared scope (not evaluated)" and counted in the model's note in RESULTS.md; they are neither checks nor failures. Planes declared as "containing measured segments" are all accepted as rows; an unmatched extractor plane counts only if one of its segments lies on a scoped storey. Without a declared scope (as in the per-group unit tests) the scope is inferred from the rows, as in v0.1.
+
+**Q65. Derived totals.** (open)
+Choice: per storey in scope, `facade.total_length` is checked against the sum of the human's segment lengths and `facade.total_opening_area` against the sum of length times opening height (only if every segment has one); the building's open-façade length needs every plane in scope, its area every storey's segments in scope (sum of length times façade height). Tolerance: the single-value tolerance times the number of rows summed. Otherwise the total is listed as "not evaluated". The generator no longer writes total rows either, so synthetic totals are checked the same way.
+
+**Q66. The architect pack.** (open)
+Choice: `benchmark pack --out DIR` copies the IFC files of the authored, public and held-out classes, the templates whose metadata names nobody in `measured_by`, the protocol, the authoring brief and the definitions, writes a README and `SHA256SUMS.txt`, and refuses to write into a folder that is not empty or to include any `.html`, `.3dm`, `.py` or result `.json` file.
