@@ -24,8 +24,8 @@ def load(json_text: str | None = None, path: str | None = None) -> dict:
             doc = json.load(fh)
     else:
         raise ValueError("give json_text or path")
-    if not isinstance(doc, dict) or doc.get("schema") != "lynxtrace/0.1":
-        raise ValueError("not a lynxtrace/0.1 result document")
+    if not isinstance(doc, dict) or doc.get("schema") not in ("lynxtrace/0.1", "lynxtrace/0.2"):
+        raise ValueError("not a lynxtrace/0.1 or 0.2 result document")
     return doc
 
 

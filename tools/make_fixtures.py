@@ -62,6 +62,30 @@ class Slab:
 
 
 @dataclass
+class PitchedSlab:
+    """A pitched roof slab: a rectangle in plan (x0..x1, ya..yb) whose underside rises or falls linearly
+    from za at y = ya to zb at y = yb (absolute Z). Thickness is measured vertically (addendum 2, B1)."""
+    x0: float
+    x1: float
+    ya: float
+    yb: float
+    za: float
+    zb: float
+    tv: float
+    ptype: str = "ROOF"
+    roof_part: bool = False  # True: written as a part of an IfcRoof
+
+    def underside(self, x, y):
+        return self.za + (y - self.ya) / (self.yb - self.ya) * (self.zb - self.za)
+
+    def plan(self):
+        return rect(self.x0, self.ya, self.x1, self.yb)
+
+    def top_max(self):
+        return max(self.za, self.zb) + self.tv
+
+
+@dataclass
 class Wall:
     footprint: list  # polygon, design plan coordinates
     base: float  # relative to storey elevation
@@ -117,6 +141,7 @@ class Storey:
     columns: list = field(default_factory=list)
     roof: object = None
     terraces: list = field(default_factory=list)  # extra IfcRoof elements (setback variant)
+    pitched: list = field(default_factory=list)  # [PitchedSlab], roof slabs contained in the storey (S5)
 
 
 @dataclass
@@ -376,6 +401,25 @@ def make_s4():
                     storeys, true_north=0.0)
 
 
+def make_s5():
+    """Two storeys; the attic holds one FLOOR slab, 0.1 m inside the storey below, and two pitched slabs
+    typed ROOF with a 0.5 m overhang (addendum 2, B9)."""
+    pitch = math.tan(math.radians(35.0))
+    tv = 0.25 / math.cos(math.radians(35.0))
+    z_wall = 3.4  # underside of the roof above the wall line y = 0 and y = 8
+    lower = Storey("Ground floor", 0.0, slabs=[Slab(rect(0, 0, 10, 8), 0.25, "BASESLAB", qto=False)],
+                   walls=pinwheel_walls(rect(0, 0, 10, 8), 0.25, 0.0, 2.8))
+    attic = Storey("Attic", 3.0, slabs=[Slab(rect(0.1, 0.1, 9.9, 7.9), 0.20, "FLOOR", qto=False)])
+    attic.pitched = [
+        PitchedSlab(-0.5, 10.5, -0.5, 4.0, z_wall - 0.5 * pitch, z_wall + 4.0 * pitch, tv),
+        PitchedSlab(-0.5, 10.5, 4.0, 8.5, z_wall + 4.0 * pitch, z_wall - 0.5 * pitch, tv),
+    ]
+    return Building("S5_roof_slabs", "S5_roof_slabs", "base",
+                    "Two storeys; the attic contains one FLOOR slab and two pitched slabs typed ROOF (35 degrees) with "
+                    "a 0.5 m overhang. Roof slabs are left out of storey slab values but set the building height and "
+                    "count as the slab above.", [lower, attic], true_north=0.0, latlon=(46.0569, 14.5058))
+
+
 def pinwheel_walls(outline, t, base, height):
     """One wall per edge, inside the slab, flush with the slab edge. At a convex corner the wall
     stops one thickness short so that the next wall can start at the corner."""
@@ -468,6 +512,13 @@ def variant(base, name):
         b.storeys[-1].roof = Roof(s4_setback_outline(w), 0.30, S4_TOP)
         b.description += (" Variant: storeys 5 and 6 set back 4 m on the west side; the strip left on storey 4 is "
                           "covered by a terrace modelled as an IfcRoof contained in storey 5.")
+    elif name == "roofparts":
+        assert base.id == "S5_roof_slabs"
+        for st in b.storeys:
+            for ps in st.pitched:
+                ps.ptype = "NOTDEFINED"
+                ps.roof_part = True
+        b.description += " Variant: the two roof slabs are untyped parts of an IfcRoof."
     elif name == "untyped":
         for st in b.storeys:
             for s in st.slabs:
@@ -488,6 +539,8 @@ def all_buildings():
     out += [variant(s2, v) for v in VARIANTS]
     out += [s3, s4]
     out += [variant(s4, v) for v in VARIANTS + ["setback"]]
+    s5 = make_s5()
+    out += [s5, variant(s5, "roofparts")]
     return out
 
 
@@ -661,6 +714,14 @@ class Writer:
                 contained.append(self.write_curtain_wall(cw, s_lp, f"{st.name} curtain wall {i + 1}"))
             for i, c in enumerate(st.columns):
                 contained.append(self.write_column(c, s_lp, st.elevation, f"{st.name} column {i + 1}"))
+            parts = []
+            for j, ps in enumerate(st.pitched):
+                el = self.write_pitched(ps, s_lp, st.elevation, f"{st.name} roof slab {j + 1}")
+                (parts if ps.roof_part else contained).append(el)
+            if parts:
+                whole = self.product("IfcRoof", "Roof", self.lp(s_lp), None, "GABLE_ROOF")
+                self.root("IfcRelAggregates", None, RelatingObject=whole, RelatedObjects=parts)
+                contained.append(whole)
             for k, rf in enumerate(([st.roof] if st.roof is not None else []) + list(st.terraces)):
                 pl = self.lp(s_lp, (0, 0, rf.top - rf.thickness - st.elevation))
                 contained.append(self.product("IfcRoof", "Roof" if k == 0 and st.roof is not None else "Terrace", pl,
@@ -709,6 +770,16 @@ class Writer:
                 self.e("IfcQuantityArea", Name="NetArea", AreaValue=net),
             ])
         return el
+
+    def write_pitched(self, ps, s_lp, elevation, name):
+        """Pitched slab: its (y, z) cross-section extruded along X."""
+        pts = [(ps.ya, ps.za - elevation), (ps.yb, ps.zb - elevation), (ps.yb, ps.zb + ps.tv - elevation),
+               (ps.ya, ps.za + ps.tv - elevation)]
+        position = self.e("IfcAxis2Placement3D", Location=self.p3(ps.x0, 0.0, 0.0), Axis=self.d(1.0, 0.0, 0.0),
+                          RefDirection=self.d(0.0, 1.0, 0.0))
+        solid = self.e("IfcExtrudedAreaSolid", SweptArea=self.poly_profile(pts), Position=position,
+                       ExtrudedDirection=self.d(0.0, 0.0, 1.0), Depth=self.L(ps.x1 - ps.x0))
+        return self.product("IfcSlab", name, self.lp(s_lp), [solid], ps.ptype)
 
     def write_wall_opening(self, wall, op, s_lp, name):
         """IfcOpeningElement voiding the wall, filled by an IfcWindow or IfcDoor with a box body."""
@@ -799,6 +870,7 @@ class GT:
         tops = [st.elevation + s.z_offset for st in b.storeys for s in st.slabs]
         tops += [st.roof.top for st in b.storeys if st.roof]
         tops += [rf.top for st in b.storeys for rf in st.terraces]
+        tops += [ps.top_max() for st in b.storeys for ps in st.pitched]
         z_top = max(tops)
         eligible = [st.elevation + s.z_offset for st in b.storeys for s in st.slabs
                     if s.ptype in ("FLOOR", "BASESLAB", "NOTDEFINED")]
@@ -841,6 +913,7 @@ class GT:
             f2f = nxt - st.elevation
             self.add("storey.elevation", st.elevation, "m", idx)
             self.add("storey.floor_to_floor", f2f, "m", idx)
+            self.add("storey.roof_slabs.count", float(len(st.pitched)), "1", idx)
             slabs = [s for s in st.slabs if s.ptype != "LANDING"]
             if not slabs:
                 continue
@@ -873,7 +946,7 @@ class GT:
                          note="" if off is not None else "expected null: no supporting wall")
                 ch = clear_height(b, st, p, q)
                 self.add("facade.opening_height", ch, "m", idx, P1, P2,
-                         note="clear height: floor to floor minus the thickness of the slab above")
+                         note="clear height: underside of the slab or roof above minus this storey's slab top")
                 seg_len_sum += L
                 open_area_sum += L * ch
                 self.planes_in.append((P1, P2, st.elevation, f2f, L))
@@ -984,9 +1057,11 @@ def clear_height(b, st, p, q):
         for s in other.slabs:
             if s.ptype != "LANDING":
                 top = other.elevation + s.z_offset
-                above.append((s.outline, s.holes, top - s.thickness))
+                above.append((s.outline, s.holes, lambda x, y, z=top - s.thickness: z))
         for rf in ([other.roof] if other.roof else []) + list(other.terraces):
-            above.append((rf.outline, [], rf.top - rf.thickness))
+            above.append((rf.outline, [], lambda x, y, z=rf.top - rf.thickness: z))
+        for ps in other.pitched:
+            above.append((ps.plan(), [], ps.underside))
     best = None
     for t in SAMPLE_T:
         pt = (p[0] + ux * L * t - uy * SAMPLE_INSET, p[1] + uy * L * t + ux * SAMPLE_INSET)
@@ -995,7 +1070,7 @@ def clear_height(b, st, p, q):
         if not tops:
             continue
         top = max(tops)
-        unders = [u for outline, holes, u in above
+        unders = [u for outline, holes, f in above for u in [f(*pt)]
                   if u > top + 0.001 and in_poly(pt, outline) and not any(in_poly(pt, h, -1) for h in holes)]
         if unders:
             c = min(unders) - top

@@ -1,0 +1,1295 @@
+{
+  "schema": "lynxtrace/0.2",
+  "source": {
+    "file": "S5_roof_slabs.ifc",
+    "sha256": "bb5967deabb37c89e73854d2f1d3428ffc765a4ad70a1529fcc58198dc454911",
+    "bytes": 9270,
+    "ifc_schema": "IFC4",
+    "application": "header: LYNX TRACE fixture generator 0.1; IfcApplication: LYNX TRACE fixture generator 0.1; preprocessor: IfcOpenShell 0.9.0.post1",
+    "application_details": {
+      "header_originating_system": "LYNX TRACE fixture generator 0.1",
+      "header_preprocessor_version": "IfcOpenShell 0.9.0.post1",
+      "ifc_applications": [
+        {
+          "full_name": "LYNX TRACE fixture generator",
+          "version": "0.1",
+          "identifier": "lynxtrace-fixtures",
+          "developer": "Lynxcraft d.o.o."
+        }
+      ]
+    }
+  },
+  "project": {
+    "name": "S5_roof_slabs",
+    "global_id": "3J_NT6OJ5Uafocynuha9Hh",
+    "true_north": {
+      "value": [
+        0.0,
+        1.0
+      ],
+      "unit": "1",
+      "method": "TrueNorth of the main 3D geometric representation context, normalised",
+      "evidence": [
+        "3J_NT6OJ5Uafocynuha9Hh"
+      ],
+      "confidence": "high",
+      "path": "IfcProject.RepresentationContexts[0].TrueNorth",
+      "assumed": false
+    }
+  },
+  "site": {
+    "global_id": "0rwsZ9npPHBx$nbN$9Ltbw",
+    "latitude": {
+      "value": 46.0569,
+      "unit": "deg",
+      "method": "IfcSite.RefLatitude (compound degrees, minutes, seconds, millionths) to decimal degrees",
+      "evidence": [
+        "0rwsZ9npPHBx$nbN$9Ltbw"
+      ],
+      "confidence": "high"
+    },
+    "longitude": {
+      "value": 14.5058,
+      "unit": "deg",
+      "method": "IfcSite.RefLongitude (compound) to decimal degrees",
+      "evidence": [
+        "0rwsZ9npPHBx$nbN$9Ltbw"
+      ],
+      "confidence": "high"
+    },
+    "elevation": {
+      "value": 295.0,
+      "unit": "m",
+      "method": "IfcSite.RefElevation times the project length unit",
+      "evidence": [
+        "0rwsZ9npPHBx$nbN$9Ltbw"
+      ],
+      "confidence": "high"
+    },
+    "map_conversion": {
+      "value": null,
+      "reason": "no IfcMapConversion in the file",
+      "evidence": [
+        "3J_NT6OJ5Uafocynuha9Hh"
+      ]
+    }
+  },
+  "building": {
+    "global_id": "2pPQpXZ_jKlgi7w553$tDd",
+    "height": {
+      "value": 6.506,
+      "unit": "m",
+      "method": "Z_top minus Z_base. Z_top: highest Z of the geometry of all IfcSlab and IfcRoof elements (IfcSlab). Z_base: top Z of the lowest IfcSlab of type FLOOR or BASESLAB",
+      "evidence": [
+        "2scWrPEPrKtxWeJFw8iwDj",
+        "3$pwemMbXPMuvQP6Y1m68_"
+      ],
+      "confidence": "high"
+    },
+    "storey_count": {
+      "value": 2,
+      "unit": "1",
+      "method": "number of IfcBuildingStorey entities that contain at least one floor slab (IfcSlab other than LANDING and roof slabs)",
+      "evidence": [
+        "3Tj_DsYdjQph3J6IPw$slI",
+        "3JJiIxXk1IOvKCn6wWCl4_"
+      ],
+      "confidence": "high"
+    },
+    "footprint": {
+      "length": {
+        "value": 10.0,
+        "unit": "m",
+        "method": "long side of the minimum rotated rectangle of the union of all storey slab outlines",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "3jhiMEfebTcgkMVBoKXtxH"
+        ],
+        "confidence": "high"
+      },
+      "width": {
+        "value": 8.0,
+        "unit": "m",
+        "method": "short side of the minimum rotated rectangle of the union of all storey slab outlines",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "3jhiMEfebTcgkMVBoKXtxH"
+        ],
+        "confidence": "high"
+      },
+      "rotation": {
+        "value": 90.0,
+        "unit": "deg",
+        "method": "azimuth of the long axis of the minimum rotated rectangle of the union of all storey slab outlines, clockwise from true north, in [0, 180)",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "3jhiMEfebTcgkMVBoKXtxH",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      }
+    },
+    "open_facade": {
+      "total_length": {
+        "value": 71.2,
+        "unit": "m",
+        "method": "sum of the lengths of all façade planes",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "09WPLPbjLO9AIxmlgTPh05",
+          "3J_NT6OJ5Uafocynuha9Hh",
+          "1ZjZVn95HOegsX7bSuTdtP",
+          "1Ptx86Op1JBww8QR0lrMw3",
+          "1d5jgTThHT$8QLyw31t34q",
+          "3jhiMEfebTcgkMVBoKXtxH"
+        ],
+        "confidence": "high"
+      },
+      "total_area": {
+        "value": 231.41,
+        "unit": "m2",
+        "method": "sum of the façade plane areas (each: sum of its segments' length x floor-to-floor)",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "09WPLPbjLO9AIxmlgTPh05",
+          "3J_NT6OJ5Uafocynuha9Hh",
+          "1ZjZVn95HOegsX7bSuTdtP",
+          "1Ptx86Op1JBww8QR0lrMw3",
+          "1d5jgTThHT$8QLyw31t34q",
+          "3jhiMEfebTcgkMVBoKXtxH"
+        ],
+        "confidence": "high"
+      }
+    },
+    "facade_planes": [
+      {
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "azimuth": 180.0,
+        "extent": {
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            10.0,
+            0.0
+          ]
+        },
+        "length": 10.0,
+        "height": 3.0,
+        "area": 30.0,
+        "storey_levels": [
+          0.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 0
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "09WPLPbjLO9AIxmlgTPh05",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          10.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 90.0,
+        "extent": {
+          "start": [
+            10.0,
+            0.0
+          ],
+          "end": [
+            10.0,
+            8.0
+          ]
+        },
+        "length": 8.0,
+        "height": 3.0,
+        "area": 24.0,
+        "storey_levels": [
+          0.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 1
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "1ZjZVn95HOegsX7bSuTdtP",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          10.0,
+          8.0,
+          0.0
+        ],
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "azimuth": 0.0,
+        "extent": {
+          "start": [
+            10.0,
+            8.0
+          ],
+          "end": [
+            0.0,
+            8.0
+          ]
+        },
+        "length": 10.0,
+        "height": 3.0,
+        "area": 30.0,
+        "storey_levels": [
+          0.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 2
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "1Ptx86Op1JBww8QR0lrMw3",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          0.0,
+          8.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 270.0,
+        "extent": {
+          "start": [
+            0.0,
+            8.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ]
+        },
+        "length": 8.0,
+        "height": 3.0,
+        "area": 24.0,
+        "storey_levels": [
+          0.0
+        ],
+        "segments": [
+          {
+            "storey_index": 1,
+            "segment_position": 3
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3$pwemMbXPMuvQP6Y1m68_",
+          "1d5jgTThHT$8QLyw31t34q",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          0.1,
+          0.1,
+          3.0
+        ],
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "azimuth": 180.0,
+        "extent": {
+          "start": [
+            0.1,
+            0.1
+          ],
+          "end": [
+            9.9,
+            0.1
+          ]
+        },
+        "length": 9.8,
+        "height": 3.506,
+        "area": 34.36,
+        "storey_levels": [
+          3.0
+        ],
+        "segments": [
+          {
+            "storey_index": 2,
+            "segment_position": 0
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3jhiMEfebTcgkMVBoKXtxH",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          9.9,
+          0.1,
+          3.0
+        ],
+        "direction": [
+          0.0,
+          1.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 90.0,
+        "extent": {
+          "start": [
+            9.9,
+            0.1
+          ],
+          "end": [
+            9.9,
+            7.9
+          ]
+        },
+        "length": 7.8,
+        "height": 3.506,
+        "area": 27.35,
+        "storey_levels": [
+          3.0
+        ],
+        "segments": [
+          {
+            "storey_index": 2,
+            "segment_position": 1
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3jhiMEfebTcgkMVBoKXtxH",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          9.9,
+          7.9,
+          3.0
+        ],
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "azimuth": 0.0,
+        "extent": {
+          "start": [
+            9.9,
+            7.9
+          ],
+          "end": [
+            0.1,
+            7.9
+          ]
+        },
+        "length": 9.8,
+        "height": 3.506,
+        "area": 34.36,
+        "storey_levels": [
+          3.0
+        ],
+        "segments": [
+          {
+            "storey_index": 2,
+            "segment_position": 2
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3jhiMEfebTcgkMVBoKXtxH",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      },
+      {
+        "origin": [
+          0.1,
+          7.9,
+          3.0
+        ],
+        "direction": [
+          0.0,
+          -1.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "azimuth": 270.0,
+        "extent": {
+          "start": [
+            0.1,
+            7.9
+          ],
+          "end": [
+            0.1,
+            0.1
+          ]
+        },
+        "length": 7.8,
+        "height": 3.506,
+        "area": 27.35,
+        "storey_levels": [
+          3.0
+        ],
+        "segments": [
+          {
+            "storey_index": 2,
+            "segment_position": 3
+          }
+        ],
+        "columns_along": [],
+        "bays": [],
+        "method": "segments of all storeys on one vertical plane (direction within 0.1 degrees, offset within 10 mm); length = measure of the union of their intervals along direction; height = highest slab top plus floor-to-floor minus lowest slab top; area = sum of member length x floor-to-floor; columns within 1.0 m in plan",
+        "evidence": [
+          "3jhiMEfebTcgkMVBoKXtxH",
+          "3J_NT6OJ5Uafocynuha9Hh"
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "storeys": [
+    {
+      "index": 1,
+      "name": "Ground floor",
+      "global_id": "3Tj_DsYdjQph3J6IPw$slI",
+      "elevation": {
+        "value": 0.0,
+        "unit": "m",
+        "method": "IfcBuildingStorey.Elevation times the project length unit",
+        "evidence": [
+          "3Tj_DsYdjQph3J6IPw$slI"
+        ],
+        "confidence": "high"
+      },
+      "floor_to_floor": {
+        "value": 3.0,
+        "unit": "m",
+        "method": "next storey's elevation minus this storey's elevation",
+        "evidence": [
+          "3Tj_DsYdjQph3J6IPw$slI",
+          "3JJiIxXk1IOvKCn6wWCl4_"
+        ],
+        "confidence": "high"
+      },
+      "slab": {
+        "outline": {
+          "value": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              0.0
+            ],
+            [
+              10.0,
+              8.0
+            ],
+            [
+              0.0,
+              8.0
+            ]
+          ],
+          "unit": "m",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_"
+          ],
+          "confidence": "high"
+        },
+        "area": {
+          "value": 80.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_"
+          ],
+          "confidence": "medium"
+        },
+        "gross_area": {
+          "value": 80.0,
+          "unit": "m2",
+          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_"
+          ],
+          "confidence": "medium"
+        },
+        "length": {
+          "value": 10.0,
+          "unit": "m",
+          "method": "long side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_"
+          ],
+          "confidence": "high"
+        },
+        "width": {
+          "value": 8.0,
+          "unit": "m",
+          "method": "short side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_"
+          ],
+          "confidence": "high"
+        },
+        "thickness": {
+          "value": 0.25,
+          "unit": "m",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_"
+          ],
+          "confidence": "medium"
+        },
+        "holes": {
+          "value": {
+            "count": 0,
+            "area": 0.0
+          },
+          "unit": "m2",
+          "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_"
+          ],
+          "confidence": "high"
+        }
+      },
+      "roof_slabs": [],
+      "facade": {
+        "total_length": {
+          "value": 36.0,
+          "unit": "m",
+          "method": "sum of the lengths of this storey's façade segments",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_",
+            "09WPLPbjLO9AIxmlgTPh05",
+            "3J_NT6OJ5Uafocynuha9Hh",
+            "1ZjZVn95HOegsX7bSuTdtP",
+            "1Ptx86Op1JBww8QR0lrMw3",
+            "1d5jgTThHT$8QLyw31t34q"
+          ],
+          "confidence": "high"
+        },
+        "total_opening_area": {
+          "value": 100.8,
+          "unit": "m2",
+          "method": "sum of the opening areas (length x clear height) of this storey's façade segments",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_",
+            "09WPLPbjLO9AIxmlgTPh05",
+            "3J_NT6OJ5Uafocynuha9Hh",
+            "1ZjZVn95HOegsX7bSuTdtP",
+            "1Ptx86Op1JBww8QR0lrMw3",
+            "1d5jgTThHT$8QLyw31t34q",
+            "3jhiMEfebTcgkMVBoKXtxH"
+          ],
+          "confidence": "high"
+        }
+      },
+      "facade_segments": [
+        {
+          "start": [
+            0.0,
+            0.0
+          ],
+          "end": [
+            10.0,
+            0.0
+          ],
+          "length": 10.0,
+          "height": 3.0,
+          "azimuth": 180.0,
+          "plane": {
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.975,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "09WPLPbjLO9AIxmlgTPh05"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_",
+            "09WPLPbjLO9AIxmlgTPh05",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 10.0,
+            "clear_height": 2.8,
+            "floor_to_floor": 3.0,
+            "area": 28.0,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3$pwemMbXPMuvQP6Y1m68_",
+              "3jhiMEfebTcgkMVBoKXtxH"
+            ],
+            "confidence": "high"
+          },
+          "existing_openings": []
+        },
+        {
+          "start": [
+            10.0,
+            0.0
+          ],
+          "end": [
+            10.0,
+            8.0
+          ],
+          "length": 8.0,
+          "height": 3.0,
+          "azimuth": 90.0,
+          "plane": {
+            "origin": [
+              10.0,
+              0.0,
+              0.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.96875,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "1ZjZVn95HOegsX7bSuTdtP"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_",
+            "1ZjZVn95HOegsX7bSuTdtP",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 8.0,
+            "clear_height": 2.8,
+            "floor_to_floor": 3.0,
+            "area": 22.4,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3$pwemMbXPMuvQP6Y1m68_",
+              "3jhiMEfebTcgkMVBoKXtxH"
+            ],
+            "confidence": "high"
+          },
+          "existing_openings": []
+        },
+        {
+          "start": [
+            10.0,
+            8.0
+          ],
+          "end": [
+            0.0,
+            8.0
+          ],
+          "length": 10.0,
+          "height": 3.0,
+          "azimuth": 0.0,
+          "plane": {
+            "origin": [
+              10.0,
+              8.0,
+              0.0
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.975,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "1Ptx86Op1JBww8QR0lrMw3"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_",
+            "1Ptx86Op1JBww8QR0lrMw3",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 10.0,
+            "clear_height": 2.8,
+            "floor_to_floor": 3.0,
+            "area": 28.0,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3$pwemMbXPMuvQP6Y1m68_",
+              "3jhiMEfebTcgkMVBoKXtxH"
+            ],
+            "confidence": "high"
+          },
+          "existing_openings": []
+        },
+        {
+          "start": [
+            0.0,
+            8.0
+          ],
+          "end": [
+            0.0,
+            0.0
+          ],
+          "length": 8.0,
+          "height": 3.0,
+          "azimuth": 270.0,
+          "plane": {
+            "origin": [
+              0.0,
+              8.0,
+              0.0
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.96875,
+          "offset_slab_to_wall": 0.0,
+          "supporting_walls": [
+            "1d5jgTThHT$8QLyw31t34q"
+          ],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "3$pwemMbXPMuvQP6Y1m68_",
+            "1d5jgTThHT$8QLyw31t34q",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 8.0,
+            "clear_height": 2.8,
+            "floor_to_floor": 3.0,
+            "area": 22.4,
+            "slab_top": 0.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height",
+            "evidence": [
+              "3$pwemMbXPMuvQP6Y1m68_",
+              "3jhiMEfebTcgkMVBoKXtxH"
+            ],
+            "confidence": "high"
+          },
+          "existing_openings": []
+        }
+      ],
+      "columns": []
+    },
+    {
+      "index": 2,
+      "name": "Attic",
+      "global_id": "3JJiIxXk1IOvKCn6wWCl4_",
+      "elevation": {
+        "value": 3.0,
+        "unit": "m",
+        "method": "IfcBuildingStorey.Elevation times the project length unit",
+        "evidence": [
+          "3JJiIxXk1IOvKCn6wWCl4_"
+        ],
+        "confidence": "high"
+      },
+      "floor_to_floor": {
+        "value": 3.506,
+        "unit": "m",
+        "method": "top storey: top of the highest roof or slab (Z of its geometry) minus this storey's elevation",
+        "evidence": [
+          "3JJiIxXk1IOvKCn6wWCl4_",
+          "2scWrPEPrKtxWeJFw8iwDj"
+        ],
+        "confidence": "high"
+      },
+      "slab": {
+        "outline": {
+          "value": [
+            [
+              0.1,
+              0.1
+            ],
+            [
+              9.9,
+              0.1
+            ],
+            [
+              9.9,
+              7.9
+            ],
+            [
+              0.1,
+              7.9
+            ]
+          ],
+          "unit": "m",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH"
+          ],
+          "confidence": "high"
+        },
+        "area": {
+          "value": 76.44,
+          "unit": "m2",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH"
+          ],
+          "confidence": "medium"
+        },
+        "gross_area": {
+          "value": 76.44,
+          "unit": "m2",
+          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH"
+          ],
+          "confidence": "medium"
+        },
+        "length": {
+          "value": 9.8,
+          "unit": "m",
+          "method": "long side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH"
+          ],
+          "confidence": "high"
+        },
+        "width": {
+          "value": 7.8,
+          "unit": "m",
+          "method": "short side of the minimum rotated rectangle of the outline",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH"
+          ],
+          "confidence": "high"
+        },
+        "thickness": {
+          "value": 0.2,
+          "unit": "m",
+          "method": "vertical extent of each slab mesh; area-weighted most common value (groups within 0.001 m); no quantity-set cross-check available for all slabs",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH"
+          ],
+          "confidence": "medium"
+        },
+        "holes": {
+          "value": {
+            "count": 0,
+            "area": 0.0
+          },
+          "unit": "m2",
+          "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH"
+          ],
+          "confidence": "high"
+        }
+      },
+      "roof_slabs": [
+        {
+          "global_id": "0M7n5dDNHNRuaZ$zSLe64c",
+          "outline": [
+            [
+              -0.5,
+              4.0
+            ],
+            [
+              -0.5,
+              -0.5
+            ],
+            [
+              10.5,
+              -0.5
+            ],
+            [
+              10.5,
+              4.0
+            ]
+          ]
+        },
+        {
+          "global_id": "2scWrPEPrKtxWeJFw8iwDj",
+          "outline": [
+            [
+              -0.5,
+              8.5
+            ],
+            [
+              -0.5,
+              4.0
+            ],
+            [
+              10.5,
+              4.0
+            ],
+            [
+              10.5,
+              8.5
+            ]
+          ]
+        }
+      ],
+      "facade": {
+        "total_length": {
+          "value": 35.2,
+          "unit": "m",
+          "method": "sum of the lengths of this storey's façade segments",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high"
+        },
+        "total_opening_area": {
+          "value": 41.28,
+          "unit": "m2",
+          "method": "sum of the opening areas (length x clear height) of this storey's façade segments",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH",
+            "3J_NT6OJ5Uafocynuha9Hh",
+            "0M7n5dDNHNRuaZ$zSLe64c",
+            "2scWrPEPrKtxWeJFw8iwDj"
+          ],
+          "confidence": "medium"
+        }
+      },
+      "facade_segments": [
+        {
+          "start": [
+            0.1,
+            0.1
+          ],
+          "end": [
+            9.9,
+            0.1
+          ],
+          "length": 9.8,
+          "height": 3.506,
+          "azimuth": 180.0,
+          "plane": {
+            "origin": [
+              0.1,
+              0.1,
+              3.0
+            ],
+            "normal": [
+              0.0,
+              -1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.0,
+          "offset_slab_to_wall": null,
+          "supporting_walls": [],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 9.8,
+            "clear_height": 0.645,
+            "floor_to_floor": 3.506,
+            "area": 6.32,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height; the element above is inclined by more than 1 degree, so the clear height holds at the sample points only",
+            "evidence": [
+              "3jhiMEfebTcgkMVBoKXtxH",
+              "0M7n5dDNHNRuaZ$zSLe64c"
+            ],
+            "confidence": "medium"
+          },
+          "existing_openings": [],
+          "reasons": {
+            "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
+          }
+        },
+        {
+          "start": [
+            9.9,
+            0.1
+          ],
+          "end": [
+            9.9,
+            7.9
+          ],
+          "length": 7.8,
+          "height": 3.506,
+          "azimuth": 90.0,
+          "plane": {
+            "origin": [
+              9.9,
+              0.1,
+              3.0
+            ],
+            "normal": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.0,
+          "offset_slab_to_wall": null,
+          "supporting_walls": [],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 7.8,
+            "clear_height": 1.835,
+            "floor_to_floor": 3.506,
+            "area": 14.32,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height; the element above is inclined by more than 1 degree, so the clear height holds at the sample points only",
+            "evidence": [
+              "3jhiMEfebTcgkMVBoKXtxH",
+              "0M7n5dDNHNRuaZ$zSLe64c"
+            ],
+            "confidence": "medium"
+          },
+          "existing_openings": [],
+          "reasons": {
+            "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
+          }
+        },
+        {
+          "start": [
+            9.9,
+            7.9
+          ],
+          "end": [
+            0.1,
+            7.9
+          ],
+          "length": 9.8,
+          "height": 3.506,
+          "azimuth": 0.0,
+          "plane": {
+            "origin": [
+              9.9,
+              7.9,
+              3.0
+            ],
+            "normal": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.0,
+          "offset_slab_to_wall": null,
+          "supporting_walls": [],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 9.8,
+            "clear_height": 0.645,
+            "floor_to_floor": 3.506,
+            "area": 6.32,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height; the element above is inclined by more than 1 degree, so the clear height holds at the sample points only",
+            "evidence": [
+              "3jhiMEfebTcgkMVBoKXtxH",
+              "2scWrPEPrKtxWeJFw8iwDj"
+            ],
+            "confidence": "medium"
+          },
+          "existing_openings": [],
+          "reasons": {
+            "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
+          }
+        },
+        {
+          "start": [
+            0.1,
+            7.9
+          ],
+          "end": [
+            0.1,
+            0.1
+          ],
+          "length": 7.8,
+          "height": 3.506,
+          "azimuth": 270.0,
+          "plane": {
+            "origin": [
+              0.1,
+              7.9,
+              3.0
+            ],
+            "normal": [
+              -1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "wall_coverage": 0.0,
+          "offset_slab_to_wall": null,
+          "supporting_walls": [],
+          "method": "edge of the storey slab outline; height = floor_to_floor; azimuth of the outward normal (d.y, -d.x), clockwise from true north; wall_coverage and offset from IfcWall (IsExternal true or absent) and IfcCurtainWall footprints within 0.5 m of the line that overlap at least half of their own span",
+          "evidence": [
+            "3jhiMEfebTcgkMVBoKXtxH",
+            "3J_NT6OJ5Uafocynuha9Hh"
+          ],
+          "confidence": "high",
+          "opening": {
+            "length": 7.8,
+            "clear_height": 1.835,
+            "floor_to_floor": 3.506,
+            "area": 14.32,
+            "slab_top": 3.0,
+            "method": "clear_height = underside of the lowest slab or roof above minus the top of this storey's slab, smallest over samples at the quarter points and midpoint of the segment, 0.25 m inside the outline; area = length x clear_height; the element above is inclined by more than 1 degree, so the clear height holds at the sample points only",
+            "evidence": [
+              "3jhiMEfebTcgkMVBoKXtxH",
+              "2scWrPEPrKtxWeJFw8iwDj"
+            ],
+            "confidence": "medium"
+          },
+          "existing_openings": [],
+          "reasons": {
+            "offset_slab_to_wall": "no supporting wall or curtain wall within 0.5 m of this segment"
+          }
+        }
+      ],
+      "columns": []
+    }
+  ],
+  "log": {
+    "lynxtrace_version": "0.2.0",
+    "ifcopenshell_version": "0.9.0.post1",
+    "python_version": "3.12.10",
+    "deterministic": true,
+    "element_counts": {
+      "IfcBuilding": 1,
+      "IfcBuildingStorey": 2,
+      "IfcSite": 1,
+      "IfcSlab": 4,
+      "IfcWall": 4
+    },
+    "warnings": []
+  }
+}

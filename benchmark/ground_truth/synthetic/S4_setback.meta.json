@@ -1229,7 +1229,8 @@
           }
         ],
         "roof": null,
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       },
       {
         "name": "Level 2",
@@ -2427,7 +2428,8 @@
           }
         ],
         "roof": null,
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       },
       {
         "name": "Level 3",
@@ -3625,7 +3627,8 @@
           }
         ],
         "roof": null,
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       },
       {
         "name": "Level 4",
@@ -4823,7 +4826,8 @@
           }
         ],
         "roof": null,
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       },
       {
         "name": "Level 5",
@@ -5912,7 +5916,8 @@
             "thickness": 0.28,
             "top": 13.8
           }
-        ]
+        ],
+        "pitched": []
       },
       {
         "name": "Level 6",
@@ -6999,7 +7004,8 @@
           "thickness": 0.3,
           "top": 20.6
         },
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       }
     ],
     "schema": "IFC4",

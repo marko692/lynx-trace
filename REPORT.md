@@ -35,11 +35,11 @@ The block below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | KPI | Class S: synthetic | Class A: authored | Class P: public |
 |---|---|---|---|
 | Dimensional deviation | 0.000 / 0.036 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 25 models, against ground truth) | not yet measured | self-declared: 93.0 % (mean over 4 models) |
-| Traceability | 100.0 % (lowest of 25 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 0.82 s median, 0.99 s slowest (25 models) | not yet measured | 2.94 s median, 11.33 s slowest (4 models) |
+| Completeness | 100.0 % (mean over 27 models, against ground truth) | not yet measured | self-declared: 90.8 % (mean over 4 models) |
+| Traceability | 100.0 % (lowest of 27 models) | not yet measured | 100.0 % (lowest of 4 models) |
+| Processing time | 1.10 s median, 1.54 s slowest (27 models) | not yet measured | 3.91 s median, 14.70 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
-| Tolerance of modelling conventions | 21 of 21 variants pass against their ground truth | not yet measured | not applicable |
+| Tolerance of modelling conventions | 22 of 22 variants pass against their ground truth | not yet measured | not applicable |
 
 
 Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: [results/FAILURES.md](results/FAILURES.md).

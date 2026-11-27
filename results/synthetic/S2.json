@@ -1,5 +1,5 @@
 {
-  "schema": "lynxtrace/0.1",
+  "schema": "lynxtrace/0.2",
   "source": {
     "file": "S2.ifc",
     "sha256": "23ca3756a4c07e625319c0e838f586bb500bff8d461cf6644c60daa97acad18b",
@@ -100,7 +100,7 @@
     "storey_count": {
       "value": 4,
       "unit": "1",
-      "method": "number of IfcBuildingStorey entities that contain at least one IfcSlab other than LANDING",
+      "method": "number of IfcBuildingStorey entities that contain at least one floor slab (IfcSlab other than LANDING and roof slabs)",
       "evidence": [
         "2NptF8t9vQoBMZEU2zdGso",
         "2si2dtBa9LwPyakGFuGu_L",
@@ -684,7 +684,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "12DUlxQ2HK5OLbz1fN2veh"
           ],
@@ -693,7 +693,7 @@
         "area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "12DUlxQ2HK5OLbz1fN2veh"
           ],
@@ -702,7 +702,7 @@
         "gross_area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "12DUlxQ2HK5OLbz1fN2veh"
           ],
@@ -741,13 +741,14 @@
             "area": 0.0
           },
           "unit": "m2",
-          "method": "interior rings of the largest union polygon: count and total area",
+          "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
           "evidence": [
             "12DUlxQ2HK5OLbz1fN2veh"
           ],
           "confidence": "high"
         }
       },
+      "roof_slabs": [],
       "facade": {
         "total_length": {
           "value": 72.0,
@@ -1239,7 +1240,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "1qMyMjuTfLEPmaEmyJEj04"
           ],
@@ -1248,7 +1249,7 @@
         "area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "1qMyMjuTfLEPmaEmyJEj04"
           ],
@@ -1257,7 +1258,7 @@
         "gross_area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "1qMyMjuTfLEPmaEmyJEj04"
           ],
@@ -1296,13 +1297,14 @@
             "area": 0.0
           },
           "unit": "m2",
-          "method": "interior rings of the largest union polygon: count and total area",
+          "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
           "evidence": [
             "1qMyMjuTfLEPmaEmyJEj04"
           ],
           "confidence": "high"
         }
       },
+      "roof_slabs": [],
       "facade": {
         "total_length": {
           "value": 72.0,
@@ -1794,7 +1796,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "2hfjwowPPM$8mr$UQ78OKL"
           ],
@@ -1803,7 +1805,7 @@
         "area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "2hfjwowPPM$8mr$UQ78OKL"
           ],
@@ -1812,7 +1814,7 @@
         "gross_area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "2hfjwowPPM$8mr$UQ78OKL"
           ],
@@ -1851,13 +1853,14 @@
             "area": 0.0
           },
           "unit": "m2",
-          "method": "interior rings of the largest union polygon: count and total area",
+          "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
           "evidence": [
             "2hfjwowPPM$8mr$UQ78OKL"
           ],
           "confidence": "high"
         }
       },
+      "roof_slabs": [],
       "facade": {
         "total_length": {
           "value": 72.0,
@@ -2349,7 +2352,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "1kwJh17rbNvRkQYoJsh3mL"
           ],
@@ -2358,7 +2361,7 @@
         "area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "1kwJh17rbNvRkQYoJsh3mL"
           ],
@@ -2367,7 +2370,7 @@
         "gross_area": {
           "value": 288.0,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 IfcSlab mesh (LANDING excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "1kwJh17rbNvRkQYoJsh3mL"
           ],
@@ -2406,13 +2409,14 @@
             "area": 0.0
           },
           "unit": "m2",
-          "method": "interior rings of the largest union polygon: count and total area",
+          "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
           "evidence": [
             "1kwJh17rbNvRkQYoJsh3mL"
           ],
           "confidence": "high"
         }
       },
+      "roof_slabs": [],
       "facade": {
         "total_length": {
           "value": 72.0,
@@ -2862,7 +2866,7 @@
     }
   ],
   "log": {
-    "lynxtrace_version": "0.1.0",
+    "lynxtrace_version": "0.2.0",
     "ifcopenshell_version": "0.9.0.post1",
     "python_version": "3.12.10",
     "deterministic": true,

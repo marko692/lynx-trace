@@ -33,6 +33,14 @@ def _gt_for(gt_dir: Path, cls: str, model_id: str) -> Path | None:
     return None
 
 
+def _meta(gt_dir: Path, model_id: str, cls: str = "synthetic") -> dict:
+    p = gt_dir / cls / f"{model_id}.meta.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def _measured(rows: list[dict]) -> list[dict]:
     """Rows a human (or the generator) actually filled in."""
     positional = ("column", "column.inclined.bottom", "column.inclined.top")
@@ -120,7 +128,7 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
         return dev, comp, trace, tm, len(items)
 
     sums = {c: class_summary(c) for c in E.CLASSES}
-    variants = [(me, doc) for me, doc in data["synthetic"] if "_" in me.id]
+    variants = [(me, doc) for me, doc in data["synthetic"] if _meta(gt_dir, me.id).get("variant", "base") != "base"]
     v_pass = sum(1 for me, _ in variants if me.checks and all(c.passed for c in me.checks))
     pairs = sorted((results / "compare").glob("*.md")) if (results / "compare").exists() else []
     md += ["## KPI overview", "",
@@ -193,7 +201,7 @@ def write_results(results: Path, gt_dir: Path, out_md: Path, timings_path: Path 
                    "variant moves, rotates or re-orients the building).", "",
                    "| Variant | Base | Result | Cause |", "|---|---|---|---|"]
             for me, _ in variants:
-                base = me.id.split("_")[0]
+                base = _meta(gt_dir, me.id).get("base", me.id)
                 fails = [c for c in me.checks if not c.passed]
                 if fails:
                     params = sorted({c.parameter for c in fails})

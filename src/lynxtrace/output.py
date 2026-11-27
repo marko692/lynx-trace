@@ -9,19 +9,24 @@ import jsonschema
 
 from . import tolerances as T
 
-SCHEMA_ID = "lynxtrace/0.1"
-_SCHEMA_PATH = Path(__file__).resolve().parents[2] / "schema" / "lynxtrace-0.1.schema.json"
+SCHEMA_ID = "lynxtrace/0.2"
+_SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
+KNOWN_SCHEMAS = ("lynxtrace/0.1", "lynxtrace/0.2")
 
 ROUND_RATIO = 6
 
 
-def schema() -> dict:
-    return json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
+def schema(version: str = SCHEMA_ID) -> dict:
+    name = version.split("/")[-1]
+    return json.loads((_SCHEMA_DIR / f"lynxtrace-{name}.schema.json").read_text(encoding="utf-8"))
 
 
 def validate(doc: dict) -> list[str]:
-    """Return a list of schema violations (empty when the document is valid)."""
-    v = jsonschema.Draft202012Validator(schema())
+    """Return a list of schema violations against the version the document declares (empty when valid)."""
+    declared = doc.get("schema") if isinstance(doc, dict) else None
+    if declared not in KNOWN_SCHEMAS:
+        return [f"(root): unknown schema {declared!r}; known: {', '.join(KNOWN_SCHEMAS)}"]
+    v = jsonschema.Draft202012Validator(schema(declared))
     errs = sorted(v.iter_errors(doc), key=lambda e: list(e.absolute_path))
     return [f"{'/'.join(str(p) for p in e.absolute_path) or '(root)'}: {e.message}" for e in errs]
 
@@ -100,6 +105,9 @@ def round_document(doc: dict) -> dict:
             c["distance"], c["offset"] = r(c["distance"], T.ROUND_LENGTH), r(c["offset"], T.ROUND_LENGTH)
         pl["bays"] = [r(x, T.ROUND_LENGTH) for x in pl["bays"]]
     for st in doc["storeys"]:
+        for rs in st.get("roof_slabs", []):
+            if rs["outline"] is not None:
+                rs["outline"] = [rp(q) for q in rs["outline"]]
         round_value(st["elevation"])
         round_value(st["floor_to_floor"])
         sl = st["slab"]

@@ -14,7 +14,7 @@ from . import geometry as G
 from . import tolerances as T
 from .evidence import null, value
 from .orientation import azimuth
-from .storeys import slab_type
+from .storeys import slab_class, slab_type
 
 SAMPLE_INSET = 0.25  # addendum A1: samples 0.25 m inside the outline
 SAMPLE_T = (0.25, 0.5, 0.75)  # quarter points and midpoint
@@ -195,6 +195,7 @@ def opening(ctx, st, res, p, q, L, f2f, seg_conf):
     cands = ceiling_candidates(ctx)
     best = None  # (clear, top, underside, lower guid, upper guid, upper class)
     valid = missing_above = 0
+    inclined_above = False
     for t in SAMPLE_T:
         x = p[0] + ux * L * t + inx * SAMPLE_INSET
         y = p[1] + uy * L * t + iny * SAMPLE_INSET
@@ -207,13 +208,16 @@ def opening(ctx, st, res, p, q, L, f2f, seg_conf):
         valid += 1
         above = []
         for g, cls, m in cands:
-            h = m.z_hits(x, y)
+            h, sl = m.z_hits(x, y, return_slope=True)
             if len(h) and float(h.min()) > top + ABOVE_TOL:
-                above.append((float(h.min()), g, cls))
+                k = int(h.argmin())
+                above.append((float(h[k]), g, cls, float(sl[k])))
         if not above:
             missing_above += 1
             continue
-        under, up_g, up_cls = min(above)
+        under, up_g, up_cls, up_slope = min(above)
+        if up_slope > T.INCLINED_ABOVE_DEG:
+            inclined_above = True
         c = under - top
         if best is None or c < best[0] - 1e-12:
             best = (c, top, under, low_g, up_g, up_cls)
@@ -235,6 +239,10 @@ def opening(ctx, st, res, p, q, L, f2f, seg_conf):
         warnings.append(f"{missing_above} of {valid} sample points have nothing above; the others decide")
     if up_cls != "IfcSlab":
         method += f"; the element above is an {up_cls}"
+    if inclined_above:
+        conf = C.worst(conf, C.MEDIUM)
+        method += (f"; the element above is inclined by more than {T.INCLINED_ABOVE_DEG:g} degree, so the clear "
+                   "height holds at the sample points only")
     out.update({"clear_height": c, "area": L * c, "slab_top": top, "method": method, "evidence": [low_g, up_g],
                 "confidence": conf})
     if warnings:

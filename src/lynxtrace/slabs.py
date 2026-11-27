@@ -10,7 +10,7 @@ from . import confidence as C
 from . import geometry as G
 from . import tolerances as T
 from .evidence import null, value
-from .storeys import UNTYPED, slab_type
+from .storeys import UNTYPED, slab_class, slab_type
 
 # Quantity names checked in the buildingSMART templates shipped with IfcOpenShell (Q13).
 QTO_NAMES = {
@@ -40,15 +40,53 @@ def _qto(slab, schema):
     return {"thickness": q.get(names[1]), "gross": q.get(names[2]), "net": q.get(names[3]), "name": names[0]}
 
 
+def filter_holes(poly: Polygon):
+    """Interior rings that are openings, and those too small to be (addendum 2, B3).
+    Returns (kept areas, kept rings, ignored [(area, width)])."""
+    kept, rings, ignored = [], [], []
+    for ring in poly.interiors:
+        hp = Polygon(ring)
+        a = hp.area
+        narrow = hp.buffer(-T.HOLE_MIN_WIDTH / 2, join_style="mitre").is_empty
+        if a < T.HOLE_MIN_AREA or narrow:
+            r = G.min_rect(hp)
+            ignored.append((a, r.short if r else 0.0))
+        else:
+            kept.append(a)
+            rings.append(ring)
+    return kept, rings, ignored
+
+
+def roof_slabs(ctx, st) -> list[dict]:
+    """Roof slabs contained in the storey, listed so that nothing disappears silently (addendum 2, B1)."""
+    out = []
+    for e in ctx.elements["slab"]:
+        if ctx.where.get(e.GlobalId) is not st or slab_class(e) != "roof":
+            continue
+        m = ctx.meshes.get(e.GlobalId)
+        polys = G.plan_shape([m])[0] if m is not None and not m.empty else []
+        ring = G.ccw(G.merge_collinear(list(polys[0].exterior.coords))) if polys else None
+        out.append({"global_id": e.GlobalId, "outline": [list(p) for p in ring] if ring else None})
+    out.sort(key=lambda r: (round(min(p[1] for p in r["outline"]), 3) if r["outline"] else 0.0,
+                            round(min(p[0] for p in r["outline"]), 3) if r["outline"] else 0.0, r["global_id"]))
+    return out
+
+
 def storey_slab(ctx, st):
     log = ctx.log
     mine = [e for e in ctx.elements["slab"] if ctx.where.get(e.GlobalId) is st]
-    used = [e for e in mine if slab_type(e) != "LANDING"]
+    classes = {e.GlobalId: slab_class(e) for e in mine}
+    used = [e for e in mine if classes[e.GlobalId] == "floor"]
     nulls = lambda reason, ev: {k: null(reason, ev) for k in
                                 ("outline", "area", "gross_area", "length", "width", "thickness", "holes")}
     if not used:
-        reason = "the storey contains no IfcSlab" if not mine else "the storey contains only LANDING slabs"
-        return nulls(reason, [st.guid]), None
+        if not mine:
+            reason = "the storey contains no IfcSlab"
+        elif any(c == "roof" for c in classes.values()):
+            reason = "the storey contains only roof slabs"
+        else:
+            reason = "the storey contains only LANDING slabs"
+        return nulls(reason, [st.guid] + [e.GlobalId for e in mine]), None
     with_geom = [e for e in used if e.GlobalId in ctx.meshes and not ctx.meshes[e.GlobalId].empty]
     for e in used:
         if e not in with_geom:
@@ -82,7 +120,12 @@ def storey_slab(ctx, st):
                  "the largest is the outline, the others are listed under outlines_other.", guids)
 
     gross = Polygon(main.exterior).area
-    holes = [Polygon(h).area for h in main.interiors]
+    holes, kept_rings, ignored = filter_holes(main)
+    if ignored:
+        log.warn("HOLE_IGNORED", f"Storey {st.name!r}: {len(ignored)} interior ring(s) too small to be openings "
+                 f"(area below {T.HOLE_MIN_AREA} m2 or narrower than {T.HOLE_MIN_WIDTH} m) were filled into the net "
+                 "area: " + ", ".join(f"{a:.6f} m2, {w:.4f} m wide" for a, w in ignored), guids)
+    main = Polygon(main.exterior, kept_rings)
     net = gross - sum(holes)
     rect = G.min_rect(Polygon(ring))
 
@@ -142,8 +185,8 @@ def storey_slab(ctx, st):
               "; no quantity-set cross-check available for " + ("all slabs" if len(missing_qto) == len(per)
                                                                else f"{len(missing_qto)} of {len(per)} slabs"))
     n = len(guids)
-    union_txt = f"union of the plan projections of {n} IfcSlab mesh{'es' if n > 1 else ''} (LANDING excluded), " \
-                f"snapped to {T.SNAP} m before the union"
+    union_txt = f"union of the plan projections of {n} floor slab mesh{'es' if n > 1 else ''} (LANDING and roof " \
+                f"slabs excluded), snapped to {T.SNAP} m before the union"
     outline_vo = value([list(p) for p in ring], "m", f"exterior ring of the largest polygon of the {union_txt}; "
                        "counter-clockwise, collinear vertices merged", guids, base_conf)
     block = {
@@ -157,7 +200,8 @@ def storey_slab(ctx, st):
         "thickness": value(thickness, "m", "vertical extent of each slab mesh; area-weighted most common value "
                            f"(groups within {T.THICKNESS_GROUP} m){xcheck}", guids, t_conf),
         "holes": value({"count": len(holes), "area": float(sum(holes, 0.0))}, "m2", "interior rings of the largest union "
-                       "polygon: count and total area", guids, base_conf),
+                       f"polygon, without rings below {T.HOLE_MIN_AREA} m2 or narrower than {T.HOLE_MIN_WIDTH} m: count "
+                       "and total area", guids, base_conf),
     }
     if others:
         block["outlines_other"] = value([[list(c) for c in G.ccw(G.merge_collinear(list(p.exterior.coords)))]

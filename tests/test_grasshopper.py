@@ -47,8 +47,8 @@ def test_load_from_text_and_from_file(tmp_path):
     d = doc()
     p = tmp_path / "r.json"
     p.write_text(json.dumps(d), encoding="utf-8")
-    assert core.load(path=str(p))["schema"] == "lynxtrace/0.1"
-    assert core.load(json_text=json.dumps(d))["schema"] == "lynxtrace/0.1"
+    assert core.load(path=str(p))["schema"] == "lynxtrace/0.2"
+    assert core.load(json_text=json.dumps(d))["schema"] == "lynxtrace/0.2"
     with pytest.raises(ValueError):
         core.load(json_text='{"schema": "other"}')
 

@@ -101,7 +101,7 @@ def cmd_validate(a) -> int:
         for err in errors:
             print(f"invalid: {err}")
         return EXIT_UNREADABLE
-    print(f"{a.result}: valid lynxtrace/0.1 document")
+    print(f"{a.result}: valid {doc.get('schema')} document")
     return EXIT_OK
 
 

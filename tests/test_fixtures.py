@@ -43,7 +43,8 @@ def test_generator_reads_no_ground_truth_or_results():
 
 def test_expected_fixture_set():
     variants = ["mm", "ifc2x3", "north30", "rot17", "split", "proxy", "noext", "nogeo", "noelev", "untyped"]
-    expected = {"S1", "S2", "S3", "S4", "S4_setback"} | {f"S2_{v}" for v in variants} | {f"S4_{v}" for v in variants}
+    expected = ({"S1", "S2", "S3", "S4", "S4_setback", "S5_roof_slabs", "S5_roof_slabs_roofparts"}
+                | {f"S2_{v}" for v in variants} | {f"S4_{v}" for v in variants})
     assert set(FIXTURES) == expected
 
 
@@ -91,6 +92,7 @@ def test_s2_ground_truth_matches_the_specification_example():
     assert len(cols) == 9
 
 
-def test_json_schema_is_valid_draft_2020_12():
-    schema = json.loads((ROOT / "schema" / "lynxtrace-0.1.schema.json").read_text(encoding="utf-8"))
+@pytest.mark.parametrize("version", ["0.1", "0.2"])
+def test_json_schema_is_valid_draft_2020_12(version):
+    schema = json.loads((ROOT / "schema" / f"lynxtrace-{version}.schema.json").read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator.check_schema(schema)

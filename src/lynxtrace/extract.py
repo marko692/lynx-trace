@@ -106,7 +106,7 @@ def extract(path, deterministic: bool = False) -> tuple[dict, object]:
         storey_docs.append({
             "index": st.index, "name": st.name, "global_id": st.guid,
             "elevation": st.elevation_vo, "floor_to_floor": st.f2f_vo,
-            "slab": block, "facade": {}, "facade_segments": [], "columns": [],
+            "slab": block, "roof_slabs": slabs.roof_slabs(ctx, st), "facade": {}, "facade_segments": [], "columns": [],
         })
     t["slabs"] = time.perf_counter() - t3
 
@@ -132,7 +132,7 @@ def extract(path, deterministic: bool = False) -> tuple[dict, object]:
     if ctx.storeys:
         count_conf = C.worst(*(slab_results[st.guid].confidence for st in with_slab)) if with_slab else C.HIGH
         storey_count = value(len(with_slab), "1", "number of IfcBuildingStorey entities that contain at least one "
-                             "IfcSlab other than LANDING", [st.guid for st in ctx.storeys], count_conf)
+                             "floor slab (IfcSlab other than LANDING and roof slabs)", [st.guid for st in ctx.storeys], count_conf)
     else:
         storey_count = null("the file has no IfcBuildingStorey", [project.GlobalId])
 

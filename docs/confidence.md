@@ -26,6 +26,7 @@ Every computed value carries one of three confidence levels. The triggers are fi
 | slab `area`, `gross_area` | quantity-set area differs by more than 1 % | low |
 | slab values | restoring the original vertices would make the outline invalid; the snapped outline is used | low |
 | façade segment | supported by a wall without an IsExternal property | medium |
+| opening `clear_height` | the element above a sample is inclined by more than 1 degree | medium |
 | façade segment | inherits the lowest of: slab outline, floor-to-floor, true north | |
 | column | reported by the proxy rule (IfcBuildingElementProxy or IfcMember) | medium |
 | column | lean could not be measured | medium |

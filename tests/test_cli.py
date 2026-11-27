@@ -63,7 +63,7 @@ def test_validate_command(tmp_path):
     assert rc == 0, err
     rc, stdout, _ = run("validate", out)
     assert rc == 0 and "valid" in stdout
-    out.write_text('{"schema": "lynxtrace/0.1"}', encoding="utf-8")
+    out.write_text('{"schema": "lynxtrace/0.2"}', encoding="utf-8")
     rc, stdout, err = run("validate", out)
     assert rc == 2 and "invalid" in stdout and no_traceback(err)
     out.write_text("not json", encoding="utf-8")

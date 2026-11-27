@@ -37,13 +37,13 @@ All constants live in `src/lynxtrace/tolerances.py`.
 - Z_top is the highest vertex Z of all IfcSlab elements (any type) and all IfcRoof elements and their parts (Q10).
 - Z_base is the top Z of the eligible slab whose top is lowest (Q9). Eligible: IfcSlab of type FLOOR or BASESLAB (type from the occurrence or its type object). If none exists, slabs with no type or NOTDEFINED are used and the confidence is medium (Q8).
 - Evidence: the element that sets Z_top and the element that sets Z_base.
-- `building.storey_count` is the number of storeys that contain at least one IfcSlab other than LANDING (Q11).
+- `building.storey_count` is the number of storeys that contain at least one floor slab (7.3). A storey with only roof slabs does not count.
 
 ## 7.3 Slab dimensions, per storey
 
-- The slabs of a storey are its IfcSlab elements except type LANDING. A slab with no type or NOTDEFINED is included and the confidence is medium. A roof slab contained in a floor storey is included, as the specification says (Q12).
+- **Floor slabs and roof slabs** (addendum 2, B1). A roof slab is an IfcSlab whose predefined type is ROOF, or that is a part of an IfcRoof (any aggregate ancestor, Q49). A floor slab is any other IfcSlab except LANDING. The slabs of a storey for every value below are its floor slabs. A floor slab with no type or NOTDEFINED is included and the confidence is medium. Roof slabs are listed per storey under `roof_slabs` (GlobalId and plan outline); they still set Z_top and the top floor-to-floor (7.1, 7.2) and still count as the slab above (A1). A storey with only roof slabs returns `null` slab values with the reason "the storey contains only roof slabs".
 - The plan shapes of these slabs are united (see General). `outline` is the exterior ring of the largest resulting polygon, counter-clockwise, collinear vertices merged, starting at the vertex with the lowest Y and then the lowest X. Other polygons are listed in `outlines_other`.
-- `gross_area` is the area inside the exterior ring. `area` is that minus the holes. `holes` gives their count and total area (`{"count": n, "area": a}`, Q34).
+- `gross_area` is the area inside the exterior ring. `area` is that minus the holes. `holes` gives their count and total area (`{"count": n, "area": a}`, Q34). An interior ring below 0.01 m², or narrower than 5 mm (it vanishes under an inward buffer of 2.5 mm), is too small to be an opening: it is filled into `area`, not counted, and listed in a `HOLE_IGNORED` warning (addendum 2, B3).
 - `length` and `width` are the long and short sides of the minimum-area rotated rectangle of the outline.
 - `thickness`: each slab's vertical extent. Thicknesses that agree within 1 mm form a group; the group with the largest plan area wins; its area-weighted mean is reported (Q15). If the slabs differ by more than 5 mm, a warning lists them.
 - Cross-check (Q13, Q14): for IFC4 files, each slab's `Qto_SlabBaseQuantities` `Width` (thickness), `GrossArea` and `NetArea` are compared with that slab's own geometry. More than 10 mm or 1 % apart: low confidence and a warning. A slab without the quantity set: medium ("no cross-check available"). IFC2X3 files are not cross-checked yet, because the IFC2X3 quantity names could not be verified.
@@ -65,7 +65,7 @@ All constants live in `src/lynxtrace/tolerances.py`.
 Every façade segment carries an `opening` object: the opening dimensions of that part of the façade.
 
 - `length`: the segment length, the slab-edge run available to the façade.
-- `clear_height`: the underside of the slab above minus the top of this storey's slab. It is sampled on vertical lines at the segment's quarter points and midpoint, 0.25 m inside the outline. At each sample, the top is the highest point of this storey's slabs, and the underside is the lowest bottom of any element above it by more than 1 mm: an IfcSlab other than LANDING, or an IfcRoof or its parts, from any storey (Q41). The smallest value over the samples is reported (Q42). Samples outside the outline or off this storey's slab are skipped; with no slab or roof above any sample the value is `null` with a reason.
+- `clear_height`: the underside of the slab above minus the top of this storey's slab. It is sampled on vertical lines at the segment's quarter points and midpoint, 0.25 m inside the outline. At each sample, the top is the highest point of this storey's slabs, and the underside is the lowest bottom of any element above it by more than 1 mm: an IfcSlab other than LANDING, or an IfcRoof or its parts, from any storey (Q41). The smallest value over the samples is reported (Q42). If the element above a sample is inclined by more than 1 degree, the value is kept, its confidence is at most medium, and the method text says that it holds at the sample points only (addendum 2, B1; Q50). Samples outside the outline or off this storey's slab are skipped; with no slab or roof above any sample the value is `null` with a reason.
 - `floor_to_floor`: the segment's `height`.
 - `area`: `length` × `clear_height`.
 - `slab_top`: the top of this storey's slab at the deciding sample.

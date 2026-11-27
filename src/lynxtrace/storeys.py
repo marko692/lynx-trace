@@ -115,6 +115,29 @@ def slab_type(slab) -> str | None:
     return t
 
 
+def is_roof_part(slab) -> bool:
+    """True when an IfcRoof is an aggregate ancestor of the slab (IfcRelAggregates), Q49."""
+    agg = ifcopenshell.util.element.get_aggregate(slab)
+    seen = set()
+    while agg is not None and agg.id() not in seen:
+        seen.add(agg.id())
+        if agg.is_a("IfcRoof"):
+            return True
+        agg = ifcopenshell.util.element.get_aggregate(agg)
+    return False
+
+
+def slab_class(slab) -> str:
+    """'landing', 'roof' or 'floor' (addendum 2, B1). A roof slab is typed ROOF or is a part of an IfcRoof;
+    a floor slab is any other IfcSlab except LANDING."""
+    t = slab_type(slab)
+    if t == "LANDING":
+        return "landing"
+    if t == "ROOF" or is_roof_part(slab):
+        return "roof"
+    return "floor"
+
+
 def building_height(slabs, roofs, meshes: dict, log: Log):
     """Return (height value object, z_top, z_top element GlobalId) per spec 7.2 and Q8 to Q10."""
     top_cands = [(meshes[e.GlobalId].zmax, e) for e in list(slabs) + list(roofs)
@@ -130,7 +153,7 @@ def building_height(slabs, roofs, meshes: dict, log: Log):
         t = slab_type(s)
         if t in FLOOR_TYPES:
             typed.append((m.zmax, s))
-        elif t in UNTYPED:
+        elif t in UNTYPED and slab_class(s) == "floor":
             untyped.append((m.zmax, s))
     if typed:
         z_base, base_el = min(typed, key=lambda t: (t[0], t[1].GlobalId))

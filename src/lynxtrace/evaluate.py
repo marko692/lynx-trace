@@ -33,7 +33,7 @@ KIND = {  # parameter -> kind of comparison
     "site.map_conversion.eastings": "length", "site.map_conversion.northings": "length",
     "site.map_conversion.orthogonal_height": "length", "site.map_conversion.rotation": "angle",
     "site.map_conversion.scale": "ratio", "site.map_conversion.crs": "text",
-    "storey.elevation": "length", "storey.floor_to_floor": "length",
+    "storey.elevation": "length", "storey.floor_to_floor": "length", "storey.roof_slabs.count": "count",
     "slab.area": "area", "slab.gross_area": "area", "slab.length": "length", "slab.width": "length",
     "slab.thickness": "length", "slab.holes.count": "count", "slab.holes.area": "area",
     "facade.segment": "segment", "facade.azimuth": "angle", "facade.height": "length",
@@ -138,6 +138,8 @@ def scalar_value(doc: dict, parameter: str, storey: str):
         return _vo(st.get("elevation"))
     if parameter == "storey.floor_to_floor":
         return _vo(st.get("floor_to_floor"))
+    if parameter == "storey.roof_slabs.count":
+        return len(st["roof_slabs"]) if "roof_slabs" in st else None
     if parameter in SCALAR_FACADE:
         return _vo(_get(st, "facade", parameter.split(".")[-1]))
     sl = st.get("slab", {})

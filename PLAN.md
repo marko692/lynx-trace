@@ -111,7 +111,7 @@ Specification: `SPEC.md`, `SPEC_ADDENDUM_1.md`, `SPEC_ADDENDUM_2.md` (this one w
 
 | | Content (addendum section) | Status |
 |---|---|---|
-| N1 | Floor slabs and roof slabs (B1 Musts), small holes ignored (B3), fixture `S5_roof_slabs` and its roof-parts variant, schema 0.2 started | |
+| N1 | Floor slabs and roof slabs (B1 Musts), small holes ignored (B3), fixture `S5_roof_slabs` and its roof-parts variant, schema 0.2 started | done |
 | N2 | One floor plate from several slabs (B2), fixture `S6_split_slabs` and two variants | |
 | N3 | Same result on every operating system (B4): stable order, `compare --tolerance`, causes of finding 5, CI workflow file, wording | |
 | N4 | Ground truth an architect can finish (B5 Musts) and the architect pack (B6) | |
@@ -195,3 +195,7 @@ One commit per milestone, tests with the code. The "Done when" list of the adden
 ### Questions to record as the work reaches them
 
 Q38 decided again (N1); Q39 closed by B3 (N1); roof part = any IfcRoof aggregate ancestor (N1); inclination of the element above taken from the hit face (N1); the B2 method in Shapely, its touch tolerance and how each other outline's relation is chosen (N2); wall cover measured as area of the union of wall footprints inside the bridge (N2); sort keys (N3); `compare --tolerance` matching rules (N3); scope format and how the architect names the façade for openings (N4); totals removed from synthetic ground truth too (N4); what counts as a dirty working tree for `--final` (N5); schema 0.2 started in N1 rather than N6 (N1); window and door counts per band (N6); the façade-line question beside Q40 (N6).
+
+### v0.2 progress log
+
+- N1 (27 Nov 2026): roof and floor slabs separated (B1), `roof_slabs` per storey, clear height under inclined elements at most medium, holes below 0.01 m² or 5 mm ignored (B3); fixtures `S5_roof_slabs` and `S5_roof_slabs_roofparts`; schema 0.2 and version 0.2.0 started (Q51); `docs/definition-changes.md` started with B1 and B3. Questions Q38 (decided again), Q39 (closed), Q49 to Q52.

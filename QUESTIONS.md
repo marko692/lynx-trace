@@ -195,3 +195,22 @@ Addendum A4 asks that the top two storeys are set back on one side. Choice: stor
 Choice: a window or door is listed on a segment only when its host wall, found through IfcRelFillsElement, IfcOpeningElement and IfcRelVoidsElement, is one of the segment's supporting walls; its centre along the segment lies within the segment; and its lowest point lies in the storey's band (slab top to slab top plus floor-to-floor). Windows without that relationship are not listed. `position` is the centre along the segment from its start; `start` and `end` its extent; `width` = end − start; `sill_height` = lowest point minus the slab top; `height` = vertical extent; all from the element's own geometry, which may include the frame. Confidence is medium when the host wall has no IsExternal property.
 
 **Q38 decision (26 Nov 2026).** (closed by the project lead) Keep definition 7.3 as specified: roof slabs contained in a floor storey stay in that storey's slab values, including the vertical-extent thickness and the clear heights that become `null` above them. Revisit once blind ground truth for the public models exists.
+
+## Added for addendum 2 (v0.2)
+
+**Q38 decided again (27 Nov 2026, addendum 2 B1).** (closed by the project lead, on the date addendum 2 was handed over; this replaces the decision of 26 November)
+Roof slabs (IfcSlab typed ROOF, or a part of an IfcRoof) are left out of storey slab values, façade segments, façade planes and the footprint. They still set Z_top and the top storey's floor-to-floor, and still count as the slab above (Q41). Each storey lists them under `roof_slabs`; a storey with only roof slabs returns `null` slab values and does not count in `storey_count`. Reason: the ground-truth protocol asks the architect to measure by the same definition, so blind measurement cannot reveal a definition that is wrong in practice, and a change made after ground truth exists would look like tuning.
+
+**Q39 closed by addendum 2 B3.** An interior ring below 0.01 m², or narrower than 5 mm (it vanishes under an inward buffer of 2.5 mm), is not a hole: it is filled into the net area, not counted, and listed in a `HOLE_IGNORED` warning with its area and width.
+
+**Q49. Which slabs are parts of an IfcRoof.** (open)
+Choice: a slab is a roof part when any aggregate ancestor (IfcRelAggregates, followed upwards) is an IfcRoof, not only its direct parent.
+
+**Q50. When the element above is "inclined".** (open)
+Choice: at each valid sample, the face hit from below on the lowest element above gives the slope (angle of its normal from vertical). If any sample's element above is inclined by more than 1 degree, the clear height keeps its value, its confidence is at most medium, and the method text says that it holds at the sample points only.
+
+**Q51. Schema 0.2 starts in N1.** (open)
+Addendum 2 B9 places schema 0.2 and package version 0.2.0 in N6, but N1 already changes the output (`roof_slabs`). Choice: `lynxtrace-0.2.schema.json` and version 0.2.0 start in N1 and are completed in N6. The 0.1 schema file is kept; `validate` checks a document against the version it declares, and the Grasshopper reader accepts both.
+
+**Q52. Fixture S5 geometry.** (open)
+Choice: the attic floor slab lies 0.1 m inside the storey below (as in P05); the two roof slabs are 35-degree extrusions of their (y, z) cross-section along X, 0.25 m thick perpendicular to the roof, with a 0.5 m overhang. Their undersides are planes, so the clear heights under them are analytic. The roof-parts variant writes the same two slabs untyped as parts of an IfcRoof.

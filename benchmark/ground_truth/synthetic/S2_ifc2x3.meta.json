@@ -309,7 +309,8 @@
           }
         ],
         "roof": null,
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       },
       {
         "name": "Level 2",
@@ -605,7 +606,8 @@
           }
         ],
         "roof": null,
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       },
       {
         "name": "Level 3",
@@ -901,7 +903,8 @@
           }
         ],
         "roof": null,
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       },
       {
         "name": "Level 4",
@@ -1218,7 +1221,8 @@
           "thickness": 0.3,
           "top": 13.2
         },
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       }
     ],
     "schema": "IFC2X3",

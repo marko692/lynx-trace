@@ -224,7 +224,8 @@
           "thickness": 0.3,
           "top": 3.3
         },
-        "terraces": []
+        "terraces": [],
+        "pitched": []
       }
     ],
     "schema": "IFC4",

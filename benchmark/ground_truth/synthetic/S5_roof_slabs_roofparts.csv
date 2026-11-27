@@ -1,0 +1,100 @@
+parameter,storey,x1,y1,x2,y2,value,unit,note
+building.height,,,,,,6.506024,m,
+building.storey_count,,,,,,2.000000,1,
+building.footprint.length,,,,,,10.000000,m,
+building.footprint.width,,,,,,8.000000,m,
+building.footprint.rotation,,,,,,90.000000,deg,
+project.true_north.angle,,,,,,0.000000,deg,
+site.latitude,,,,,,46.056900,deg,
+site.longitude,,,,,,14.505800,deg,
+site.elevation,,,,,,295.000000,m,
+storey.elevation,1,,,,,0.000000,m,
+storey.floor_to_floor,1,,,,,3.000000,m,
+storey.roof_slabs.count,1,,,,,0.000000,1,
+slab.gross_area,1,,,,,80.000000,m2,
+slab.area,1,,,,,80.000000,m2,
+slab.length,1,,,,,10.000000,m,
+slab.width,1,,,,,8.000000,m,
+slab.thickness,1,,,,,0.250000,m,
+slab.holes.count,1,,,,,0.000000,1,
+slab.holes.area,1,,,,,0.000000,m2,
+facade.segment,1,0.000000,0.000000,10.000000,0.000000,10.000000,m,
+facade.azimuth,1,0.000000,0.000000,10.000000,0.000000,180.000000,deg,
+facade.height,1,0.000000,0.000000,10.000000,0.000000,3.000000,m,
+facade.wall_coverage,1,0.000000,0.000000,10.000000,0.000000,0.975000,1,
+facade.offset,1,0.000000,0.000000,10.000000,0.000000,0.000000,m,
+facade.opening_height,1,0.000000,0.000000,10.000000,0.000000,2.800000,m,clear height: underside of the slab or roof above minus this storey's slab top
+facade.segment,1,10.000000,0.000000,10.000000,8.000000,8.000000,m,
+facade.azimuth,1,10.000000,0.000000,10.000000,8.000000,90.000000,deg,
+facade.height,1,10.000000,0.000000,10.000000,8.000000,3.000000,m,
+facade.wall_coverage,1,10.000000,0.000000,10.000000,8.000000,0.968750,1,
+facade.offset,1,10.000000,0.000000,10.000000,8.000000,0.000000,m,
+facade.opening_height,1,10.000000,0.000000,10.000000,8.000000,2.800000,m,clear height: underside of the slab or roof above minus this storey's slab top
+facade.segment,1,10.000000,8.000000,0.000000,8.000000,10.000000,m,
+facade.azimuth,1,10.000000,8.000000,0.000000,8.000000,0.000000,deg,
+facade.height,1,10.000000,8.000000,0.000000,8.000000,3.000000,m,
+facade.wall_coverage,1,10.000000,8.000000,0.000000,8.000000,0.975000,1,
+facade.offset,1,10.000000,8.000000,0.000000,8.000000,0.000000,m,
+facade.opening_height,1,10.000000,8.000000,0.000000,8.000000,2.800000,m,clear height: underside of the slab or roof above minus this storey's slab top
+facade.segment,1,0.000000,8.000000,0.000000,0.000000,8.000000,m,
+facade.azimuth,1,0.000000,8.000000,0.000000,0.000000,270.000000,deg,
+facade.height,1,0.000000,8.000000,0.000000,0.000000,3.000000,m,
+facade.wall_coverage,1,0.000000,8.000000,0.000000,0.000000,0.968750,1,
+facade.offset,1,0.000000,8.000000,0.000000,0.000000,0.000000,m,
+facade.opening_height,1,0.000000,8.000000,0.000000,0.000000,2.800000,m,clear height: underside of the slab or roof above minus this storey's slab top
+facade.total_length,1,,,,,36.000000,m,
+facade.total_opening_area,1,,,,,100.800000,m2,
+storey.elevation,2,,,,,3.000000,m,
+storey.floor_to_floor,2,,,,,3.506024,m,
+storey.roof_slabs.count,2,,,,,2.000000,1,
+slab.gross_area,2,,,,,76.440000,m2,
+slab.area,2,,,,,76.440000,m2,
+slab.length,2,,,,,9.800000,m,
+slab.width,2,,,,,7.800000,m,
+slab.thickness,2,,,,,0.200000,m,
+slab.holes.count,2,,,,,0.000000,1,
+slab.holes.area,2,,,,,0.000000,m2,
+facade.segment,2,0.100000,0.100000,9.900000,0.100000,9.800000,m,
+facade.azimuth,2,0.100000,0.100000,9.900000,0.100000,180.000000,deg,
+facade.height,2,0.100000,0.100000,9.900000,0.100000,3.506024,m,
+facade.wall_coverage,2,0.100000,0.100000,9.900000,0.100000,0.000000,1,
+facade.offset,2,0.100000,0.100000,9.900000,0.100000,null,m,expected null: no supporting wall
+facade.opening_height,2,0.100000,0.100000,9.900000,0.100000,0.645073,m,clear height: underside of the slab or roof above minus this storey's slab top
+facade.segment,2,9.900000,0.100000,9.900000,7.900000,7.800000,m,
+facade.azimuth,2,9.900000,0.100000,9.900000,7.900000,90.000000,deg,
+facade.height,2,9.900000,0.100000,9.900000,7.900000,3.506024,m,
+facade.wall_coverage,2,9.900000,0.100000,9.900000,7.900000,0.000000,1,
+facade.offset,2,9.900000,0.100000,9.900000,7.900000,null,m,expected null: no supporting wall
+facade.opening_height,2,9.900000,0.100000,9.900000,7.900000,1.835425,m,clear height: underside of the slab or roof above minus this storey's slab top
+facade.segment,2,9.900000,7.900000,0.100000,7.900000,9.800000,m,
+facade.azimuth,2,9.900000,7.900000,0.100000,7.900000,0.000000,deg,
+facade.height,2,9.900000,7.900000,0.100000,7.900000,3.506024,m,
+facade.wall_coverage,2,9.900000,7.900000,0.100000,7.900000,0.000000,1,
+facade.offset,2,9.900000,7.900000,0.100000,7.900000,null,m,expected null: no supporting wall
+facade.opening_height,2,9.900000,7.900000,0.100000,7.900000,0.645073,m,clear height: underside of the slab or roof above minus this storey's slab top
+facade.segment,2,0.100000,7.900000,0.100000,0.100000,7.800000,m,
+facade.azimuth,2,0.100000,7.900000,0.100000,0.100000,270.000000,deg,
+facade.height,2,0.100000,7.900000,0.100000,0.100000,3.506024,m,
+facade.wall_coverage,2,0.100000,7.900000,0.100000,0.100000,0.000000,1,
+facade.offset,2,0.100000,7.900000,0.100000,0.100000,null,m,expected null: no supporting wall
+facade.opening_height,2,0.100000,7.900000,0.100000,0.100000,1.835425,m,clear height: underside of the slab or roof above minus this storey's slab top
+facade.total_length,2,,,,,35.200000,m,
+facade.total_opening_area,2,,,,,41.276061,m2,
+facade.plane,,0.000000,0.000000,10.000000,0.000000,3.000000,m,value = plane height; x1..y2 = plan extent
+facade.plane.length,,0.000000,0.000000,10.000000,0.000000,10.000000,m,
+facade.plane,,10.000000,0.000000,10.000000,8.000000,3.000000,m,value = plane height; x1..y2 = plan extent
+facade.plane.length,,10.000000,0.000000,10.000000,8.000000,8.000000,m,
+facade.plane,,10.000000,8.000000,0.000000,8.000000,3.000000,m,value = plane height; x1..y2 = plan extent
+facade.plane.length,,10.000000,8.000000,0.000000,8.000000,10.000000,m,
+facade.plane,,0.000000,8.000000,0.000000,0.000000,3.000000,m,value = plane height; x1..y2 = plan extent
+facade.plane.length,,0.000000,8.000000,0.000000,0.000000,8.000000,m,
+facade.plane,,0.100000,0.100000,9.900000,0.100000,3.506024,m,value = plane height; x1..y2 = plan extent
+facade.plane.length,,0.100000,0.100000,9.900000,0.100000,9.800000,m,
+facade.plane,,9.900000,0.100000,9.900000,7.900000,3.506024,m,value = plane height; x1..y2 = plan extent
+facade.plane.length,,9.900000,0.100000,9.900000,7.900000,7.800000,m,
+facade.plane,,9.900000,7.900000,0.100000,7.900000,3.506024,m,value = plane height; x1..y2 = plan extent
+facade.plane.length,,9.900000,7.900000,0.100000,7.900000,9.800000,m,
+facade.plane,,0.100000,7.900000,0.100000,0.100000,3.506024,m,value = plane height; x1..y2 = plan extent
+facade.plane.length,,0.100000,7.900000,0.100000,0.100000,7.800000,m,
+building.open_facade.total_length,,,,,,71.200000,m,
+building.open_facade.total_area,,,,,,231.412038,m2,

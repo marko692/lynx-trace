@@ -1,0 +1,1007 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lynx-craft.com/schema/lynxtrace-0.2.schema.json",
+  "title": "LYNX TRACE result document, version 0.2",
+  "description": "Building parameters for parametric facade design, extracted from one IFC model. Units: metres, square metres, decimal degrees. Coordinates are in the IFC project coordinate system, Z up.",
+  "type": "object",
+  "required": [
+    "schema",
+    "source",
+    "project",
+    "site",
+    "building",
+    "storeys",
+    "log"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lynxtrace/0.2"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256",
+        "bytes",
+        "ifc_schema",
+        "application"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ifc_schema": {
+          "type": "string"
+        },
+        "application": {
+          "type": "string",
+          "description": "Authoring application, from the file header and from IfcApplication."
+        },
+        "application_details": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "header_originating_system": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "header_preprocessor_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ifc_applications": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "full_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "identifier": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "developer": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "true_north"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "global_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "true_north": {
+          "$ref": "#/$defs/value"
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "required": [
+        "latitude",
+        "longitude",
+        "elevation",
+        "map_conversion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "global_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latitude": {
+          "$ref": "#/$defs/value"
+        },
+        "longitude": {
+          "$ref": "#/$defs/value"
+        },
+        "elevation": {
+          "$ref": "#/$defs/value"
+        },
+        "map_conversion": {
+          "$ref": "#/$defs/value"
+        }
+      }
+    },
+    "building": {
+      "type": "object",
+      "required": [
+        "height",
+        "storey_count",
+        "footprint",
+        "open_facade",
+        "facade_planes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "global_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "height": {
+          "$ref": "#/$defs/value"
+        },
+        "storey_count": {
+          "$ref": "#/$defs/value"
+        },
+        "footprint": {
+          "type": "object",
+          "required": [
+            "length",
+            "width",
+            "rotation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "length": {
+              "$ref": "#/$defs/value"
+            },
+            "width": {
+              "$ref": "#/$defs/value"
+            },
+            "rotation": {
+              "$ref": "#/$defs/value"
+            }
+          }
+        },
+        "open_facade": {
+          "type": "object",
+          "required": [
+            "total_length",
+            "total_area"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "total_length": {
+              "$ref": "#/$defs/value"
+            },
+            "total_area": {
+              "$ref": "#/$defs/value"
+            }
+          }
+        },
+        "facade_planes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facade_plane"
+          }
+        }
+      }
+    },
+    "storeys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/storey"
+      }
+    },
+    "log": {
+      "type": "object",
+      "required": [
+        "lynxtrace_version",
+        "ifcopenshell_version",
+        "element_counts",
+        "warnings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lynxtrace_version": {
+          "type": "string"
+        },
+        "ifcopenshell_version": {
+          "type": "string"
+        },
+        "python_version": {
+          "type": "string"
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "element_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "timings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "globalid": {
+      "type": "string",
+      "pattern": "^[0-9A-Za-z_$]{22}$"
+    },
+    "point2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "point3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "value": {
+      "description": "A value object. Either a computed value with unit, method, evidence and confidence, or value null with a reason.",
+      "type": "object",
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "properties": {
+        "value": {},
+        "unit": {
+          "enum": [
+            "m",
+            "m2",
+            "deg",
+            "1",
+            ""
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          }
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumed": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "value": {
+            "const": null
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      },
+      "else": {
+        "required": [
+          "unit",
+          "method",
+          "confidence"
+        ],
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "facade_segment": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "length",
+        "height",
+        "azimuth",
+        "plane",
+        "wall_coverage",
+        "offset_slab_to_wall",
+        "method",
+        "evidence",
+        "confidence",
+        "opening"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/point2"
+        },
+        "end": {
+          "$ref": "#/$defs/point2"
+        },
+        "length": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "azimuth": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "plane": {
+          "type": "object",
+          "required": [
+            "origin",
+            "normal"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "origin": {
+              "$ref": "#/$defs/point3"
+            },
+            "normal": {
+              "$ref": "#/$defs/point3"
+            }
+          }
+        },
+        "wall_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "offset_slab_to_wall": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "supporting_walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          }
+        },
+        "reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          },
+          "minItems": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "opening": {
+          "$ref": "#/$defs/opening"
+        },
+        "existing_openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/existing_opening"
+          }
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "required": [
+        "position",
+        "base_z",
+        "top_z",
+        "section",
+        "shape",
+        "method",
+        "evidence",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "global_id": {
+          "$ref": "#/$defs/globalid"
+        },
+        "ifc_class": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/point2"
+        },
+        "base_z": {
+          "type": "number"
+        },
+        "top_z": {
+          "type": "number"
+        },
+        "section": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "shape": {
+          "enum": [
+            "rectangular",
+            "circular",
+            "other"
+          ]
+        },
+        "fill_ratio": {
+          "type": "number"
+        },
+        "inclined": {
+          "type": "boolean"
+        },
+        "lean": {
+          "type": "number",
+          "description": "Lean from vertical, degrees."
+        },
+        "bottom_point": {
+          "$ref": "#/$defs/point3"
+        },
+        "top_point": {
+          "$ref": "#/$defs/point3"
+        },
+        "spans_storeys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          },
+          "minItems": 2
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          },
+          "minItems": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "storey": {
+      "type": "object",
+      "required": [
+        "name",
+        "global_id",
+        "elevation",
+        "floor_to_floor",
+        "slab",
+        "roof_slabs",
+        "facade",
+        "facade_segments",
+        "columns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "global_id": {
+          "$ref": "#/$defs/globalid"
+        },
+        "elevation": {
+          "$ref": "#/$defs/value"
+        },
+        "floor_to_floor": {
+          "$ref": "#/$defs/value"
+        },
+        "slab": {
+          "type": "object",
+          "required": [
+            "outline",
+            "area",
+            "gross_area",
+            "length",
+            "width",
+            "thickness",
+            "holes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outline": {
+              "$ref": "#/$defs/value"
+            },
+            "outlines_other": {
+              "$ref": "#/$defs/value"
+            },
+            "area": {
+              "$ref": "#/$defs/value"
+            },
+            "gross_area": {
+              "$ref": "#/$defs/value"
+            },
+            "length": {
+              "$ref": "#/$defs/value"
+            },
+            "width": {
+              "$ref": "#/$defs/value"
+            },
+            "thickness": {
+              "$ref": "#/$defs/value"
+            },
+            "holes": {
+              "$ref": "#/$defs/value"
+            }
+          }
+        },
+        "facade_segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facade_segment"
+          }
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "facade": {
+          "type": "object",
+          "required": [
+            "total_length",
+            "total_opening_area"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "total_length": {
+              "$ref": "#/$defs/value"
+            },
+            "total_opening_area": {
+              "$ref": "#/$defs/value"
+            }
+          }
+        },
+        "roof_slabs": {
+          "description": "Roof slabs contained in the storey (IfcSlab typed ROOF or part of an IfcRoof); they are left out of the storey's slab values but still set Z_top and count as the slab above (addendum 2, B1).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "global_id",
+              "outline"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "global_id": {
+                "$ref": "#/$defs/globalid"
+              },
+              "outline": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "$ref": "#/$defs/point2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "warning": {
+      "type": "object",
+      "required": [
+        "code",
+        "message",
+        "global_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "message": {
+          "type": "string"
+        },
+        "global_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "opening": {
+      "description": "Façade opening of a segment (addendum 1, A1).",
+      "type": "object",
+      "required": [
+        "length",
+        "clear_height",
+        "floor_to_floor",
+        "area",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "length": {
+          "type": "number",
+          "minimum": 0
+        },
+        "clear_height": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "floor_to_floor": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "area": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "slab_top": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          }
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "facade_plane": {
+      "description": "Segments of all storeys on one vertical plane (addendum 1, A2).",
+      "type": "object",
+      "required": [
+        "origin",
+        "direction",
+        "normal",
+        "azimuth",
+        "extent",
+        "length",
+        "height",
+        "storey_levels",
+        "segments",
+        "columns_along",
+        "method",
+        "evidence",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/point3"
+        },
+        "direction": {
+          "$ref": "#/$defs/point2"
+        },
+        "normal": {
+          "$ref": "#/$defs/point3"
+        },
+        "azimuth": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "extent": {
+          "type": "object",
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "$ref": "#/$defs/point2"
+            },
+            "end": {
+              "$ref": "#/$defs/point2"
+            }
+          }
+        },
+        "length": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "area": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "storey_levels": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "storey_index",
+              "segment_position"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "storey_index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "segment_position": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "columns_along": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "distance",
+              "global_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "distance": {
+                "type": "number"
+              },
+              "global_id": {
+                "$ref": "#/$defs/globalid"
+              },
+              "storey_index": {
+                "type": "integer"
+              },
+              "offset": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "bays": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          },
+          "minItems": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "existing_opening": {
+      "description": "A window or door in a wall that supports the segment (addendum 1, A3).",
+      "type": "object",
+      "required": [
+        "global_id",
+        "ifc_class",
+        "center",
+        "position",
+        "width",
+        "sill_height",
+        "height",
+        "evidence",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "global_id": {
+          "$ref": "#/$defs/globalid"
+        },
+        "ifc_class": {
+          "type": "string"
+        },
+        "center": {
+          "$ref": "#/$defs/point2"
+        },
+        "position": {
+          "type": "number"
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sill_height": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/globalid"
+          },
+          "minItems": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    }
+  }
+}

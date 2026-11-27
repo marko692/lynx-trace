@@ -1,0 +1,231 @@
+{
+  "id": "S5_roof_slabs_roofparts",
+  "class": "synthetic",
+  "base": "S5_roof_slabs",
+  "variant": "roofparts",
+  "ifc_file": "benchmark/synthetic/S5_roof_slabs_roofparts.ifc",
+  "sha256": "ce550a65b708d0eec6017ff9ffa64fb991f4850339a2fcfec8e87d65010788d9",
+  "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
+  "date": "2026-11-26",
+  "tool": "LYNX TRACE fixture generator 0.1",
+  "description": "Two storeys; the attic contains one FLOOR slab and two pitched slabs typed ROOF (35 degrees) with a 0.5 m overhang. Roof slabs are left out of storey slab values but set the building height and count as the slab above. Variant: the two roof slabs are untyped parts of an IfcRoof.",
+  "parameters": {
+    "id": "S5_roof_slabs_roofparts",
+    "base_id": "S5_roof_slabs",
+    "variant": "roofparts",
+    "description": "Two storeys; the attic contains one FLOOR slab and two pitched slabs typed ROOF (35 degrees) with a 0.5 m overhang. Roof slabs are left out of storey slab values but set the building height and count as the slab above. Variant: the two roof slabs are untyped parts of an IfcRoof.",
+    "storeys": [
+      {
+        "name": "Ground floor",
+        "elevation": 0.0,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                8
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "BASESLAB",
+            "holes": [],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": ""
+          }
+        ],
+        "walls": [
+          {
+            "footprint": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                9.75,
+                0.0
+              ],
+              [
+                9.75,
+                0.25
+              ],
+              [
+                0.0,
+                0.25
+              ]
+            ],
+            "base": 0.0,
+            "height": 2.8,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                10.0,
+                0.0
+              ],
+              [
+                10.0,
+                7.75
+              ],
+              [
+                9.75,
+                7.75
+              ],
+              [
+                9.75,
+                0.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 2.8,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                10.0,
+                8.0
+              ],
+              [
+                0.25,
+                8.0
+              ],
+              [
+                0.25,
+                7.75
+              ],
+              [
+                10.0,
+                7.75
+              ]
+            ],
+            "base": 0.0,
+            "height": 2.8,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                0.0,
+                8.0
+              ],
+              [
+                0.0,
+                0.25
+              ],
+              [
+                0.25,
+                0.25
+              ],
+              [
+                0.25,
+                8.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 2.8,
+            "external": true,
+            "openings": []
+          }
+        ],
+        "curtain_walls": [],
+        "columns": [],
+        "roof": null,
+        "terraces": [],
+        "pitched": []
+      },
+      {
+        "name": "Attic",
+        "elevation": 3.0,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0.1,
+                0.1
+              ],
+              [
+                9.9,
+                0.1
+              ],
+              [
+                9.9,
+                7.9
+              ],
+              [
+                0.1,
+                7.9
+              ]
+            ],
+            "thickness": 0.2,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": ""
+          }
+        ],
+        "walls": [],
+        "curtain_walls": [],
+        "columns": [],
+        "roof": null,
+        "terraces": [],
+        "pitched": [
+          {
+            "x0": -0.5,
+            "x1": 10.5,
+            "ya": -0.5,
+            "yb": 4.0,
+            "za": 3.049896230895145,
+            "zb": 6.200830152838838,
+            "tv": 0.305193647190364,
+            "ptype": "NOTDEFINED",
+            "roof_part": true
+          },
+          {
+            "x0": -0.5,
+            "x1": 10.5,
+            "ya": 4.0,
+            "yb": 8.5,
+            "za": 6.200830152838838,
+            "zb": 3.049896230895145,
+            "tv": 0.305193647190364,
+            "ptype": "NOTDEFINED",
+            "roof_part": true
+          }
+        ]
+      }
+    ],
+    "schema": "IFC4",
+    "unit": "m",
+    "true_north": 0.0,
+    "site_rotation": 0.0,
+    "site_offset": [
+      0.0,
+      0.0
+    ],
+    "latlon": [
+      46.0569,
+      14.5058
+    ],
+    "site_elevation": 295.0,
+    "map_conversion": null,
+    "write_elevation": true
+  }
+}
