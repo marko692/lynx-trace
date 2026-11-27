@@ -69,7 +69,12 @@ class Scope:
                 raise ValueError("scope_fixed_on is empty")
         except (ValueError, TypeError, KeyError) as exc:
             s.fixed = False
-            s.problem = f"scope not fixed yet ({exc})"
+            if "<" in str(raw):
+                s.problem = "scope not fixed yet: the metadata still holds placeholders"
+            elif not str(meta.get("scope_fixed_on", "")).strip():
+                s.problem = "scope not fixed yet: scope_fixed_on is empty"
+            else:
+                s.problem = f"scope not valid: {exc}"
         return s
 
     # -------------------------------------------------------------------------------------

@@ -95,10 +95,10 @@ No authored models yet. Architects add A01 to A04 to `benchmark/authored/` (see 
 
 | Model | Scope | Checks passed | Completeness | Traceability | Length and position deviation (median / p95 / max) | Angle deviation (median / p95 / max) | Processing time (median of runs) | Note |
 |---|---|---|---|---|---|---|---|---|
-| P05_AC20-FZK-Haus | scope not fixed yet (invalid literal for int() with base 10: '<index of the ground storey, the one with the main entrance>') | not yet measured | self-declared 100.0 % | 100.0 % | not yet measured | not yet measured | 2.39 s | ground-truth template not filled in yet |
-| P06_AC20-Institute-Var-2 | scope not fixed yet (invalid literal for int() with base 10: '<index of the ground storey, the one with the main entrance>') | not yet measured | self-declared 98.5 % | 100.0 % | not yet measured | not yet measured | 10.05 s | ground-truth template not filled in yet |
-| P07_Duplex_A_20110907 | scope not fixed yet (invalid literal for int() with base 10: '<index of the ground storey, the one with the main entrance>') | not yet measured | self-declared 67.3 % | 100.0 % | not yet measured | not yet measured | 1.65 s | ground-truth template not filled in yet |
-| P08_IFC_Schependomlaan | scope not fixed yet (invalid literal for int() with base 10: '<index of the ground storey, the one with the main entrance>') | not yet measured | self-declared 96.1 % | 100.0 % | not yet measured | not yet measured | 35.27 s | ground-truth template not filled in yet |
+| P05_AC20-FZK-Haus | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 100.0 % | 100.0 % | not yet measured | not yet measured | 2.39 s | ground-truth template not filled in yet |
+| P06_AC20-Institute-Var-2 | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 98.5 % | 100.0 % | not yet measured | not yet measured | 10.05 s | ground-truth template not filled in yet |
+| P07_Duplex_A_20110907 | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 67.3 % | 100.0 % | not yet measured | not yet measured | 1.65 s | ground-truth template not filled in yet |
+| P08_IFC_Schependomlaan | scope not fixed yet: the metadata still holds placeholders | not yet measured | self-declared 96.1 % | 100.0 % | not yet measured | not yet measured | 35.27 s | ground-truth template not filled in yet |
 
 Totals for this class (4 models): deviation not yet measured; completeness self-declared: 90.5 % (mean over 4 models); traceability 100.0 % (lowest of 4 models); processing time 6.22 s median, 35.27 s slowest (4 models).
 
