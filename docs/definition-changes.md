@@ -21,3 +21,12 @@ These changes were made after inspecting extractor output on P05 to P08. Those f
 - **Reason:** gaps between slabs can leave slivers that are not openings (Q39).
 - **Evidence:** P07 "Level 1" reported one hole of 0.00 m², a sliver 56 mm long and 0.43 mm wide.
 - **Affects:** P07, and any model whose slabs leave slivers; synthetic fixture S6_split_slabs (N2).
+
+### B2. One floor plate from several slabs
+
+- **Before:** the storey outline was the largest polygon of the plain union of its slabs; the others were listed as bare rings.
+- **After:** joints up to 0.05 m are closed; gaps up to 0.60 m are closed where walls cover at least 80 % of them and external walls make up at most half; the largest polygon is the floor plate. `slab.joined` reports the bridges; `outlines_other` items say why each polygon was not joined.
+- **Reason:** precast joints and slabs modelled room by room left the outline covering only part of a storey.
+- **Evidence:** P07 "Level 1": ten FLOOR slabs in four polygons of 64.91, 64.78, 25.42 and 25.42 m², 0.417 to 0.492 m apart; the outline covered one of the two dwellings. P08 "02 tweede verdieping": ten polygons with gaps of 0.010, 0.069 to 0.082 and 0.19 to 0.20 m, adding up to 338 m² against an outline of 235.59 m².
+- **Thresholds:** 0.05 m, 0.60 m and 80 % are conventions, set after looking at P07 and P08.
+- **Affects:** P07, P08 and any model whose floor slabs do not touch; synthetic fixtures S6_split_slabs and its two variants (new). The earlier synthetic fixtures are unchanged: their slabs touch or overlap.

@@ -642,6 +642,9 @@
             },
             "holes": {
               "$ref": "#/$defs/value"
+            },
+            "joined": {
+              "$ref": "#/$defs/value"
             }
           }
         },

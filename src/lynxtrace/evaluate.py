@@ -36,6 +36,8 @@ KIND = {  # parameter -> kind of comparison
     "storey.elevation": "length", "storey.floor_to_floor": "length", "storey.roof_slabs.count": "count",
     "slab.area": "area", "slab.gross_area": "area", "slab.length": "length", "slab.width": "length",
     "slab.thickness": "length", "slab.holes.count": "count", "slab.holes.area": "area",
+    "slab.joined.joints": "count", "slab.joined.wall_gaps": "count", "slab.joined.largest_gap": "length",
+    "slab.outlines_other.count": "count", "slab.outline_other": "area", "slab.outline_other.relation": "text",
     "facade.segment": "segment", "facade.azimuth": "angle", "facade.height": "length",
     "facade.wall_coverage": "coverage", "facade.offset": "length",
     "facade.opening_height": "length", "facade.total_length": "length", "facade.total_opening_area": "area",
@@ -148,6 +150,13 @@ def scalar_value(doc: dict, parameter: str, storey: str):
     if parameter in ("slab.holes.count", "slab.holes.area"):
         v = _vo(sl.get("holes"))
         return None if v is None else v.get(parameter.split(".")[-1])
+    if parameter.startswith("slab.joined."):
+        v = _vo(sl.get("joined"))
+        return None if v is None else v.get(parameter.split(".")[-1])
+    if parameter == "slab.outlines_other.count":
+        if _vo(sl.get("outline")) is None:
+            return None
+        return len(_vo(sl.get("outlines_other")) or [])
     return None
 
 
@@ -221,6 +230,7 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
     col_rows: dict[str, dict[tuple, list]] = {}
     plane_rows: dict[tuple, list] = {}
     eo_rows: dict[str, dict[tuple, list]] = {}
+    oo_rows: dict[str, dict[tuple, list]] = {}
     for r in rows:
         p = r["parameter"]
         if p in PLANE_PARAMS:
@@ -228,6 +238,9 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
             continue
         if p.startswith("facade.existing_opening"):
             eo_rows.setdefault(r["storey"], {}).setdefault((_f(r["x1"]), _f(r["y1"])), []).append(r)
+            continue
+        if p.startswith("slab.outline_other"):
+            oo_rows.setdefault(r["storey"], {}).setdefault((_f(r["x1"]), _f(r["y1"])), []).append(r)
             continue
         if p.startswith("facade.") and p not in SCALAR_FACADE:
             seg_rows.setdefault(r["storey"], {}).setdefault(
@@ -258,6 +271,22 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
             checks.append(Check("facade.plane", "", f"({e['start'][0]:.3f}, {e['start'][1]:.3f})-({e['end'][0]:.3f}, "
                                 f"{e['end'][1]:.3f})", None, pl["height"], None, "", False,
                                 "plane in the result has no ground-truth plane within 0.5 m"))
+    for sk, groups in sorted(oo_rows.items()):
+        st = _storey(doc, sk)
+        items = (_vo((st or {}).get("slab", {}).get("outlines_other")) or []) if st else []
+        cents = [_centroid(o["ring"]) for o in items]
+        gl = list(groups.items())
+        m = _match(gl, list(range(len(items))), lambda g: g[0], lambda j: cents[j])
+        for i, (key, grs) in enumerate(gl):
+            o = items[m[i]] if i in m else None
+            for r in grs:
+                k = f"({key[0]:.3f}, {key[1]:.3f})"
+                if o is None:
+                    checks.append(Check(r["parameter"], sk, k, _expected(r), None, None, "", False,
+                                        "no other outline in the result within 0.5 m of the centroid"))
+                    continue
+                act = o["area"] if r["parameter"] == "slab.outline_other" else o["relation"]
+                checks.append(_judge(r["parameter"], sk, k, KIND[r["parameter"]], _expected(r), act, tolerance_scale))
     for sk, groups in sorted(eo_rows.items()):
         st = _storey(doc, sk)
         eos = [o for s in (st.get("facade_segments", []) if st else []) for o in s.get("existing_openings", [])]
@@ -309,6 +338,19 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0) -> tuple[
                                         c["position"], None, "", False,
                                         "column in the result has no ground-truth column within 0.5 m"))
     return checks, unmatched
+
+
+def _centroid(ring):
+    a = cx = cy = 0.0
+    n = len(ring)
+    for i in range(n):
+        x1, y1 = ring[i]
+        x2, y2 = ring[(i + 1) % n]
+        f = x1 * y2 - x2 * y1
+        a += f
+        cx += (x1 + x2) * f
+        cy += (y1 + y2) * f
+    return (cx / (3 * a), cy / (3 * a)) if a else (ring[0][0], ring[0][1])
 
 
 def _seg_key(s):

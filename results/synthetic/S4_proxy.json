@@ -1415,7 +1415,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "3nJGABisnT9xpAvgd8PoDx"
           ],
@@ -1424,7 +1424,7 @@
         "area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "3nJGABisnT9xpAvgd8PoDx"
           ],
@@ -1433,7 +1433,7 @@
         "gross_area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "3nJGABisnT9xpAvgd8PoDx"
           ],
@@ -1473,6 +1473,20 @@
           },
           "unit": "m2",
           "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
+          "evidence": [
+            "3nJGABisnT9xpAvgd8PoDx"
+          ],
+          "confidence": "high"
+        },
+        "joined": {
+          "value": {
+            "joints": 0,
+            "wall_gaps": 0,
+            "largest_gap": null,
+            "walls": []
+          },
+          "unit": "m",
+          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
           "evidence": [
             "3nJGABisnT9xpAvgd8PoDx"
           ],
@@ -2014,7 +2028,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "14Xgw1EbLNJ9rj$0I4qpPz"
           ],
@@ -2023,7 +2037,7 @@
         "area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "14Xgw1EbLNJ9rj$0I4qpPz"
           ],
@@ -2032,7 +2046,7 @@
         "gross_area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "14Xgw1EbLNJ9rj$0I4qpPz"
           ],
@@ -2072,6 +2086,20 @@
           },
           "unit": "m2",
           "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
+          "evidence": [
+            "14Xgw1EbLNJ9rj$0I4qpPz"
+          ],
+          "confidence": "high"
+        },
+        "joined": {
+          "value": {
+            "joints": 0,
+            "wall_gaps": 0,
+            "largest_gap": null,
+            "walls": []
+          },
+          "unit": "m",
+          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
           "evidence": [
             "14Xgw1EbLNJ9rj$0I4qpPz"
           ],
@@ -2613,7 +2641,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "1P7p7soO5MsBlrZReiX9bV"
           ],
@@ -2622,7 +2650,7 @@
         "area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "1P7p7soO5MsBlrZReiX9bV"
           ],
@@ -2631,7 +2659,7 @@
         "gross_area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "1P7p7soO5MsBlrZReiX9bV"
           ],
@@ -2671,6 +2699,20 @@
           },
           "unit": "m2",
           "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
+          "evidence": [
+            "1P7p7soO5MsBlrZReiX9bV"
+          ],
+          "confidence": "high"
+        },
+        "joined": {
+          "value": {
+            "joints": 0,
+            "wall_gaps": 0,
+            "largest_gap": null,
+            "walls": []
+          },
+          "unit": "m",
+          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
           "evidence": [
             "1P7p7soO5MsBlrZReiX9bV"
           ],
@@ -3212,7 +3254,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "0qbc$4UCvH98CTtguJFRFq"
           ],
@@ -3221,7 +3263,7 @@
         "area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "0qbc$4UCvH98CTtguJFRFq"
           ],
@@ -3230,7 +3272,7 @@
         "gross_area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "0qbc$4UCvH98CTtguJFRFq"
           ],
@@ -3270,6 +3312,20 @@
           },
           "unit": "m2",
           "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
+          "evidence": [
+            "0qbc$4UCvH98CTtguJFRFq"
+          ],
+          "confidence": "high"
+        },
+        "joined": {
+          "value": {
+            "joints": 0,
+            "wall_gaps": 0,
+            "largest_gap": null,
+            "walls": []
+          },
+          "unit": "m",
+          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
           "evidence": [
             "0qbc$4UCvH98CTtguJFRFq"
           ],
@@ -3811,7 +3867,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "3JwTd2z6nOMv9R3z9L$kL9"
           ],
@@ -3820,7 +3876,7 @@
         "area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "3JwTd2z6nOMv9R3z9L$kL9"
           ],
@@ -3829,7 +3885,7 @@
         "gross_area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "3JwTd2z6nOMv9R3z9L$kL9"
           ],
@@ -3869,6 +3925,20 @@
           },
           "unit": "m2",
           "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
+          "evidence": [
+            "3JwTd2z6nOMv9R3z9L$kL9"
+          ],
+          "confidence": "high"
+        },
+        "joined": {
+          "value": {
+            "joints": 0,
+            "wall_gaps": 0,
+            "largest_gap": null,
+            "walls": []
+          },
+          "unit": "m",
+          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
           "evidence": [
             "3JwTd2z6nOMv9R3z9L$kL9"
           ],
@@ -4410,7 +4480,7 @@
             ]
           ],
           "unit": "m",
-          "method": "exterior ring of the largest polygon of the union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
+          "method": "exterior ring of the largest polygon of the floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; counter-clockwise, collinear vertices merged",
           "evidence": [
             "26wyPWZLXQSfk7jHiwUHts"
           ],
@@ -4419,7 +4489,7 @@
         "area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring minus the holes; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring minus the holes; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "26wyPWZLXQSfk7jHiwUHts"
           ],
@@ -4428,7 +4498,7 @@
         "gross_area": {
           "value": 675.49,
           "unit": "m2",
-          "method": "area inside the exterior ring; union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
+          "method": "area inside the exterior ring; floor plate: union of the plan projections of 1 floor slab mesh (LANDING and roof slabs excluded), snapped to 0.0005 m before the union; cross-checked against Qto_SlabBaseQuantities",
           "evidence": [
             "26wyPWZLXQSfk7jHiwUHts"
           ],
@@ -4468,6 +4538,20 @@
           },
           "unit": "m2",
           "method": "interior rings of the largest union polygon, without rings below 0.01 m2 or narrower than 0.005 m: count and total area",
+          "evidence": [
+            "26wyPWZLXQSfk7jHiwUHts"
+          ],
+          "confidence": "high"
+        },
+        "joined": {
+          "value": {
+            "joints": 0,
+            "wall_gaps": 0,
+            "largest_gap": null,
+            "walls": []
+          },
+          "unit": "m",
+          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
           "evidence": [
             "26wyPWZLXQSfk7jHiwUHts"
           ],

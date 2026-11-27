@@ -22,7 +22,8 @@ TRIGGERS = {
     "assumption": LOW,  # an assumption was used (true north default)
     "cross_check_disagrees": LOW,
     "geometry_repaired": LOW,
-    "ambiguous": LOW,  # a value is not uniquely defined by the geometry (Q21)
+    "ambiguous": LOW,  # a value is not uniquely defined by the geometry (Q21), or slabs joined across a wall of unknown kind
+    "slabs_joined_across_wall": MEDIUM,  # floor plate joined across a wall gap (addendum 2, B2)
 }
 
 

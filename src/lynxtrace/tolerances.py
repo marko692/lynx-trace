@@ -34,6 +34,11 @@ SPAN_TOL = 0.01
 # Holes too small to be openings (addendum 2, B3).
 HOLE_MIN_AREA = 0.01
 HOLE_MIN_WIDTH = 0.005
+# One floor plate from several slabs (addendum 2, B2): conventions set after looking at P07 and P08.
+SLAB_JOINT_MAX = 0.05  # construction joints closed regardless of walls
+SLAB_WALL_GAP_MAX = 0.60  # gaps up to a thick party wall, closed only where walls cover them
+WALL_BRIDGE_MIN_COVER = 0.80  # share of a wall-gap bridge that wall footprints must cover
+EXTERNAL_SHARE_MAX = 0.5  # no bridge where external walls make up more than this share of the covered area
 # An element above a clear-height sample counts as inclined beyond this, degrees (addendum 2, B1).
 INCLINED_ABOVE_DEG = 1.0
 # Footprint long axis is ambiguous when the sides differ by less than this (Q21).

@@ -30,6 +30,12 @@ These limits are deliberate for a proof of concept, or follow from the specifica
 - The open-façade total area is the gross area, floor to floor (Q44). The clear opening area is reported per storey.
 - Existing windows and doors (A3) are found only through their host-wall relationship; windows without it, and windows in curtain walls, are not listed. Their sizes come from the element geometry, which may include frames and linings.
 
+## Floor plates (addendum 2, B2)
+
+- The joining thresholds (0.05 m, 0.60 m, 80 % wall cover, external walls) are conventions. A wall gap whose closing also fills a concave corner next to it can fall below the 80 % cover and stay open.
+- Walls marked IsExternal TRUE between two slabs keep them apart, even where both slabs are inside the building (for example a party wall exported as external).
+- A clear-height sample that falls into a construction joint hits no slab and is skipped (Q58).
+
 ## Inputs
 
 - IFC2X3 and IFC4 are supported. IFC4X3 is read on a best-effort basis with a warning.

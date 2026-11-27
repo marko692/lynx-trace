@@ -112,7 +112,7 @@ Specification: `SPEC.md`, `SPEC_ADDENDUM_1.md`, `SPEC_ADDENDUM_2.md` (this one w
 | | Content (addendum section) | Status |
 |---|---|---|
 | N1 | Floor slabs and roof slabs (B1 Musts), small holes ignored (B3), fixture `S5_roof_slabs` and its roof-parts variant, schema 0.2 started | done |
-| N2 | One floor plate from several slabs (B2), fixture `S6_split_slabs` and two variants | |
+| N2 | One floor plate from several slabs (B2), fixture `S6_split_slabs` and two variants | done |
 | N3 | Same result on every operating system (B4): stable order, `compare --tolerance`, causes of finding 5, CI workflow file, wording | |
 | N4 | Ground truth an architect can finish (B5 Musts) and the architect pack (B6) | |
 | N5 | Development and held-out models (B7): candidates, `--final` guard, log; fetching waits for the human's choice | |
@@ -199,3 +199,4 @@ Q38 decided again (N1); Q39 closed by B3 (N1); roof part = any IfcRoof aggregate
 ### v0.2 progress log
 
 - N1 (27 Nov 2026): roof and floor slabs separated (B1), `roof_slabs` per storey, clear height under inclined elements at most medium, holes below 0.01 m² or 5 mm ignored (B3); fixtures `S5_roof_slabs` and `S5_roof_slabs_roofparts`; schema 0.2 and version 0.2.0 started (Q51); `docs/definition-changes.md` started with B1 and B3. Questions Q38 (decided again), Q39 (closed), Q49 to Q52.
+- N2 (27 Nov 2026): floor plate from several slabs (B2): joints at 0.05 m, wall gaps at 0.60 m with 80 % wall cover, no bridge across external walls; `slab.joined`; `outlines_other` with relation and evidence; walls of bridges in façade evidence; new confidence trigger; fixtures `S6_split_slabs`, `_noext`, `_nowall`. Questions Q53 to Q58.

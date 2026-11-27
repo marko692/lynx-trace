@@ -8,6 +8,7 @@ from shapely.geometry import Polygon
 
 from . import confidence as C
 from . import geometry as G
+from . import plates
 from . import tolerances as T
 from .evidence import null, value
 from .storeys import UNTYPED, slab_class, slab_type
@@ -27,6 +28,7 @@ class SlabResult:
     confidence: str
     collapsed: int = 0
     warnings: list = field(default_factory=list)
+    bridges: list = field(default_factory=list)  # [{"poly", "walls", "slabs"}] wall-gap bridges in the floor plate
 
 
 def _qto(slab, schema):
@@ -101,14 +103,37 @@ def storey_slab(ctx, st):
         log.warn("SLAB_UNTYPED", f"{len(untyped)} slab(s) in storey {st.name!r} have no predefined type or "
                  "NOTDEFINED; they are included.", [e.GlobalId for e in untyped])
 
-    polys, restored = G.plan_shape([ctx.meshes[g] for g in guids])
+    meshes = [ctx.meshes[g] for g in guids]
+    polys, restored = G.plan_shape(meshes)
     if not polys:
         return nulls("the slab geometry projects to no area in plan", [st.guid] + guids), None
     if not restored:
         base_conf = C.worst(base_conf, C.TRIGGERS["geometry_repaired"])
         log.warn("SNAP_NOT_RESTORED", f"Storey {st.name!r}: restoring original vertices after the snap made the "
                  "outline invalid; the snapped outline is used.", guids)
-    main, others = polys[0], polys[1:]
+
+    # one floor plate from several slabs (addendum 2, B2)
+    own = {g: G.plan_shape([ctx.meshes[g]])[0] for g in guids}
+    f2f = st.f2f_vo.get("value")
+    walls = plates.band_walls(ctx, st.elevation, st.elevation + f2f if (st.elevation is not None and f2f) else None)
+    plate = plates.join(polys, walls, G.VertexIndex(G.plan_triangles(meshes).reshape(-1, 2)))
+    main, others = plate.polygons[0], plate.polygons[1:]
+    in_main = lambda g: any(q.intersection(main).area > 1e-6 for q in own[g])
+    all_guids, guids = guids, [g for g in guids if in_main(g)] or guids
+    joints = [b for b in plate.bridges if b.kind == "joint" and b.poly.intersects(main)]
+    wall_gaps = [b for b in plate.bridges if b.kind == "wall" and b.poly.intersects(main)]
+    bridge_walls = sorted({g for b in wall_gaps for g in b.walls})
+    if wall_gaps:
+        base_conf = C.worst(base_conf, C.TRIGGERS["slabs_joined_across_wall"])
+    unknown = [b for b in wall_gaps if b.unknown]
+    if unknown:
+        base_conf = C.worst(base_conf, C.TRIGGERS["ambiguous"])
+        log.warn("SLAB_JOINED_UNKNOWN_WALL", f"Storey {st.name!r}: {len(unknown)} gap(s) between slabs were closed "
+                 "across walls that have no IsExternal property, so it is unknown whether they separate inside "
+                 "from outside.", sorted({g for b in unknown for g in b.walls}))
+    bridges_ev = [{"poly": b.poly, "walls": b.walls,
+                   "slabs": [g for g in all_guids if any(q.distance(b.poly) <= plates.TOUCH for q in own[g])]}
+                  for b in wall_gaps]
     ring = G.merge_collinear(list(main.exterior.coords))
     ring, collapsed = G.collapse_short_edges(ring)
     ring = G.start_lowest(G.ccw(ring))
@@ -116,8 +141,9 @@ def storey_slab(ctx, st):
         log.warn("SHORT_EDGES_COLLAPSED", f"Storey {st.name!r}: {collapsed} outline edge(s) shorter than "
                  f"{T.MIN_FACADE_SEGMENT} m collapsed to their midpoint.", guids)
     if others:
-        log.warn("SLAB_SEVERAL_POLYGONS", f"Storey {st.name!r}: the slabs form {len(polys)} separate polygons; "
-                 "the largest is the outline, the others are listed under outlines_other.", guids)
+        log.warn("SLAB_SEVERAL_POLYGONS", f"Storey {st.name!r}: after joining, the floor slabs form "
+                 f"{len(plate.polygons)} separate polygons; the largest is the floor plate, the others are listed "
+                 "under outlines_other with the reason they were not joined.", all_guids)
 
     gross = Polygon(main.exterior).area
     holes, kept_rings, ignored = filter_holes(main)
@@ -131,11 +157,10 @@ def storey_slab(ctx, st):
 
     # thickness: area-weighted most common value (Q15) and per-slab cross-check (Q14)
     per = []
-    for g in guids:
+    for g in all_guids:
         m = ctx.meshes[g]
-        own, _ = G.plan_shape([m])
-        own_gross = sum(Polygon(p.exterior).area for p in own)
-        own_net = sum(p.area for p in own)
+        own_gross = sum(Polygon(p.exterior).area for p in own[g])
+        own_net = sum(p.area for p in own[g])
         per.append({"guid": g, "t": m.zmax - m.zmin, "gross": own_gross, "net": own_net})
     groups: list[list[dict]] = []
     for p in sorted(per, key=lambda d: (d["t"], d["guid"])):
@@ -149,11 +174,11 @@ def storey_slab(ctx, st):
     t_all = [d["t"] for d in per]
     if max(t_all) - min(t_all) > T.THICKNESS_SPREAD_WARN:
         log.warn("SLAB_THICKNESS_VARIES", f"Storey {st.name!r}: slab thicknesses differ by more than "
-                 f"{T.THICKNESS_SPREAD_WARN * 1000:.0f} mm: " + ", ".join(f"{d['t']:.3f} m" for d in per), guids)
+                 f"{T.THICKNESS_SPREAD_WARN * 1000:.0f} mm: " + ", ".join(f"{d['t']:.3f} m" for d in per), all_guids)
 
     t_conf, a_conf = base_conf, base_conf
     missing_qto, disagree_t, disagree_a = [], [], []
-    for d, e in zip(per, with_geom):
+    for d, e in zip(per, [ctx.f.by_guid(g) for g in all_guids]):
         q = _qto(e, ctx.f.schema)
         if q is None:
             missing_qto.append(d["guid"])
@@ -185,8 +210,12 @@ def storey_slab(ctx, st):
               "; no quantity-set cross-check available for " + ("all slabs" if len(missing_qto) == len(per)
                                                                else f"{len(missing_qto)} of {len(per)} slabs"))
     n = len(guids)
-    union_txt = f"union of the plan projections of {n} floor slab mesh{'es' if n > 1 else ''} (LANDING and roof " \
-                f"slabs excluded), snapped to {T.SNAP} m before the union"
+    joined_txt = ""
+    if joints or wall_gaps:
+        joined_txt = (f", joined across {len(joints)} joint(s) up to {T.SLAB_JOINT_MAX} m and {len(wall_gaps)} wall "
+                      f"gap(s) up to {T.SLAB_WALL_GAP_MAX} m")
+    union_txt = f"floor plate: union of the plan projections of {n} floor slab mesh{'es' if n > 1 else ''} (LANDING " \
+                f"and roof slabs excluded), snapped to {T.SNAP} m before the union{joined_txt}"
     outline_vo = value([list(p) for p in ring], "m", f"exterior ring of the largest polygon of the {union_txt}; "
                        "counter-clockwise, collinear vertices merged", guids, base_conf)
     block = {
@@ -198,13 +227,28 @@ def storey_slab(ctx, st):
         "width": (value(rect.short, "m", "short side of the minimum rotated rectangle of the outline", guids, base_conf)
                   if rect else null("the outline has no area", guids)),
         "thickness": value(thickness, "m", "vertical extent of each slab mesh; area-weighted most common value "
-                           f"(groups within {T.THICKNESS_GROUP} m){xcheck}", guids, t_conf),
+                           f"(groups within {T.THICKNESS_GROUP} m){xcheck}", all_guids, t_conf),
         "holes": value({"count": len(holes), "area": float(sum(holes, 0.0))}, "m2", "interior rings of the largest union "
                        f"polygon, without rings below {T.HOLE_MIN_AREA} m2 or narrower than {T.HOLE_MIN_WIDTH} m: count "
                        "and total area", guids, base_conf),
     }
+    block["joined"] = value(
+        {"joints": len(joints), "wall_gaps": len(wall_gaps),
+         "largest_gap": max((b.width for b in joints + wall_gaps), default=None), "walls": bridge_walls},
+        "m", f"floor slabs joined into one floor plate: joints up to {T.SLAB_JOINT_MAX} m closed by a closing with "
+        f"mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to {T.SLAB_WALL_GAP_MAX} m "
+        f"closed where wall footprints cover at least {T.WALL_BRIDGE_MIN_COVER:.0%} of the gap and walls with IsExternal "
+        f"TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+        guids + bridge_walls, base_conf)
     if others:
-        block["outlines_other"] = value([[list(c) for c in G.ccw(G.merge_collinear(list(p.exterior.coords)))]
-                                         for p in others], "m", "exterior rings of the other union polygons",
-                                        guids, base_conf)
-    return block, SlabResult(main, others, ring, guids, base_conf, collapsed)
+        items, ev_all = [], []
+        for p in others:
+            rel, rel_walls = plates.relation(p, plate)
+            ev = [g for g in all_guids if any(q.intersection(p).area > 1e-6 for q in own[g])] + rel_walls
+            ev_all += ev
+            items.append({"ring": [list(c) for c in G.ccw(G.merge_collinear(list(p.exterior.coords)))],
+                          "area": Polygon(p.exterior).area, "relation": rel, "evidence": ev or all_guids[:1]})
+        block["outlines_other"] = value(items, "m", "polygons of the floor slabs that were not joined to the floor "
+                                        "plate, with the reason (relation); area = area inside the ring",
+                                        list(dict.fromkeys(ev_all)) or all_guids, base_conf)
+    return block, SlabResult(main, others, ring, guids, base_conf, collapsed, bridges=bridges_ev)

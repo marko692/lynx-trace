@@ -225,7 +225,8 @@
           "top": 3.3
         },
         "terraces": [],
-        "pitched": []
+        "pitched": [],
+        "expected": null
       }
     ],
     "schema": "IFC4",

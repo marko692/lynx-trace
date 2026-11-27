@@ -148,7 +148,8 @@
         "columns": [],
         "roof": null,
         "terraces": [],
-        "pitched": []
+        "pitched": [],
+        "expected": null
       },
       {
         "name": "Attic",
@@ -209,7 +210,8 @@
             "ptype": "ROOF",
             "roof_part": false
           }
-        ]
+        ],
+        "expected": null
       }
     ],
     "schema": "IFC4",

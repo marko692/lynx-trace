@@ -24,12 +24,12 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 
 | KPI | Class S: synthetic | Class A: authored | Class P: public |
 |---|---|---|---|
-| Dimensional deviation | 0.000 / 0.036 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 27 models, against ground truth) | not yet measured | self-declared: 90.8 % (mean over 4 models) |
-| Traceability | 100.0 % (lowest of 27 models) | not yet measured | 100.0 % (lowest of 4 models) |
-| Processing time | 1.10 s median, 1.54 s slowest (27 models) | not yet measured | 3.91 s median, 14.70 s slowest (4 models) |
+| Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured |
+| Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) |
+| Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) |
+| Processing time | 1.17 s median, 1.77 s slowest (30 models) | not yet measured | 3.62 s median, 38.73 s slowest (4 models) |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable |
-| Tolerance of modelling conventions | 22 of 22 variants pass against their ground truth | not yet measured | not applicable |
+| Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable |
 
 
 Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: [results/FAILURES.md](results/FAILURES.md).

@@ -142,6 +142,7 @@ class Storey:
     roof: object = None
     terraces: list = field(default_factory=list)  # extra IfcRoof elements (setback variant)
     pitched: list = field(default_factory=list)  # [PitchedSlab], roof slabs contained in the storey (S5)
+    expected: object = None  # S6: the floor plate and its joining, written from the design (dict)
 
 
 @dataclass
@@ -173,6 +174,19 @@ def area(poly):
         x2, y2 = poly[(i + 1) % n]
         s += x1 * y2 - x2 * y1
     return s / 2.0
+
+
+def centroid(poly):
+    a = area(poly)
+    cx = cy = 0.0
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        f = x1 * y2 - x2 * y1
+        cx += (x1 + x2) * f
+        cy += (y1 + y2) * f
+    return (cx / (6 * a), cy / (6 * a))
 
 
 def hull(points):
@@ -420,6 +434,57 @@ def make_s5():
                     "count as the slab above.", [lower, attic], true_north=0.0, latlon=(46.0569, 14.5058))
 
 
+def make_s6(kind="base"):
+    """One storey of precast strips with 10 mm joints, a second zone beyond a 0.2 m internal wall, a porch
+    beyond a 0.3 m external wall, a 30 mm notch, a 50 by 50 mm hole and a 1.0 by 1.0 m shaft (addendum 2, B9).
+    kind: "base", "noext" (no wall has IsExternal) or "nowall" (a 0.3 m gap with no wall instead of the
+    internal wall). The expected floor plate is written analytically from the same numbers."""
+    t = 0.20
+    strips = [(0.0, 2.495), (2.505, 5.495), (5.505, 8.495), (8.505, 12.0)]  # joints off the quarter points
+    zb_x0 = 12.3 if kind == "nowall" else 12.2
+    notch = (15.0, 15.03, 0.2)  # x0, x1, depth
+    zone_b = [(zb_x0, 0.0), (notch[0], 0.0), (notch[0], notch[2]), (notch[1], notch[2]), (notch[1], 0.0),
+              (18.0, 0.0), (18.0, 6.0), (zb_x0, 6.0)]
+    tiny = rect(4.0, 3.0, 4.05, 3.05)
+    shaft = rect(14.0, 3.0, 15.0, 4.0)
+    porch = rect(18.3, 1.5, 21.0, 4.5)
+    slabs = [Slab(rect(x0, 0.0, x1, 6.0), t, "FLOOR", holes=[tiny] if i == 1 else [], qto=False,
+                  note="precast strip") for i, (x0, x1) in enumerate(strips)]
+    slabs.append(Slab(zone_b, t, "FLOOR", holes=[shaft], qto=False, note="second zone with a notch and a shaft"))
+    slabs.append(Slab(porch, t, "FLOOR", qto=False, note="porch beyond the external wall"))
+    ext = None if kind == "noext" else True
+    internal = None if kind == "noext" else False
+    walls = [
+        Wall(rect(-0.3, -0.3, 18.3, 0.0), -t, 3.0 + t, ext),  # south
+        Wall(rect(-0.3, 6.0, 18.3, 6.3), -t, 3.0 + t, ext),  # north
+        Wall(rect(-0.3, 0.0, 0.0, 6.0), -t, 3.0 + t, ext),  # west
+        Wall(rect(18.0, 0.0, 18.3, 6.0), -t, 3.0 + t, ext),  # east, between the hall and the porch
+    ]
+    if kind != "nowall":
+        walls.append(Wall(rect(12.0, 0.0, 12.2, 6.0), -t, 3.0 + t, internal))  # internal wall in the 0.2 m gap
+    base_plate = [(0.0, 0.0), (notch[0], 0.0), (notch[0], notch[2]), (notch[1], notch[2]), (notch[1], 0.0),
+                  (18.0, 0.0), (18.0, 6.0), (0.0, 6.0)]
+    if kind == "base":
+        exp = {"plate": base_plate, "holes": [shaft], "joints": 3, "wall_gaps": 1, "largest_gap": 0.2,
+               "others": [(porch, "beyond an external wall")]}
+    elif kind == "noext":
+        plate = base_plate[:6] + [(18.0, 1.5), (21.0, 1.5), (21.0, 4.5), (18.0, 4.5)] + base_plate[6:]
+        exp = {"plate": plate, "holes": [shaft], "joints": 3, "wall_gaps": 2, "largest_gap": 0.3, "others": []}
+    else:
+        exp = {"plate": rect(0.0, 0.0, 12.0, 6.0), "holes": [], "joints": 3, "wall_gaps": 0, "largest_gap": 0.01,
+               "others": [(zone_b, "gap not covered by a wall"), (porch, "beyond an external wall")]}
+    st = Storey("Ground floor", 0.0, slabs=slabs, walls=walls, roof=Roof(rect(-0.3, -0.3, 21.3, 6.3), 0.30, 3.3))
+    st.expected = exp
+    names = {"base": ("S6_split_slabs", "base", ""),
+             "noext": ("S6_split_slabs_noext", "noext", " Variant: no wall carries an IsExternal property."),
+             "nowall": ("S6_split_slabs_nowall", "nowall", " Variant: a 0.3 m gap with no wall instead of the "
+                                                            "internal wall.")}
+    bid, var, extra = names[kind]
+    return Building(bid, "S6_split_slabs", var, "One storey of four precast strips with 10 mm joints, a second zone "
+                    "beyond a 0.2 m internal wall, a porch beyond a 0.3 m external wall, a 30 mm notch, a 50 by 50 mm "
+                    "hole and a 1.0 by 1.0 m shaft." + extra, [st], true_north=0.0)
+
+
 def pinwheel_walls(outline, t, base, height):
     """One wall per edge, inside the slab, flush with the slab edge. At a convex corner the wall
     stops one thickness short so that the next wall can start at the corner."""
@@ -541,6 +606,7 @@ def all_buildings():
     out += [variant(s4, v) for v in VARIANTS + ["setback"]]
     s5 = make_s5()
     out += [s5, variant(s5, "roofparts")]
+    out += [make_s6("base"), make_s6("noext"), make_s6("nowall")]
     return out
 
 
@@ -918,7 +984,17 @@ class GT:
             if not slabs:
                 continue
             outline = storey_outline(st)
-            holes = [h for s in slabs for h in s.holes]
+            holes = st.expected["holes"] if st.expected else [h for s in slabs for h in s.holes if area(h) >= 0.01]
+            exp = st.expected or {"joints": 0, "wall_gaps": 0, "largest_gap": None, "others": []}
+            self.add("slab.joined.joints", float(exp["joints"]), "1", idx)
+            self.add("slab.joined.wall_gaps", float(exp["wall_gaps"]), "1", idx)
+            self.add("slab.joined.largest_gap", exp["largest_gap"] if exp["largest_gap"] is not None else "null",
+                     "m", idx)
+            self.add("slab.outlines_other.count", float(len(exp["others"])), "1", idx)
+            for ring, rel in exp["others"]:
+                c = centroid(ring)
+                self.add("slab.outline_other", area(ring), "m2", idx, self.P(c), note="value = area inside the ring")
+                self.add("slab.outline_other.relation", rel, "", idx, self.P(c))
             gross = area(outline)
             hole_area = sum(area(h) for h in holes)
             sl, sw, _ = min_rect([self.P(p) for p in outline])
@@ -1080,6 +1156,8 @@ def clear_height(b, st, p, q):
 
 
 def storey_outline(st):
+    if st.expected:
+        return [tuple(p) for p in st.expected["plate"]]
     slabs = [s for s in st.slabs if s.ptype != "LANDING"]
     if len(slabs) == 1:
         return [tuple(p) for p in slabs[0].outline]

@@ -145,6 +145,10 @@ def storey_segments(ctx, st, res):
         if f2f is None:
             reasons["height"] = "the storey's floor_to_floor could not be computed: " + st.f2f_vo.get("reason", "")
         ev = list(res.guids) + [g for w in used for g in w.evidence] + [ctx.project.GlobalId]
+        seg_line = shapely.LineString([p, q])
+        for b in res.bridges:  # a segment running along a wall-gap bridge lists its slabs and walls
+            if b["poly"].boundary.intersection(seg_line).length > 1e-6:
+                ev += b["slabs"] + b["walls"]
         seg = {
             "start": [p[0], p[1]], "end": [q[0], q[1]], "length": L, "height": f2f,
             "azimuth": azimuth(normal, ctx.north),

@@ -214,3 +214,21 @@ Addendum 2 B9 places schema 0.2 and package version 0.2.0 in N6, but N1 already 
 
 **Q52. Fixture S5 geometry.** (open)
 Choice: the attic floor slab lies 0.1 m inside the storey below (as in P05); the two roof slabs are 35-degree extrusions of their (y, z) cross-section along X, 0.25 m thick perpendicular to the roof, with a 0.5 m overhang. Their undersides are planes, so the clear heights under them are analytic. The roof-parts variant writes the same two slabs untyped as parts of an IfcRoof.
+
+**Q53. The joining method in Shapely (B2).** (open)
+Choice: the closing is `buffer(+r, join_style="mitre")` followed by `buffer(-r, join_style="mitre")`, with r half the threshold. The area it adds is the difference between the closed and the original union, both on the 0.5 mm snap grid, so floating-point slivers vanish. A piece touches a part when they are within 1e-6 m; pieces below 1e-8 m² are ignored. After joining, the original slab vertices are restored within the snap distance (Q4). This keeps the five outcomes of B2.
+
+**Q54. The relation of a polygon that was not joined.** (open)
+Choice: the rejected gaps between that polygon and the floor plate decide; if there are none, any rejected gap of that polygon decides. "beyond an external wall" wins over "gap not covered by a wall"; with no rejected gap the relation is "gap wider than 0.60 m". The item's `area` is the area inside its ring.
+
+**Q55. Gap width of a bridge.** (open)
+Choice: the diameter of the largest circle that fits inside the bridge (Shapely `maximum_inscribed_circle`). It equals the gap width for a straight gap and is a little larger where a joint bends.
+
+**Q56. Walls for wall-gap bridges.** (open)
+Choice: the storey's band is its elevation to elevation plus floor-to-floor. Wall cover is the area of the union of the wall footprints inside the bridge. An IfcCurtainWall takes IsExternal from `Pset_CurtainWallCommon`. "A wall-gap bridge whose walls have no IsExternal property" is read as: any covering wall without it, which makes the floor plate low confidence.
+
+**Q57. What `slab.joined` counts and which slabs are evidence.** (open)
+Choice: `joints` and `wall_gaps` count the bridges inside the floor plate; `largest_gap` is the widest of them (`null` with none); `walls` are the walls of its wall-gap bridges. The plate values list as evidence the slabs whose plan meets the floor plate; the other polygons list theirs. `thickness` is still taken from all floor slabs of the storey.
+
+**Q58. Clear-height samples that fall into a joint.** (open)
+A sample on a construction joint hits no slab and is skipped, like a sample over an opening. In fixture S6 the joints are placed off the quarter points of the segments so that every segment keeps samples. Listed in the known limits.

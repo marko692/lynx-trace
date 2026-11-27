@@ -115,7 +115,11 @@ def round_document(doc: dict) -> dict:
             round_value(sl[k])
         round_value(sl["outline"], T.ROUND_LENGTH)
         if "outlines_other" in sl and sl["outlines_other"].get("value") is not None:
-            sl["outlines_other"]["value"] = [[rp(q) for q in ring] for ring in sl["outlines_other"]["value"]]
+            for item in sl["outlines_other"]["value"]:
+                item["ring"] = [rp(q) for q in item["ring"]]
+                item["area"] = r(item["area"], T.ROUND_AREA)
+        if "joined" in sl and sl["joined"].get("value") is not None:
+            sl["joined"]["value"]["largest_gap"] = r(sl["joined"]["value"]["largest_gap"], T.ROUND_LENGTH)
         h = sl["holes"]
         if h.get("value") is not None:
             h["value"]["area"] = r(h["value"]["area"], T.ROUND_AREA)

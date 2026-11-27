@@ -1,0 +1,481 @@
+{
+  "id": "S6_split_slabs",
+  "class": "synthetic",
+  "base": "S6_split_slabs",
+  "variant": "base",
+  "ifc_file": "benchmark/synthetic/S6_split_slabs.ifc",
+  "sha256": "67ca9247632eace57248cdf4c5b87218e76f89f089c7fee1c76dc8d03a08f50f",
+  "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
+  "date": "2026-11-26",
+  "tool": "LYNX TRACE fixture generator 0.1",
+  "description": "One storey of four precast strips with 10 mm joints, a second zone beyond a 0.2 m internal wall, a porch beyond a 0.3 m external wall, a 30 mm notch, a 50 by 50 mm hole and a 1.0 by 1.0 m shaft.",
+  "parameters": {
+    "id": "S6_split_slabs",
+    "base_id": "S6_split_slabs",
+    "variant": "base",
+    "description": "One storey of four precast strips with 10 mm joints, a second zone beyond a 0.2 m internal wall, a porch beyond a 0.3 m external wall, a 30 mm notch, a 50 by 50 mm hole and a 1.0 by 1.0 m shaft.",
+    "storeys": [
+      {
+        "name": "Ground floor",
+        "elevation": 0.0,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                2.495,
+                0.0
+              ],
+              [
+                2.495,
+                6.0
+              ],
+              [
+                0.0,
+                6.0
+              ]
+            ],
+            "thickness": 0.2,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": "precast strip"
+          },
+          {
+            "outline": [
+              [
+                2.505,
+                0.0
+              ],
+              [
+                5.495,
+                0.0
+              ],
+              [
+                5.495,
+                6.0
+              ],
+              [
+                2.505,
+                6.0
+              ]
+            ],
+            "thickness": 0.2,
+            "ptype": "FLOOR",
+            "holes": [
+              [
+                [
+                  4.0,
+                  3.0
+                ],
+                [
+                  4.05,
+                  3.0
+                ],
+                [
+                  4.05,
+                  3.05
+                ],
+                [
+                  4.0,
+                  3.05
+                ]
+              ]
+            ],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": "precast strip"
+          },
+          {
+            "outline": [
+              [
+                5.505,
+                0.0
+              ],
+              [
+                8.495,
+                0.0
+              ],
+              [
+                8.495,
+                6.0
+              ],
+              [
+                5.505,
+                6.0
+              ]
+            ],
+            "thickness": 0.2,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": "precast strip"
+          },
+          {
+            "outline": [
+              [
+                8.505,
+                0.0
+              ],
+              [
+                12.0,
+                0.0
+              ],
+              [
+                12.0,
+                6.0
+              ],
+              [
+                8.505,
+                6.0
+              ]
+            ],
+            "thickness": 0.2,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": "precast strip"
+          },
+          {
+            "outline": [
+              [
+                12.2,
+                0.0
+              ],
+              [
+                15.0,
+                0.0
+              ],
+              [
+                15.0,
+                0.2
+              ],
+              [
+                15.03,
+                0.2
+              ],
+              [
+                15.03,
+                0.0
+              ],
+              [
+                18.0,
+                0.0
+              ],
+              [
+                18.0,
+                6.0
+              ],
+              [
+                12.2,
+                6.0
+              ]
+            ],
+            "thickness": 0.2,
+            "ptype": "FLOOR",
+            "holes": [
+              [
+                [
+                  14.0,
+                  3.0
+                ],
+                [
+                  15.0,
+                  3.0
+                ],
+                [
+                  15.0,
+                  4.0
+                ],
+                [
+                  14.0,
+                  4.0
+                ]
+              ]
+            ],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": "second zone with a notch and a shaft"
+          },
+          {
+            "outline": [
+              [
+                18.3,
+                1.5
+              ],
+              [
+                21.0,
+                1.5
+              ],
+              [
+                21.0,
+                4.5
+              ],
+              [
+                18.3,
+                4.5
+              ]
+            ],
+            "thickness": 0.2,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": "porch beyond the external wall"
+          }
+        ],
+        "walls": [
+          {
+            "footprint": [
+              [
+                -0.3,
+                -0.3
+              ],
+              [
+                18.3,
+                -0.3
+              ],
+              [
+                18.3,
+                0.0
+              ],
+              [
+                -0.3,
+                0.0
+              ]
+            ],
+            "base": -0.2,
+            "height": 3.2,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                -0.3,
+                6.0
+              ],
+              [
+                18.3,
+                6.0
+              ],
+              [
+                18.3,
+                6.3
+              ],
+              [
+                -0.3,
+                6.3
+              ]
+            ],
+            "base": -0.2,
+            "height": 3.2,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                -0.3,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                6.0
+              ],
+              [
+                -0.3,
+                6.0
+              ]
+            ],
+            "base": -0.2,
+            "height": 3.2,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                18.0,
+                0.0
+              ],
+              [
+                18.3,
+                0.0
+              ],
+              [
+                18.3,
+                6.0
+              ],
+              [
+                18.0,
+                6.0
+              ]
+            ],
+            "base": -0.2,
+            "height": 3.2,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                12.0,
+                0.0
+              ],
+              [
+                12.2,
+                0.0
+              ],
+              [
+                12.2,
+                6.0
+              ],
+              [
+                12.0,
+                6.0
+              ]
+            ],
+            "base": -0.2,
+            "height": 3.2,
+            "external": false,
+            "openings": []
+          }
+        ],
+        "curtain_walls": [],
+        "columns": [],
+        "roof": {
+          "outline": [
+            [
+              -0.3,
+              -0.3
+            ],
+            [
+              21.3,
+              -0.3
+            ],
+            [
+              21.3,
+              6.3
+            ],
+            [
+              -0.3,
+              6.3
+            ]
+          ],
+          "thickness": 0.3,
+          "top": 3.3
+        },
+        "terraces": [],
+        "pitched": [],
+        "expected": {
+          "plate": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              15.0,
+              0.0
+            ],
+            [
+              15.0,
+              0.2
+            ],
+            [
+              15.03,
+              0.2
+            ],
+            [
+              15.03,
+              0.0
+            ],
+            [
+              18.0,
+              0.0
+            ],
+            [
+              18.0,
+              6.0
+            ],
+            [
+              0.0,
+              6.0
+            ]
+          ],
+          "holes": [
+            [
+              [
+                14.0,
+                3.0
+              ],
+              [
+                15.0,
+                3.0
+              ],
+              [
+                15.0,
+                4.0
+              ],
+              [
+                14.0,
+                4.0
+              ]
+            ]
+          ],
+          "joints": 3,
+          "wall_gaps": 1,
+          "largest_gap": 0.2,
+          "others": [
+            [
+              [
+                [
+                  18.3,
+                  1.5
+                ],
+                [
+                  21.0,
+                  1.5
+                ],
+                [
+                  21.0,
+                  4.5
+                ],
+                [
+                  18.3,
+                  4.5
+                ]
+              ],
+              "beyond an external wall"
+            ]
+          ]
+        }
+      }
+    ],
+    "schema": "IFC4",
+    "unit": "m",
+    "true_north": 0.0,
+    "site_rotation": 0.0,
+    "site_offset": [
+      0.0,
+      0.0
+    ],
+    "latlon": [
+      46.0569,
+      14.5058
+    ],
+    "site_elevation": 295.0,
+    "map_conversion": null,
+    "write_elevation": true
+  }
+}

@@ -27,6 +27,8 @@ Every computed value carries one of three confidence levels. The triggers are fi
 | slab values | restoring the original vertices would make the outline invalid; the snapped outline is used | low |
 | façade segment | supported by a wall without an IsExternal property | medium |
 | opening `clear_height` | the element above a sample is inclined by more than 1 degree | medium |
+| slab plate values (outline and all derived) | floor slabs joined across a wall gap (`slabs_joined_across_wall`) | medium |
+| slab plate values | joined across a wall that has no IsExternal property (`ambiguous`) | low |
 | façade segment | inherits the lowest of: slab outline, floor-to-floor, true north | |
 | column | reported by the proxy rule (IfcBuildingElementProxy or IfcMember) | medium |
 | column | lean could not be measured | medium |
