@@ -101,7 +101,7 @@ def final_guard(root: Path) -> tuple[bool, str, dict]:
         return False, "the working tree is dirty (git status --porcelain is not empty); commit or remove the changes", {}
     rc, tag_commit = _git(root, "rev-parse", "-q", "--verify", f"refs/tags/{FROZEN_TAG}^{{commit}}")
     if rc != 0 or not tag_commit:
-        return False, f"the git tag {FROZEN_TAG} is missing; a human sets it after reviewing N1 to N6", {}
+        return False, f"the git tag {FROZEN_TAG} is missing; a human sets it after reviewing the definitions (N1 to N7)", {}
     _, head = _git(root, "rev-parse", "HEAD")
     return True, "", {"commit": head, "tag_commit": tag_commit}
 
