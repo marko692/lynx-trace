@@ -2,6 +2,9 @@
 
 # Coordinate snap before any 2D union, metres.
 SNAP = 0.0005
+# Vertices from the geometry engine are rounded to 0.1 micrometre (7 decimals of a metre) before any other step,
+# so that last-bit differences between systems cannot decide a rounding to the snap grid (addendum 3, C4; Q90).
+VERTEX_DECIMALS = 7
 # Collinear merge: angle in degrees and distance in metres.
 COLLINEAR_ANGLE_DEG = 0.1
 COLLINEAR_DIST = 0.001

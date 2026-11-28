@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lynxtrace"
-version = "0.2.0"
+version = "0.2.1"
 description = "LYNX TRACE proof of concept: building parameters for parametric facade design, extracted from IFC geometry with evidence."
 readme = "README.md"
 license = "Apache-2.0"

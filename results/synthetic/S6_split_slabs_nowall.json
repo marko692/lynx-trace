@@ -510,15 +510,22 @@
             "joints": 3,
             "wall_gaps": 0,
             "largest_gap": 0.01,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 1,
+              "walls": [
+                "2hRlZVpX1PDhMaHWaqg54R"
+              ]
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "2IBJXw4ufJHf9jA4qmN91p",
             "2MwAkqXG9ShATKPHncmNvs",
             "03VR7eGq5K$B_DjfgsI$gt",
-            "3xBhOy9RPGNBcLoaiQgdXf"
+            "3xBhOy9RPGNBcLoaiQgdXf",
+            "2hRlZVpX1PDhMaHWaqg54R"
           ],
           "confidence": "high"
         },
@@ -569,18 +576,18 @@
               "ring": [
                 [
                   21.0,
+                  4.5
+                ],
+                [
+                  18.3,
+                  4.5
+                ],
+                [
+                  18.3,
                   1.5
                 ],
                 [
                   21.0,
-                  4.5
-                ],
-                [
-                  18.3,
-                  4.5
-                ],
-                [
-                  18.3,
                   1.5
                 ]
               ],
@@ -874,7 +881,7 @@
     }
   ],
   "log": {
-    "lynxtrace_version": "0.2.0",
+    "lynxtrace_version": "0.2.1",
     "ifcopenshell_version": "0.9.0.post1",
     "python_version": "3.12.10",
     "deterministic": true,
@@ -890,7 +897,7 @@
     "warnings": [
       {
         "code": "SLAB_SEVERAL_POLYGONS",
-        "message": "Storey 'Ground floor': after joining, the floor slabs form 3 separate polygons; the largest is the floor plate, the others are listed under outlines_other with the reason they were not joined.",
+        "message": "Storey 'Ground floor': after joining, the floor slabs form 3 separate polygons; the floor plate is the largest group, the others are listed under outlines_other with the reason they were not joined.",
         "global_ids": [
           "2IBJXw4ufJHf9jA4qmN91p",
           "2MwAkqXG9ShATKPHncmNvs",
@@ -908,6 +915,14 @@
           "2MwAkqXG9ShATKPHncmNvs",
           "03VR7eGq5K$B_DjfgsI$gt",
           "3xBhOy9RPGNBcLoaiQgdXf"
+        ]
+      },
+      {
+        "code": "SLAB_BEYOND_EXTERNAL_WALL",
+        "message": "Storey 'Ground floor': 1 floor slab(s) beyond an external wall are left out of the floor plate: 0jLrUib_zK8hxnf7f6BAIe (8.10 m2)",
+        "global_ids": [
+          "0jLrUib_zK8hxnf7f6BAIe",
+          "2hRlZVpX1PDhMaHWaqg54R"
         ]
       }
     ]

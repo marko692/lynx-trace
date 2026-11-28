@@ -51,6 +51,16 @@ Façade segments and columns are matched to the extractor's results by position 
 
 Number storeys from the lowest (`1`) upwards, in order of elevation, including every storey in the file.
 
+## The floor plate
+
+Many values below are measured on the storey's **floor plate**. You can find it in any IFC viewer, without the software (addendum 3, C3):
+
+1. The floor plate is the storey's floor slabs taken together. Stair landings and roof slabs are left out. A roof slab is a slab typed ROOF, a part of a roof, or a slab with no type whose top surface slopes by more than 5 degrees over most of its area.
+2. Joints between slabs, and internal walls that stand between slabs, do not divide the plate. A slab that lies on top of another (a finish layer, a thickening) belongs to it, and so does a narrow strip of slab under the external wall itself.
+3. A floor slab that meets the rest only along an external wall is left out: a balcony, a porch or a terrace slab outside that wall. A wall is external when its `IsExternal` property says so. If the property is missing, the wall does not divide the plate.
+4. If the floor still falls into separate pieces, use the largest. If two pieces have the same area to 0.01 m², use the one whose centre (centroid) has the smaller x coordinate; if that is the same too, the smaller y coordinate.
+5. Where you would draw the plate differently in practice, measure it as defined here and start the row's note with `PRACTICE:` (see "When the defined value is not the one you would use").
+
 ## The values, in plain words
 
 All lengths in metres, areas in square metres, angles in degrees.
@@ -66,7 +76,7 @@ All lengths in metres, areas in square metres, angles in degrees.
 | `site.elevation` | The site's reference elevation. |
 | `storey.elevation` | The storey's elevation as stated in the model. |
 | `storey.floor_to_floor` | The next storey's elevation minus this one. For the top storey: the highest point of any roof or slab minus this storey's elevation. |
-| `slab.gross_area` | The area inside the outer edge of the storey's **floor plate**, without subtracting openings. The floor plate is the storey's floor slabs taken together: stair landings and roof slabs are left out. Slabs that meet at a joint of up to 5 cm, or on the two sides of an internal wall with a gap of up to 60 cm, count as one plate; a slab beyond an external wall (a porch, a balcony) does not. If the floor slabs still form separate pieces, use the largest. |
+| `slab.gross_area` | The area inside the outer edge of the storey's floor plate (see "The floor plate" above), without subtracting openings. |
 | `slab.area` | The same, minus the openings that lie inside the outline (stair and shaft openings). Ignore slivers between slabs that are smaller than 0.01 m² or narrower than 5 mm: they are not openings. |
 | `slab.holes.count`, `.area` | Number of such openings and their total area. |
 | `slab.length`, `.width` | The smallest rectangle, at any angle, around the outline of the storey's floor plate: long side and short side. |

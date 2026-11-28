@@ -81,7 +81,7 @@
       "unit": "m",
       "method": "Z_top minus Z_base. Z_top: highest Z of the geometry of all IfcSlab and IfcRoof elements (IfcSlab). Z_base: top Z of the lowest IfcSlab of type FLOOR or BASESLAB",
       "evidence": [
-        "1mNoyQNRjFqALu0EZLqVjE",
+        "2xTaNf8DzFMfTdt$AJsD2d",
         "2WnDGvXIP14xQJyJ3RQPXx"
       ],
       "confidence": "high"
@@ -1182,10 +1182,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "2WnDGvXIP14xQJyJ3RQPXx"
           ],
@@ -1346,7 +1350,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 0.85,
-                2.153
+                2.152
               ],
               "position": 0.85,
               "start": 0.35,
@@ -1366,7 +1370,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 2.25,
-                2.153
+                2.152
               ],
               "position": 2.25,
               "start": 1.75,
@@ -1386,7 +1390,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 3.75,
-                2.153
+                2.152
               ],
               "position": 3.75,
               "start": 3.25,
@@ -1406,7 +1410,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 5.25,
-                2.153
+                2.152
               ],
               "position": 5.25,
               "start": 4.75,
@@ -1426,7 +1430,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 6.75,
-                2.153
+                2.152
               ],
               "position": 6.75,
               "start": 6.25,
@@ -1446,7 +1450,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 8.25,
-                2.153
+                2.152
               ],
               "position": 8.25,
               "start": 7.75,
@@ -1466,7 +1470,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 9.75,
-                2.153
+                2.152
               ],
               "position": 9.75,
               "start": 9.25,
@@ -1486,7 +1490,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 11.25,
-                2.153
+                2.152
               ],
               "position": 11.25,
               "start": 10.75,
@@ -1506,7 +1510,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 12.75,
-                2.153
+                2.152
               ],
               "position": 12.75,
               "start": 12.25,
@@ -1526,7 +1530,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 14.25,
-                2.153
+                2.152
               ],
               "position": 14.25,
               "start": 13.75,
@@ -1546,7 +1550,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 27.75,
-                2.153
+                2.152
               ],
               "position": 27.75,
               "start": 27.25,
@@ -1566,7 +1570,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 29.25,
-                2.153
+                2.152
               ],
               "position": 29.25,
               "start": 28.75,
@@ -1586,7 +1590,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 30.75,
-                2.153
+                2.152
               ],
               "position": 30.75,
               "start": 30.25,
@@ -1606,7 +1610,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 32.25,
-                2.153
+                2.152
               ],
               "position": 32.25,
               "start": 31.75,
@@ -1626,7 +1630,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 33.75,
-                2.153
+                2.152
               ],
               "position": 33.75,
               "start": 33.25,
@@ -1646,7 +1650,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 35.25,
-                2.153
+                2.152
               ],
               "position": 35.25,
               "start": 34.75,
@@ -1666,7 +1670,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 36.75,
-                2.153
+                2.152
               ],
               "position": 36.75,
               "start": 36.25,
@@ -1686,7 +1690,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 38.25,
-                2.153
+                2.152
               ],
               "position": 38.25,
               "start": 37.75,
@@ -1706,7 +1710,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 39.75,
-                2.153
+                2.152
               ],
               "position": 39.75,
               "start": 39.25,
@@ -1726,7 +1730,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 41.15,
-                2.153
+                2.152
               ],
               "position": 41.15,
               "start": 40.65,
@@ -2753,10 +2757,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "3QoJ6BxnbEJAsAxl5gQcR_"
           ],
@@ -3057,7 +3065,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 24.75,
-                2.153
+                2.152
               ],
               "position": 0.75,
               "start": 0.25,
@@ -3077,7 +3085,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 26.25,
-                2.153
+                2.152
               ],
               "position": 2.25,
               "start": 1.75,
@@ -3097,7 +3105,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 27.75,
-                2.153
+                2.152
               ],
               "position": 3.75,
               "start": 3.25,
@@ -3117,7 +3125,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 29.25,
-                2.153
+                2.152
               ],
               "position": 5.25,
               "start": 4.75,
@@ -3137,7 +3145,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 30.75,
-                2.153
+                2.152
               ],
               "position": 6.75,
               "start": 6.25,
@@ -3157,7 +3165,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 32.25,
-                2.153
+                2.152
               ],
               "position": 8.25,
               "start": 7.75,
@@ -3177,7 +3185,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 33.75,
-                2.153
+                2.152
               ],
               "position": 9.75,
               "start": 9.25,
@@ -3197,7 +3205,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 35.25,
-                2.153
+                2.152
               ],
               "position": 11.25,
               "start": 10.75,
@@ -3217,7 +3225,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 36.75,
-                2.153
+                2.152
               ],
               "position": 12.75,
               "start": 12.25,
@@ -3237,7 +3245,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 38.25,
-                2.153
+                2.152
               ],
               "position": 14.25,
               "start": 13.75,
@@ -3257,7 +3265,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 39.75,
-                2.153
+                2.152
               ],
               "position": 15.75,
               "start": 15.25,
@@ -3277,7 +3285,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 41.15,
-                2.153
+                2.152
               ],
               "position": 17.15,
               "start": 16.65,
@@ -4254,7 +4262,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 0.85,
-                2.153
+                2.152
               ],
               "position": 0.85,
               "start": 0.35,
@@ -4274,7 +4282,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 2.25,
-                2.153
+                2.152
               ],
               "position": 2.25,
               "start": 1.75,
@@ -4294,7 +4302,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 3.75,
-                2.153
+                2.152
               ],
               "position": 3.75,
               "start": 3.25,
@@ -4314,7 +4322,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 5.25,
-                2.153
+                2.152
               ],
               "position": 5.25,
               "start": 4.75,
@@ -4334,7 +4342,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 6.75,
-                2.153
+                2.152
               ],
               "position": 6.75,
               "start": 6.25,
@@ -4354,7 +4362,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 8.25,
-                2.153
+                2.152
               ],
               "position": 8.25,
               "start": 7.75,
@@ -4374,7 +4382,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 9.75,
-                2.153
+                2.152
               ],
               "position": 9.75,
               "start": 9.25,
@@ -4394,7 +4402,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 11.25,
-                2.153
+                2.152
               ],
               "position": 11.25,
               "start": 10.75,
@@ -4414,7 +4422,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 12.75,
-                2.153
+                2.152
               ],
               "position": 12.75,
               "start": 12.25,
@@ -4434,7 +4442,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 14.25,
-                2.153
+                2.152
               ],
               "position": 14.25,
               "start": 13.75,
@@ -4454,7 +4462,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 15.75,
-                2.153
+                2.152
               ],
               "position": 15.75,
               "start": 15.25,
@@ -4474,7 +4482,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 17.25,
-                2.153
+                2.152
               ],
               "position": 17.25,
               "start": 16.75,
@@ -4763,10 +4771,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "2Og5$70yb1DxR1TY1w8bzN"
           ],
@@ -6146,10 +6158,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "3EtzNx_Z1BD9$bnmCd_7Ak"
           ],
@@ -6320,7 +6336,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 0.85,
-                2.153
+                2.152
               ],
               "position": 0.85,
               "start": 0.35,
@@ -6340,7 +6356,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 2.25,
-                2.153
+                2.152
               ],
               "position": 2.25,
               "start": 1.75,
@@ -6360,7 +6376,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 3.75,
-                2.153
+                2.152
               ],
               "position": 3.75,
               "start": 3.25,
@@ -6380,7 +6396,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 5.25,
-                2.153
+                2.152
               ],
               "position": 5.25,
               "start": 4.75,
@@ -6400,7 +6416,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 6.75,
-                2.153
+                2.152
               ],
               "position": 6.75,
               "start": 6.25,
@@ -6420,7 +6436,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 8.25,
-                2.153
+                2.152
               ],
               "position": 8.25,
               "start": 7.75,
@@ -6440,7 +6456,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 9.75,
-                2.153
+                2.152
               ],
               "position": 9.75,
               "start": 9.25,
@@ -6460,7 +6476,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 11.25,
-                2.153
+                2.152
               ],
               "position": 11.25,
               "start": 10.75,
@@ -6480,7 +6496,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 12.75,
-                2.153
+                2.152
               ],
               "position": 12.75,
               "start": 12.25,
@@ -6500,7 +6516,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 14.25,
-                2.153
+                2.152
               ],
               "position": 14.25,
               "start": 13.75,
@@ -6520,7 +6536,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 15.75,
-                2.153
+                2.152
               ],
               "position": 15.75,
               "start": 15.25,
@@ -6540,7 +6556,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 17.25,
-                2.153
+                2.152
               ],
               "position": 17.25,
               "start": 16.75,
@@ -6560,7 +6576,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 18.75,
-                2.153
+                2.152
               ],
               "position": 18.75,
               "start": 18.25,
@@ -6580,7 +6596,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 20.25,
-                2.153
+                2.152
               ],
               "position": 20.25,
               "start": 19.75,
@@ -6600,7 +6616,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 21.75,
-                2.153
+                2.152
               ],
               "position": 21.75,
               "start": 21.25,
@@ -6620,7 +6636,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 23.25,
-                2.153
+                2.152
               ],
               "position": 23.25,
               "start": 22.75,
@@ -6640,7 +6656,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 24.75,
-                2.153
+                2.152
               ],
               "position": 24.75,
               "start": 24.25,
@@ -6660,7 +6676,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 26.25,
-                2.153
+                2.152
               ],
               "position": 26.25,
               "start": 25.75,
@@ -6680,7 +6696,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 27.75,
-                2.153
+                2.152
               ],
               "position": 27.75,
               "start": 27.25,
@@ -6700,7 +6716,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 29.25,
-                2.153
+                2.152
               ],
               "position": 29.25,
               "start": 28.75,
@@ -6720,7 +6736,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 30.75,
-                2.153
+                2.152
               ],
               "position": 30.75,
               "start": 30.25,
@@ -6740,7 +6756,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 32.25,
-                2.153
+                2.152
               ],
               "position": 32.25,
               "start": 31.75,
@@ -6760,7 +6776,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 33.75,
-                2.153
+                2.152
               ],
               "position": 33.75,
               "start": 33.25,
@@ -6780,7 +6796,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 35.25,
-                2.153
+                2.152
               ],
               "position": 35.25,
               "start": 34.75,
@@ -6800,7 +6816,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 36.75,
-                2.153
+                2.152
               ],
               "position": 36.75,
               "start": 36.25,
@@ -6820,7 +6836,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 38.25,
-                2.153
+                2.152
               ],
               "position": 38.25,
               "start": 37.75,
@@ -6840,7 +6856,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 39.75,
-                2.153
+                2.152
               ],
               "position": 39.75,
               "start": 39.25,
@@ -6860,7 +6876,7 @@
               "ifc_class": "IfcWindow",
               "center": [
                 41.15,
-                2.153
+                2.152
               ],
               "position": 41.15,
               "start": 40.65,
@@ -7804,7 +7820,7 @@
         "method": "top storey: top of the highest roof or slab (Z of its geometry) minus this storey's elevation",
         "evidence": [
           "3P_7taSfTB1uu5RSuYEGO1",
-          "1mNoyQNRjFqALu0EZLqVjE"
+          "2xTaNf8DzFMfTdt$AJsD2d"
         ],
         "confidence": "high"
       },
@@ -7913,10 +7929,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "2qBBp57vj5yguk4qD5Rp6P"
           ],
@@ -7928,6 +7948,10 @@
           "global_id": "3x663a8XD65viEHNLVdTxd",
           "outline": [
             [
+              18.0,
+              3.025
+            ],
+            [
               -1.0,
               3.025
             ],
@@ -7938,10 +7962,6 @@
             [
               18.0,
               1.0
-            ],
-            [
-              18.0,
-              3.025
             ]
           ]
         },
@@ -7949,6 +7969,10 @@
           "global_id": "0LG1dnAtn4qQamxBPgaWX7",
           "outline": [
             [
+              25.0,
+              3.307
+            ],
+            [
               17.0,
               3.307
             ],
@@ -7959,10 +7983,6 @@
             [
               25.0,
               1.0
-            ],
-            [
-              25.0,
-              3.307
             ]
           ]
         },
@@ -7970,6 +7990,10 @@
           "global_id": "3qT9lE$bTCQB_T41jFK_q6",
           "outline": [
             [
+              43.0,
+              3.025
+            ],
+            [
               24.0,
               3.025
             ],
@@ -7980,10 +8004,6 @@
             [
               43.0,
               1.0
-            ],
-            [
-              43.0,
-              3.025
             ]
           ]
         },
@@ -7992,26 +8012,18 @@
           "outline": [
             [
               -1.0,
+              2.887
+            ],
+            [
+              18.0,
+              2.887
+            ],
+            [
+              18.0,
               4.971
             ],
             [
               -1.0,
-              2.887
-            ],
-            [
-              17.998,
-              2.887
-            ],
-            [
-              18.0,
-              2.887
-            ],
-            [
-              18.0,
-              4.971
-            ],
-            [
-              -0.955,
               4.971
             ]
           ]
@@ -8021,26 +8033,18 @@
           "outline": [
             [
               24.0,
+              2.887
+            ],
+            [
+              43.0,
+              2.887
+            ],
+            [
+              43.0,
               4.971
             ],
             [
               24.0,
-              2.887
-            ],
-            [
-              42.998,
-              2.887
-            ],
-            [
-              43.0,
-              2.887
-            ],
-            [
-              43.0,
-              4.971
-            ],
-            [
-              24.045,
               4.971
             ]
           ]
@@ -8050,22 +8054,18 @@
           "outline": [
             [
               17.0,
+              3.183
+            ],
+            [
+              25.0,
+              3.183
+            ],
+            [
+              25.0,
               5.544
             ],
             [
               17.0,
-              3.183
-            ],
-            [
-              25.0,
-              3.183
-            ],
-            [
-              25.0,
-              5.544
-            ],
-            [
-              17.005,
               5.544
             ]
           ]
@@ -8075,22 +8075,18 @@
           "outline": [
             [
               -1.0,
+              4.887
+            ],
+            [
+              18.0,
+              4.887
+            ],
+            [
+              18.0,
               6.983
             ],
             [
               -1.0,
-              4.887
-            ],
-            [
-              17.998,
-              4.886
-            ],
-            [
-              18.0,
-              4.887
-            ],
-            [
-              18.0,
               6.983
             ]
           ]
@@ -8100,22 +8096,18 @@
           "outline": [
             [
               24.0,
+              4.887
+            ],
+            [
+              43.0,
+              4.887
+            ],
+            [
+              43.0,
               6.983
             ],
             [
               24.0,
-              4.887
-            ],
-            [
-              42.998,
-              4.886
-            ],
-            [
-              43.0,
-              4.887
-            ],
-            [
-              43.0,
               6.983
             ]
           ]
@@ -8125,26 +8117,18 @@
           "outline": [
             [
               17.0,
+              5.469
+            ],
+            [
+              25.0,
+              5.469
+            ],
+            [
+              25.0,
               7.841
             ],
             [
               17.0,
-              5.469
-            ],
-            [
-              24.977,
-              5.469
-            ],
-            [
-              25.0,
-              5.469
-            ],
-            [
-              25.0,
-              7.841
-            ],
-            [
-              24.999,
               7.841
             ]
           ]
@@ -8154,22 +8138,18 @@
           "outline": [
             [
               -1.0,
+              6.955
+            ],
+            [
+              18.0,
+              6.955
+            ],
+            [
+              18.0,
               9.045
             ],
             [
               -1.0,
-              6.955
-            ],
-            [
-              -0.999,
-              6.955
-            ],
-            [
-              18.0,
-              6.955
-            ],
-            [
-              18.0,
               9.045
             ]
           ]
@@ -8179,22 +8159,18 @@
           "outline": [
             [
               24.0,
+              6.955
+            ],
+            [
+              43.0,
+              6.955
+            ],
+            [
+              43.0,
               9.045
             ],
             [
               24.0,
-              6.955
-            ],
-            [
-              24.001,
-              6.955
-            ],
-            [
-              43.0,
-              6.955
-            ],
-            [
-              43.0,
               9.045
             ]
           ]
@@ -8204,22 +8180,18 @@
           "outline": [
             [
               17.0,
+              7.816
+            ],
+            [
+              25.0,
+              7.816
+            ],
+            [
+              25.0,
               10.184
             ],
             [
               17.0,
-              7.816
-            ],
-            [
-              25.0,
-              7.816
-            ],
-            [
-              25.0,
-              10.184
-            ],
-            [
-              17.004,
               10.184
             ]
           ]
@@ -8229,27 +8201,19 @@
           "outline": [
             [
               -1.0,
+              9.017
+            ],
+            [
+              18.0,
+              9.017
+            ],
+            [
+              18.0,
               11.113
             ],
             [
               -1.0,
-              9.017
-            ],
-            [
-              17.998,
-              9.017
-            ],
-            [
-              18.0,
-              9.017
-            ],
-            [
-              18.0,
               11.113
-            ],
-            [
-              -0.951,
-              11.114
             ]
           ]
         },
@@ -8258,27 +8222,19 @@
           "outline": [
             [
               24.0,
+              9.017
+            ],
+            [
+              43.0,
+              9.017
+            ],
+            [
+              43.0,
               11.113
             ],
             [
               24.0,
-              9.017
-            ],
-            [
-              42.998,
-              9.017
-            ],
-            [
-              43.0,
-              9.017
-            ],
-            [
-              43.0,
               11.113
-            ],
-            [
-              24.049,
-              11.114
             ]
           ]
         },
@@ -8286,7 +8242,7 @@
           "global_id": "1mNoyQNRjFqALu0EZLqVjE",
           "outline": [
             [
-              24.931,
+              17.0,
               10.159
             ],
             [
@@ -8298,16 +8254,8 @@
               12.531
             ],
             [
-              17.001,
-              12.531
-            ],
-            [
               17.0,
               12.531
-            ],
-            [
-              17.0,
-              10.159
             ]
           ]
         },
@@ -8315,28 +8263,20 @@
           "global_id": "0hEXM06OrA5gv_ZOu0dPhm",
           "outline": [
             [
-              18.0,
-              13.113
-            ],
-            [
-              -0.97,
-              13.113
-            ],
-            [
               -1.0,
-              13.113
-            ],
-            [
-              -1.0,
-              11.029
-            ],
-            [
-              -0.998,
               11.029
             ],
             [
               18.0,
               11.029
+            ],
+            [
+              18.0,
+              13.113
+            ],
+            [
+              -1.0,
+              13.113
             ]
           ]
         },
@@ -8344,28 +8284,20 @@
           "global_id": "1sX1eJEdn4tx6WnOEIL8As",
           "outline": [
             [
-              43.0,
-              13.113
-            ],
-            [
-              24.03,
-              13.113
-            ],
-            [
               24.0,
-              13.113
-            ],
-            [
-              24.0,
-              11.029
-            ],
-            [
-              24.002,
               11.029
             ],
             [
               43.0,
               11.029
+            ],
+            [
+              43.0,
+              13.113
+            ],
+            [
+              24.0,
+              13.113
             ]
           ]
         },
@@ -8374,18 +8306,18 @@
           "outline": [
             [
               17.0,
+              12.456
+            ],
+            [
+              25.0,
+              12.456
+            ],
+            [
+              25.0,
               14.817
             ],
             [
               17.0,
-              12.456
-            ],
-            [
-              25.0,
-              12.456
-            ],
-            [
-              25.0,
               14.817
             ]
           ]
@@ -8403,6 +8335,10 @@
             ],
             [
               -1.0,
+              12.975
+            ],
+            [
+              -0.998,
               12.975
             ],
             [
@@ -8427,6 +8363,10 @@
               12.975
             ],
             [
+              24.002,
+              12.975
+            ],
+            [
               43.0,
               12.975
             ]
@@ -8435,6 +8375,14 @@
         {
           "global_id": "09JX$lRj14w8LMwtAomZqY",
           "outline": [
+            [
+              25.0,
+              17.0
+            ],
+            [
+              17.0,
+              17.0
+            ],
             [
               17.0,
               14.693
@@ -8446,14 +8394,6 @@
             [
               25.0,
               14.693
-            ],
-            [
-              25.0,
-              17.0
-            ],
-            [
-              17.0,
-              17.0
             ]
           ]
         }
@@ -8954,7 +8894,7 @@
     }
   ],
   "log": {
-    "lynxtrace_version": "0.2.0",
+    "lynxtrace_version": "0.2.1",
     "ifcopenshell_version": "0.9.0.post1",
     "python_version": "3.12.10",
     "deterministic": true,

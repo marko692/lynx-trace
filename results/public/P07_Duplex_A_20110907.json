@@ -96,7 +96,7 @@
         "1xS3BCk291UvhgP2dvNMQJ",
         "1xS3BCk291UvhgP2dvNtSE"
       ],
-      "confidence": "high"
+      "confidence": "low"
     },
     "footprint": {
       "length": {
@@ -114,7 +114,7 @@
           "2OBrcmyk58NupXoVOHUt8s",
           "2OBrcmyk58NupXoVOHUt2f"
         ],
-        "confidence": "high"
+        "confidence": "low"
       },
       "width": {
         "value": 7.966,
@@ -131,7 +131,7 @@
           "2OBrcmyk58NupXoVOHUt8s",
           "2OBrcmyk58NupXoVOHUt2f"
         ],
-        "confidence": "high"
+        "confidence": "low"
       },
       "rotation": {
         "value": 0.0,
@@ -337,7 +337,7 @@
             -8.075
           ]
         },
-        "length": 3.766,
+        "length": 3.765,
         "height": 3.1,
         "area": 11.67,
         "storey_levels": [
@@ -1003,7 +1003,7 @@
             "2OBrcmyk58NupXoVOHUtoa",
             "2OBrcmyk58NupXoVOHUtjR"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "area": {
           "value": 64.91,
@@ -1015,7 +1015,7 @@
             "2OBrcmyk58NupXoVOHUtoa",
             "2OBrcmyk58NupXoVOHUtjR"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "gross_area": {
           "value": 64.91,
@@ -1027,7 +1027,7 @@
             "2OBrcmyk58NupXoVOHUtoa",
             "2OBrcmyk58NupXoVOHUtjR"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "length": {
           "value": 9.308,
@@ -1039,7 +1039,7 @@
             "2OBrcmyk58NupXoVOHUtoa",
             "2OBrcmyk58NupXoVOHUtjR"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "width": {
           "value": 7.966,
@@ -1051,7 +1051,7 @@
             "2OBrcmyk58NupXoVOHUtoa",
             "2OBrcmyk58NupXoVOHUtjR"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "thickness": {
           "value": 0.127,
@@ -1084,38 +1084,49 @@
             "2OBrcmyk58NupXoVOHUtoa",
             "2OBrcmyk58NupXoVOHUtjR"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "joined": {
           "value": {
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 9,
+              "walls": [
+                "2O2Fr$t4X7Zf8NOew3FKRH",
+                "2O2Fr$t4X7Zf8NOew3FKRi",
+                "2O2Fr$t4X7Zf8NOew3FNbT",
+                "2O2Fr$t4X7Zf8NOew3FNhv",
+                "2O2Fr$t4X7Zf8NOew3FNqI",
+                "2O2Fr$t4X7Zf8NOew3FNr2",
+                "2O2Fr$t4X7Zf8NOew3FNtn"
+              ]
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "2O2Fr$t4X7Zf8NOew3FKcz",
             "2OBrcmyk58NupXoVOHUtxr",
             "2OBrcmyk58NupXoVOHUtoa",
-            "2OBrcmyk58NupXoVOHUtjR"
+            "2OBrcmyk58NupXoVOHUtjR",
+            "2O2Fr$t4X7Zf8NOew3FKRH",
+            "2O2Fr$t4X7Zf8NOew3FKRi",
+            "2O2Fr$t4X7Zf8NOew3FNbT",
+            "2O2Fr$t4X7Zf8NOew3FNhv",
+            "2O2Fr$t4X7Zf8NOew3FNqI",
+            "2O2Fr$t4X7Zf8NOew3FNr2",
+            "2O2Fr$t4X7Zf8NOew3FNtn"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "outlines_other": {
           "value": [
             {
               "ring": [
                 [
-                  0.417,
-                  -0.417
-                ],
-                [
-                  0.417,
-                  -9.725
-                ],
-                [
                   4.125,
                   -9.725
                 ],
@@ -1130,6 +1141,14 @@
                 [
                   8.383,
                   -0.417
+                ],
+                [
+                  0.417,
+                  -0.417
+                ],
+                [
+                  0.417,
+                  -9.725
                 ]
               ],
               "area": 64.78,
@@ -1141,29 +1160,27 @@
                 "2OBrcmyk58NupXoVOHUten",
                 "2O2Fr$t4X7Zf8NOew3FKRH",
                 "2O2Fr$t4X7Zf8NOew3FKRi",
-                "2O2Fr$t4X7Zf8NOew3FNbT"
+                "2O2Fr$t4X7Zf8NOew3FNbT",
+                "2O2Fr$t4X7Zf8NOew3FNhv",
+                "2O2Fr$t4X7Zf8NOew3FNqI"
               ]
             },
             {
               "ring": [
                 [
                   6.2,
+                  -17.8
+                ],
+                [
+                  0.4,
+                  -17.8
+                ],
+                [
+                  0.4,
                   -22.183
                 ],
                 [
                   6.2,
-                  -17.8
-                ],
-                [
-                  0.4,
-                  -17.8
-                ],
-                [
-                  0.4,
-                  -22.183
-                ],
-                [
-                  6.199,
                   -22.183
                 ]
               ],
@@ -1171,12 +1188,17 @@
               "relation": "beyond an external wall",
               "evidence": [
                 "1CZILmCaHETO8tf3SgGEXu",
+                "2O2Fr$t4X7Zf8NOew3FNhv",
                 "2O2Fr$t4X7Zf8NOew3FNr2"
               ]
             },
             {
               "ring": [
                 [
+                  2.6,
+                  0.0
+                ],
+                [
                   8.4,
                   0.0
                 ],
@@ -1187,20 +1209,13 @@
                 [
                   2.6,
                   4.383
-                ],
-                [
-                  2.6,
-                  4.383
-                ],
-                [
-                  2.6,
-                  0.0
                 ]
               ],
               "area": 25.42,
               "relation": "beyond an external wall",
               "evidence": [
                 "1CZILmCaHETO8tf3SgGEWh",
+                "2O2Fr$t4X7Zf8NOew3FNqI",
                 "2O2Fr$t4X7Zf8NOew3FNtn"
               ]
             }
@@ -1215,12 +1230,14 @@
             "2O2Fr$t4X7Zf8NOew3FKRH",
             "2O2Fr$t4X7Zf8NOew3FKRi",
             "2O2Fr$t4X7Zf8NOew3FNbT",
+            "2O2Fr$t4X7Zf8NOew3FNhv",
+            "2O2Fr$t4X7Zf8NOew3FNqI",
             "1CZILmCaHETO8tf3SgGEXu",
             "2O2Fr$t4X7Zf8NOew3FNr2",
             "1CZILmCaHETO8tf3SgGEWh",
             "2O2Fr$t4X7Zf8NOew3FNtn"
           ],
-          "confidence": "high"
+          "confidence": "low"
         }
       },
       "roof_slabs": [],
@@ -1416,7 +1433,7 @@
             4.617,
             -8.075
           ],
-          "length": 3.766,
+          "length": 3.765,
           "height": 3.1,
           "azimuth": 0.0,
           "plane": {
@@ -1447,7 +1464,7 @@
           ],
           "confidence": "low",
           "opening": {
-            "length": 3.766,
+            "length": 3.765,
             "clear_height": 2.776,
             "floor_to_floor": 3.1,
             "area": 10.45,
@@ -1698,7 +1715,7 @@
             "2OBrcmyk58NupXoVOHUt8s",
             "2OBrcmyk58NupXoVOHUt2f"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "area": {
           "value": 59.37,
@@ -1711,7 +1728,7 @@
             "2OBrcmyk58NupXoVOHUt8s",
             "2OBrcmyk58NupXoVOHUt2f"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "gross_area": {
           "value": 59.37,
@@ -1724,7 +1741,7 @@
             "2OBrcmyk58NupXoVOHUt8s",
             "2OBrcmyk58NupXoVOHUt2f"
           ],
-          "confidence": "medium"
+          "confidence": "low"
         },
         "length": {
           "value": 16.966,
@@ -1737,7 +1754,7 @@
             "2OBrcmyk58NupXoVOHUt8s",
             "2OBrcmyk58NupXoVOHUt2f"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "width": {
           "value": 3.708,
@@ -1750,7 +1767,7 @@
             "2OBrcmyk58NupXoVOHUt8s",
             "2OBrcmyk58NupXoVOHUt2f"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "thickness": {
           "value": 0.305,
@@ -1784,39 +1801,42 @@
             "2OBrcmyk58NupXoVOHUt8s",
             "2OBrcmyk58NupXoVOHUt2f"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "joined": {
           "value": {
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 7,
+              "walls": [
+                "2O2Fr$t4X7Zf8NOew3FKau",
+                "2O2Fr$t4X7Zf8NOew3FLOH",
+                "2O2Fr$t4X7Zf8NOew3FLQD"
+              ]
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "1hOSvn6df7F8_7GcBWlRqU",
             "2OBrcmyk58NupXoVOHUtC0",
             "2OBrcmyk58NupXoVOHUt8F",
             "2OBrcmyk58NupXoVOHUt8s",
-            "2OBrcmyk58NupXoVOHUt2f"
+            "2OBrcmyk58NupXoVOHUt2f",
+            "2O2Fr$t4X7Zf8NOew3FKau",
+            "2O2Fr$t4X7Zf8NOew3FLOH",
+            "2O2Fr$t4X7Zf8NOew3FLQD"
           ],
-          "confidence": "high"
+          "confidence": "low"
         },
         "outlines_other": {
           "value": [
             {
               "ring": [
                 [
-                  8.383,
-                  -0.417
-                ],
-                [
-                  4.675,
-                  -0.417
-                ],
-                [
                   4.675,
                   -17.383
                 ],
@@ -1847,6 +1867,14 @@
                 [
                   8.383,
                   -8.075
+                ],
+                [
+                  8.383,
+                  -0.417
+                ],
+                [
+                  4.675,
+                  -0.417
                 ]
               ],
               "area": 59.37,
@@ -1857,7 +1885,9 @@
                 "2OBrcmyk58NupXoVOHUtBP",
                 "2OBrcmyk58NupXoVOHUt5W",
                 "2OBrcmyk58NupXoVOHUt0F",
-                "2O2Fr$t4X7Zf8NOew3FKau"
+                "2O2Fr$t4X7Zf8NOew3FKau",
+                "2O2Fr$t4X7Zf8NOew3FLOH",
+                "2O2Fr$t4X7Zf8NOew3FLQD"
               ]
             }
           ],
@@ -1869,9 +1899,11 @@
             "2OBrcmyk58NupXoVOHUtBP",
             "2OBrcmyk58NupXoVOHUt5W",
             "2OBrcmyk58NupXoVOHUt0F",
-            "2O2Fr$t4X7Zf8NOew3FKau"
+            "2O2Fr$t4X7Zf8NOew3FKau",
+            "2O2Fr$t4X7Zf8NOew3FLOH",
+            "2O2Fr$t4X7Zf8NOew3FLQD"
           ],
-          "confidence": "high"
+          "confidence": "low"
         }
       },
       "roof_slabs": [],
@@ -2558,7 +2590,7 @@
     }
   ],
   "log": {
-    "lynxtrace_version": "0.2.0",
+    "lynxtrace_version": "0.2.1",
     "ifcopenshell_version": "0.9.0.post1",
     "python_version": "3.12.10",
     "deterministic": true,
@@ -2592,8 +2624,22 @@
         ]
       },
       {
+        "code": "PLATE_NOT_UNIQUE",
+        "message": "Storey 'Level 1': the floor slabs form two groups of comparable size, 64.91 m2 and 64.78 m2 (100%); the first is the floor plate (the larger, or, within 0.01 m2, the one whose centroid has the smaller x, then y). The outline and the values derived from it are low confidence.",
+        "global_ids": [
+          "2O2Fr$t4X7Zf8NOew3FKcz",
+          "2OBrcmyk58NupXoVOHUtxr",
+          "2OBrcmyk58NupXoVOHUtoa",
+          "2OBrcmyk58NupXoVOHUtjR",
+          "2O2Fr$t4X7Zf8NOew3FK4F",
+          "2OBrcmyk58NupXoVOHUtju",
+          "2OBrcmyk58NupXoVOHUtgP",
+          "2OBrcmyk58NupXoVOHUten"
+        ]
+      },
+      {
         "code": "SLAB_SEVERAL_POLYGONS",
-        "message": "Storey 'Level 1': after joining, the floor slabs form 4 separate polygons; the largest is the floor plate, the others are listed under outlines_other with the reason they were not joined.",
+        "message": "Storey 'Level 1': after joining, the floor slabs form 4 separate polygons; the floor plate is the largest group, the others are listed under outlines_other with the reason they were not joined.",
         "global_ids": [
           "2O2Fr$t4X7Zf8NOew3FK4F",
           "2O2Fr$t4X7Zf8NOew3FKcz",
@@ -2605,16 +2651,6 @@
           "2OBrcmyk58NupXoVOHUten",
           "1CZILmCaHETO8tf3SgGEWh",
           "1CZILmCaHETO8tf3SgGEXu"
-        ]
-      },
-      {
-        "code": "HOLE_IGNORED",
-        "message": "Storey 'Level 1': 1 interior ring(s) too small to be openings (area below 0.01 m2 or narrower than 0.005 m) were filled into the net area: 0.000012 m2, 0.0004 m wide",
-        "global_ids": [
-          "2O2Fr$t4X7Zf8NOew3FKcz",
-          "2OBrcmyk58NupXoVOHUtxr",
-          "2OBrcmyk58NupXoVOHUtoa",
-          "2OBrcmyk58NupXoVOHUtjR"
         ]
       },
       {
@@ -2634,6 +2670,41 @@
         ]
       },
       {
+        "code": "SLAB_BEYOND_EXTERNAL_WALL",
+        "message": "Storey 'Level 1': 6 floor slab(s) beyond an external wall are left out of the floor plate: 2O2Fr$t4X7Zf8NOew3FK4F (64.78 m2), 2OBrcmyk58NupXoVOHUtju (3.16 m2), 2OBrcmyk58NupXoVOHUtgP (47.15 m2), 2OBrcmyk58NupXoVOHUten (12.95 m2), 1CZILmCaHETO8tf3SgGEXu (25.42 m2), 1CZILmCaHETO8tf3SgGEWh (25.42 m2)",
+        "global_ids": [
+          "2O2Fr$t4X7Zf8NOew3FK4F",
+          "2OBrcmyk58NupXoVOHUtju",
+          "2OBrcmyk58NupXoVOHUtgP",
+          "2OBrcmyk58NupXoVOHUten",
+          "1CZILmCaHETO8tf3SgGEXu",
+          "1CZILmCaHETO8tf3SgGEWh",
+          "2O2Fr$t4X7Zf8NOew3FKRH",
+          "2O2Fr$t4X7Zf8NOew3FKRi",
+          "2O2Fr$t4X7Zf8NOew3FNbT",
+          "2O2Fr$t4X7Zf8NOew3FNhv",
+          "2O2Fr$t4X7Zf8NOew3FNqI",
+          "2O2Fr$t4X7Zf8NOew3FNr2",
+          "2O2Fr$t4X7Zf8NOew3FNtn"
+        ]
+      },
+      {
+        "code": "PLATE_NOT_UNIQUE",
+        "message": "Storey 'Level 2': the floor slabs form two groups of comparable size, 59.37 m2 and 59.37 m2 (100%); the first is the floor plate (the larger, or, within 0.01 m2, the one whose centroid has the smaller x, then y). The outline and the values derived from it are low confidence.",
+        "global_ids": [
+          "1hOSvn6df7F8_7GcBWlRqU",
+          "2OBrcmyk58NupXoVOHUtC0",
+          "2OBrcmyk58NupXoVOHUt8F",
+          "2OBrcmyk58NupXoVOHUt8s",
+          "2OBrcmyk58NupXoVOHUt2f",
+          "1hOSvn6df7F8_7GcBWlRrM",
+          "2OBrcmyk58NupXoVOHUtDX",
+          "2OBrcmyk58NupXoVOHUtBP",
+          "2OBrcmyk58NupXoVOHUt5W",
+          "2OBrcmyk58NupXoVOHUt0F"
+        ]
+      },
+      {
         "code": "SHORT_EDGES_COLLAPSED",
         "message": "Storey 'Level 2': 1 outline edge(s) shorter than 0.02 m collapsed to their midpoint.",
         "global_ids": [
@@ -2646,7 +2717,7 @@
       },
       {
         "code": "SLAB_SEVERAL_POLYGONS",
-        "message": "Storey 'Level 2': after joining, the floor slabs form 2 separate polygons; the largest is the floor plate, the others are listed under outlines_other with the reason they were not joined.",
+        "message": "Storey 'Level 2': after joining, the floor slabs form 2 separate polygons; the floor plate is the largest group, the others are listed under outlines_other with the reason they were not joined.",
         "global_ids": [
           "1hOSvn6df7F8_7GcBWlRqU",
           "1hOSvn6df7F8_7GcBWlRrM",
@@ -2674,6 +2745,20 @@
           "2OBrcmyk58NupXoVOHUt5W",
           "2OBrcmyk58NupXoVOHUt2f",
           "2OBrcmyk58NupXoVOHUt0F"
+        ]
+      },
+      {
+        "code": "SLAB_BEYOND_EXTERNAL_WALL",
+        "message": "Storey 'Level 2': 5 floor slab(s) beyond an external wall are left out of the floor plate: 1hOSvn6df7F8_7GcBWlRrM (59.33 m2), 2OBrcmyk58NupXoVOHUtDX (22.04 m2), 2OBrcmyk58NupXoVOHUtBP (22.07 m2), 2OBrcmyk58NupXoVOHUt5W (7.21 m2), 2OBrcmyk58NupXoVOHUt0F (6.34 m2)",
+        "global_ids": [
+          "1hOSvn6df7F8_7GcBWlRrM",
+          "2OBrcmyk58NupXoVOHUtDX",
+          "2OBrcmyk58NupXoVOHUtBP",
+          "2OBrcmyk58NupXoVOHUt5W",
+          "2OBrcmyk58NupXoVOHUt0F",
+          "2O2Fr$t4X7Zf8NOew3FKau",
+          "2O2Fr$t4X7Zf8NOew3FLOH",
+          "2O2Fr$t4X7Zf8NOew3FLQD"
         ]
       }
     ]

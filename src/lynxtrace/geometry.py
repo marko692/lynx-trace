@@ -119,6 +119,12 @@ def thread_count() -> int:
     return max(1, min(8, os.cpu_count() or 1))
 
 
+def canonical_vertices(raw: np.ndarray) -> np.ndarray:
+    """Vertices of the geometry engine rounded to 0.1 micrometre, so that last-bit differences between systems
+    cannot decide a later rounding to the snap grid (addendum 3, C4; QUESTIONS.md Q90)."""
+    return np.round(raw, T.VERTEX_DECIMALS)
+
+
 def load_meshes(f, elements, threads: int | None = None) -> dict[str, Mesh]:
     """Triangulate the given elements. Returns meshes keyed by GlobalId.
 
@@ -138,7 +144,7 @@ def load_meshes(f, elements, threads: int | None = None) -> dict[str, Mesh]:
         shape = it.get()
         el = f.by_id(shape.id)
         if el.id() in by_id:
-            verts = np.asarray(shape.geometry.verts, dtype=float).reshape(-1, 3)
+            verts = canonical_vertices(np.asarray(shape.geometry.verts, dtype=float).reshape(-1, 3))
             faces = np.asarray(shape.geometry.faces, dtype=np.int64).reshape(-1, 3)
             out[el.GlobalId] = Mesh(el.GlobalId, el.is_a(), verts, faces)
         if not it.next():

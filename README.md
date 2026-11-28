@@ -1,6 +1,6 @@
-# LYNX TRACE v0.2 (proof of concept)
+# LYNX TRACE v0.2.1 (proof of concept)
 
-LYNX TRACE reads an IFC building model and returns the building parameters that a parametric façade model needs: floor heights, floor plates and their dimensions (one plate per storey, joined from several slabs where they meet at joints or across walls; roof slabs listed apart), façade segments with their length, orientation, wall support and opening dimensions (length, clear height, area), façade planes across storeys with the total length and area of the open façade, columns along each plane, the windows and doors per storey, building height and footprint, true north and geolocation. Every value is computed from the model's geometry and lists the GlobalIds of the IFC elements it came from. A value that cannot be computed is returned as `null` with a reason, never as a guess.
+LYNX TRACE reads an IFC building model and returns the building parameters that a parametric façade model needs: floor heights, floor plates and their dimensions (one plate per storey, joined from several slabs where they meet at joints or across internal walls, separated where an external wall stands between them; roof slabs listed apart), façade segments with their length, orientation, wall support and opening dimensions (length, clear height, area), façade planes across storeys with the total length and area of the open façade, columns along each plane, the windows and doors per storey, building height and footprint, true north and geolocation. Every value is computed from the model's geometry and lists the GlobalIds of the IFC elements it came from. A value that cannot be computed is returned as `null` with a reason, never as a guess.
 
 Lynxcraft d.o.o. built this proof of concept for the AMALTEA open call, Challenge 1 ("IFC extraction to inform parametric façade design modelling").
 
@@ -26,13 +26,13 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | KPI | Class S: synthetic | Class A: authored | Class P: public, development models | Class P: public, held-out models |
 |---|---|---|---|---|
 | Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 31 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) | not yet measured |
-| Traceability | 100.0 % (lowest of 31 models) | not yet measured | 100.0 % (lowest of 4 models) | not yet measured |
-| Processing time | 0.83 s median, 2.20 s slowest (31 models) | not yet measured | 3.15 s median, 13.82 s slowest (4 models) | not yet measured |
+| Completeness | 100.0 % (mean over 35 models, against ground truth) | not yet measured | self-declared: 90.8 % (mean over 4 models) | not yet measured |
+| Traceability | 100.0 % (lowest of 35 models) | not yet measured | 100.0 % (lowest of 4 models) | not yet measured |
+| Processing time | 0.80 s median, 1.16 s slowest (35 models) | not yet measured | 3.12 s median, 13.26 s slowest (4 models) | not yet measured |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable | not applicable |
-| Tolerance of modelling conventions | 25 of 25 variants pass against their ground truth | not yet measured | not applicable | not applicable |
+| Tolerance of modelling conventions | 29 of 29 variants pass against their ground truth | not yet measured | not applicable | not applicable |
 
-P05 to P08 are development models: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed.
+P05 to P08 are development models: definitions B1 to B3 were revised on 27 November 2026, and C1 and C2 on 28 November 2026, after inspecting extractor output on these models, before any ground truth existed.
 
 
 Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: [results/FAILURES.md](results/FAILURES.md).
@@ -89,7 +89,8 @@ Supporting tools:
 python tools/make_fixtures.py          # rebuild the synthetic models and their ground truth
 python tools/fetch_public_models.py    # download the four public models (not committed)
 python tools/fetch_public_models.py --heldout   # download the held-out P09 and P10: size and hash checked, file not opened
-python tools/before_after.py OLD_DIR NEW_DIR    # values that differ between two sets of results
+python tools/before_after.py DIR1 DIR2 [DIR3] --labels A B C   # values that differ between sets of results
+python tools/perturb_check.py MODEL.ifc         # values that a last-bit change of the vertices would move (diagnostic)
 python tools/export_3dm.py result.json out.3dm --module 1.5
 python -m pytest -q                    # all tests; the network is blocked during tests
 ```
@@ -113,7 +114,7 @@ Confidence levels and their triggers are in `docs/confidence.md`; every definiti
 | `schema/` | JSON Schema of the output |
 | `grasshopper/` | `core.py` (pure Python) and `lynxtrace_reader.py` (Rhino 8 Grasshopper script, untested in Rhino) |
 | `tools/` | fixture generator, public-model fetcher, ground-truth templates, `.3dm` export, comparison of result sets and the before-and-after table |
-| `benchmark/synthetic/` | 31 synthetic IFC models (S1 to S6 and variants) |
+| `benchmark/synthetic/` | 35 synthetic IFC models (S1 to S6 and variants) |
 | `benchmark/authored/` | empty: architects add A01 to A04 here |
 | `benchmark/public/` | `SOURCES.md`; the downloaded files are not committed |
 | `benchmark/public_heldout/` | the candidates and the human's choice of held-out models P09 and P10, their sources; the files are not committed and not opened before the definitions are frozen |

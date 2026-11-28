@@ -31,6 +31,7 @@ Every computed value carries one of three confidence levels. The triggers are fi
 | façade segment | supported by a wall without an IsExternal property | medium |
 | opening `clear_height` | the element above a sample is inclined by more than 1 degree | medium |
 | slab plate values (outline and all derived) | floor slabs joined across a wall gap (`slabs_joined_across_wall`) | medium |
+| slab plate values (outline and all derived, including the storey's façade segments) | another group of floor slabs has at least 90 % of the floor plate's area (`PLATE_NOT_UNIQUE`, addendum 3, C2) | low |
 | slab plate values | joined across a wall that has no IsExternal property (`ambiguous`) | low |
 | façade segment | inherits the lowest of: slab outline, floor-to-floor, true north | |
 | column | reported by the proxy rule (IfcBuildingElementProxy or IfcMember) | medium |

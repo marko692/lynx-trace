@@ -1483,10 +1483,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "0oBK4pAJTU1O$lKUMQ3Oty"
           ],
@@ -1895,7 +1899,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 0.999998,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -1918,7 +1922,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -1941,7 +1945,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.000002,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -1964,7 +1968,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -1987,7 +1991,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -2143,10 +2147,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "0XnmPNKCzJcgU0PIIVeUIi"
           ],
@@ -2555,7 +2563,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 0.999998,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -2578,7 +2586,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -2601,7 +2609,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.000002,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -2624,7 +2632,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -2647,7 +2655,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -2770,10 +2778,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "3LCdo7YR9VFfSRJid138rc"
           ],
@@ -3182,7 +3194,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 0.999998,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3205,7 +3217,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3228,7 +3240,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.000002,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3251,7 +3263,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3274,7 +3286,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3397,10 +3409,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "1Cn5JtWMTN9uBgmfHyA7Z4"
           ],
@@ -3809,7 +3825,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 0.999998,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3832,7 +3848,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3855,7 +3871,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.000002,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3878,7 +3894,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -3901,7 +3917,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -4024,10 +4040,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "3fIlrAaQbP8v85j1aSJ4Lo"
           ],
@@ -4436,7 +4456,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 0.999998,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -4459,7 +4479,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -4482,7 +4502,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.000002,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -4505,7 +4525,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -4528,7 +4548,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -4651,10 +4671,14 @@
             "joints": 0,
             "wall_gaps": 0,
             "largest_gap": null,
-            "walls": []
+            "walls": [],
+            "cut_at_external_walls": {
+              "count": 0,
+              "walls": []
+            }
           },
           "unit": "m",
-          "method": "floor slabs joined into one floor plate: joints up to 0.05 m closed by a closing with mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to 0.6 m closed where wall footprints cover at least 80% of the gap and walls with IsExternal TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
+          "method": "floor slabs joined into one floor plate: slabs that overlap or touch, joints up to 0.05 m closed by a closing with mitre joins, and wall gaps up to 0.6 m where wall footprints cover at least 80% of the gap; a connection is cut where at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.1 m; largest_gap = width of the widest bridge; cut_at_external_walls = connections cut in this storey, with the walls",
           "evidence": [
             "1ZUuP_BGrRtu03n1m2Z5cz"
           ],
@@ -5063,7 +5087,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 0.999998,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -5086,7 +5110,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -5109,7 +5133,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.000002,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -5132,7 +5156,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -5155,7 +5179,7 @@
             0.45
           ],
           "shape": "rectangular",
-          "fill_ratio": 0.999999,
+          "fill_ratio": 1.0,
           "inclined": false,
           "method": "IfcColumn geometry; position = centroid of the plan footprint; base_z and top_z = vertical extent of the mesh; section = sides of the minimum rotated rectangle of the plan footprint; shape from the fill ratio (informative only)",
           "evidence": [
@@ -5168,7 +5192,7 @@
     }
   ],
   "log": {
-    "lynxtrace_version": "0.2.0",
+    "lynxtrace_version": "0.2.1",
     "ifcopenshell_version": "0.9.0.post1",
     "python_version": "3.12.10",
     "deterministic": true,

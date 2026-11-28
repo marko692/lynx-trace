@@ -78,3 +78,31 @@ REPORT.md section 2 lists every value of P05 to P08 that changed between the res
 - **Reason:** the addendum's Should; P08 has 390 windows and doors without the relationship.
 - **Evidence:** a test that removes the relationships from S1: all three openings are attached again at the same positions.
 - **Affects:** P08 (198 of 259 windows and 27 of 205 doors attached, against 5 and 0 after N6). P05 to P07 are unchanged: every window and door there has a host-wall relationship.
+
+## 28 November 2026 (addendum 3; before `definitions-frozen`; no ground truth existed)
+
+These changes, too, were made after inspecting extractor output on P05 to P08.
+
+### C1. External walls separate slab elements, however they meet (revises B2)
+
+- **Before:** external walls kept slabs apart only across wall gaps (B2, rule 4: no wall-gap bridge where external walls made up more than half of the covered area). Slabs that touched, overlapped or met at a joint were joined whatever stood along the line where they met.
+- **After:** the floor plate is built from slab elements and their connections (overlap, touch of at least 0.02 m, joint or wall-gap bridge). A connection is cut when at least half of its contact zone lies within 0.5 m of walls with IsExternal TRUE and both slabs lie mostly outside those walls grown by 0.10 m; the connected groups are built with the B2 joining; the largest group is the floor plate. `slab.joined.cut_at_external_walls` and `SLAB_BEYOND_EXTERNAL_WALL` report the cuts. Slabs lying one over the other are never cut (Q88).
+- **Reason:** addendum 2 itself was inconsistent: rule 4 of B2 said external walls separate inside from outside, but it was applied to wall gaps only (finding of the independent review of 28 November 2026).
+- **Evidence:** P08 "02 tweede verdieping": six joints of 10 to 12 mm joined five slabs of 10.96 to 20.25 m² to the plate (gross 315.90 m² against 235.59 before B2); every one of those joints lies within 0.5 m of walls with IsExternal TRUE over its whole length, and nothing lies above those slabs. P08 "03 derde verdieping": since B1 the floor slabs form an inner plate and a band that touch, so the outline ran around both (87 segments).
+- **Affects:** P08 (storeys 3 to 6, see REPORT.md section 2); P07 (no value changes; cut counts and warnings only). P05 and P06 unchanged. Synthetic: new variants `S6_split_slabs_balcony`, `_terrace`, `_edgestrip`; the earlier fixtures' values are unchanged.
+
+### C2. Floor plates of comparable size (closes Q74)
+
+- **Before:** the largest polygon was the outline; equal areas were ordered by areas rounded to 0.01 m², then by centroid, and no warning was given.
+- **After:** groups whose areas are equal to 0.01 m² are equal, and the one whose centroid has the smaller x, then y, is the floor plate; another group with at least 90 % of the plate's area gives `PLATE_NOT_UNIQUE` and low confidence for the outline and the values derived from it.
+- **Reason:** a measuring architect told to "use the largest" cannot know which of two equal floors that is.
+- **Evidence:** P07 "Level 2": two polygons of exactly 59.37 m²; the sort order picked the outline (Q74).
+- **Affects:** P07 "Level 1" and "Level 2" (confidence only; the same outlines are chosen). Synthetic: new variant `S6_split_slabs_twoplates`.
+
+### Vertices rounded to 0.1 micrometre (C4 follow-up, Q90)
+
+- **Before:** vertices from the geometry engine were used at full precision.
+- **After:** they are rounded to 7 decimals of a metre before any other step.
+- **Reason:** coordinates exactly half-way between two points of the 0.5 mm snap grid were rounded either way by last-bit differences between systems, which explained the P08 differences above 1 mm in the second cross-platform comparison (`docs/known-limits.md`).
+- **Evidence:** `tools/perturb_check.py` on P08: 71 to 125 differences under 1e-12 m of vertex noise before, none after.
+- **Affects:** P08 ("04 dak": two segment lengths by up to 27 mm, and the façade planes there; roof-slab vertex counts) and P06 (roof-slab vertex counts). P05, P07 and the synthetic fixtures unchanged.

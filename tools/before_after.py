@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Before-and-after table of the values a definition change moved (addendum 2, B9).
+"""Table of the values that changed between versions (addendum 2, B9; addendum 3, C5).
 
 Usage:
-    python tools/before_after.py OLD_DIR NEW_DIR --old-label "26 Nov 2026" --new-label "27 Nov 2026" [--out table.md]
+    python tools/before_after.py DIR1 DIR2 [DIR3 ...] --labels "v0.1" "v0.2" "v0.2.1" [--out table.md]
 
-OLD_DIR and NEW_DIR hold result JSON files with the same names, for example the committed results of
-26 November (git show <commit>:results/public/<file>) and the current results/public/. Only values
-that differ are listed. Storeys are matched by GlobalId.
+Each directory holds result JSON files with the same names, for example the results committed for one version
+(git show <commit>:results/public/<file>) and the current results/public/. A value is listed when it differs
+between any two of the versions. Storeys are matched by GlobalId; the models are those of the last directory.
 """
 from __future__ import annotations
 
@@ -65,40 +65,43 @@ def storey_values(st):
     }
 
 
-def table(old_dir: Path, new_dir: Path, old_label: str, new_label: str) -> str:
-    lines = [f"| Model | Where | Value | {old_label} | {new_label} |", "|---|---|---|---|---|"]
-    for newp in sorted(new_dir.glob("*.json")):
-        oldp = old_dir / newp.name
-        if not oldp.exists():
+def table(dirs: list[Path], labels: list[str]) -> str:
+    lines = ["| Model | Where | Value | " + " | ".join(labels) + " |", "|---|---|---|" + "---|" * len(labels)]
+    for lastp in sorted(dirs[-1].glob("*.json")):
+        paths = [d / lastp.name for d in dirs]
+        if not all(p.exists() for p in paths):
             continue
-        a, b = json.loads(oldp.read_text(encoding="utf-8")), json.loads(newp.read_text(encoding="utf-8"))
-        mid = newp.stem.split("_")[0]
-        va, vb = building_values(a), building_values(b)
-        for k in va:
-            if _fmt(va[k]) != _fmt(vb[k]):
-                lines.append(f"| {mid} | building | {k} | {_fmt(va[k])} | {_fmt(vb[k])} |")
-        old_st = {s["global_id"]: s for s in a["storeys"]}
-        for s in b["storeys"]:
-            o = old_st.get(s["global_id"])
-            if o is None:
+        docs = [json.loads(p.read_text(encoding="utf-8")) for p in paths]
+        mid = lastp.stem.split("_")[0]
+        bvals = [building_values(d) for d in docs]
+        for k in bvals[-1]:
+            vals = [_fmt(b[k]) for b in bvals]
+            if len(set(vals)) > 1:
+                lines.append(f"| {mid} | building | {k} | " + " | ".join(vals) + " |")
+        maps = [{s["global_id"]: s for s in d["storeys"]} for d in docs]
+        for s in docs[-1]["storeys"]:
+            sts = [m.get(s["global_id"]) for m in maps]
+            if any(x is None for x in sts):
                 continue
-            sa, sb = storey_values(o), storey_values(s)
+            svals = [storey_values(x) for x in sts]
             where = f"storey {s.get('index')} {s.get('name') or ''}".strip()
-            for k in sb:
-                if _fmt(sa[k]) != _fmt(sb[k]):
-                    lines.append(f"| {mid} | {where} | {k} | {_fmt(sa[k])} | {_fmt(sb[k])} |")
+            for k in svals[-1]:
+                vals = [_fmt(v[k]) for v in svals]
+                if len(set(vals)) > 1:
+                    lines.append(f"| {mid} | {where} | {k} | " + " | ".join(vals) + " |")
     return "\n".join(lines) + "\n"
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("old_dir", type=Path)
-    ap.add_argument("new_dir", type=Path)
-    ap.add_argument("--old-label", default="before")
-    ap.add_argument("--new-label", default="after")
+    ap.add_argument("dirs", type=Path, nargs="+")
+    ap.add_argument("--labels", nargs="+")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
-    md = table(a.old_dir, a.new_dir, a.old_label, a.new_label)
+    labels = a.labels or [d.name for d in a.dirs]
+    if len(labels) != len(a.dirs) or len(a.dirs) < 2:
+        ap.error("give two or more directories and one label per directory")
+    md = table(a.dirs, labels)
     if a.out:
         a.out.write_text(md, encoding="utf-8", newline="\n")
     print(md)
