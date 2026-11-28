@@ -22,6 +22,9 @@ Every computed value carries one of three confidence levels. The triggers are fi
 | `building.height` | Z_base taken from an untyped slab (no FLOOR or BASESLAB slab) | medium |
 | slab `outline`, `length`, `width`, `holes` | a slab of the storey has no type or NOTDEFINED | medium |
 | slab `thickness`, `area`, `gross_area` | a slab has no `Qto_SlabBaseQuantities` (IFC4) or no element quantity with `NominalWidth`, `GrossArea` and `NetArea` (IFC2X3, Q13) | medium |
+| all slab values of a storey | a slab of the storey with no type was treated as a roof slab because its top surface is inclined (`SLAB_INFERRED_ROOF`, Q75) | medium |
+| slab `thickness` | floor slabs with an inclined top surface were left out and cannot change the result (`SLAB_INCLINED`, Q76) | medium |
+| existing opening | a window or door with no host-wall relationship attached by its position (`attached_by: geometry`, Q78) | medium |
 | slab `thickness` | quantity-set thickness differs by more than 10 mm | low |
 | slab `area`, `gross_area` | quantity-set area differs by more than 1 % | low |
 | slab values | restoring the original vertices would make the outline invalid; the snapped outline is used | low |

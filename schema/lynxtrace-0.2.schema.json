@@ -701,6 +701,10 @@
                 "items": {
                   "$ref": "#/$defs/point2"
                 }
+              },
+              "inferred": {
+                "description": "true when the slab has no type and was treated as a roof slab because its top surface is inclined by more than 5 degrees over more than half of its plan area (addendum 2, B1 Should).",
+                "const": true
               }
             }
           }
@@ -950,7 +954,7 @@
       }
     },
     "existing_opening": {
-      "description": "A window or door in a wall that supports the segment (addendum 1, A3).",
+      "description": "A window or door in a wall that supports the segment (addendum 1, A3), or, with no host-wall relationship, whose centre lies within 0.3 m of the segment's line (addendum 2, B8 Should).",
       "type": "object",
       "required": [
         "global_id",
@@ -970,6 +974,13 @@
         },
         "ifc_class": {
           "type": "string"
+        },
+        "attached_by": {
+          "description": "host wall: through IfcRelFillsElement and IfcRelVoidsElement to a supporting wall; geometry: no host-wall relationship, centre within 0.3 m of the segment's line (medium confidence).",
+          "enum": [
+            "host wall",
+            "geometry"
+          ]
         },
         "center": {
           "$ref": "#/$defs/point2"

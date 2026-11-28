@@ -52,3 +52,29 @@ REPORT.md section 2 lists every value of P05 to P08 that changed between the res
 - **Reason:** found on the P08 results during N6: five windows were listed twice.
 - **Evidence:** P08 storey 5 ("03 derde verdieping"): two parallel segments 0.114 m apart on either side of a slot in the floor plate, at y = 15.5 m and 15.614 m, both supported by the same wall.
 - **Affects:** P08 storey 5 (10 listings become 5); the per-storey counts (B8, Q72) are unchanged. No synthetic fixture has such a slot.
+
+## 27 November 2026 (addendum 2, N7: the Shoulds; before `definitions-frozen`; no ground truth existed)
+
+### Roof slabs inferred from an inclined top surface (B1 Should, Q75)
+
+- **Before:** a slab with no type was always a floor slab.
+- **After:** a slab with no type or NOTDEFINED, not part of an IfcRoof, whose top surface is inclined by more than 5 degrees over more than half of its plan area is a roof slab (`"inferred": true`, `SLAB_INFERRED_ROOF`, medium confidence for the storey's slab values).
+- **Reason:** the addendum's Should; exporters do not always type roof slabs.
+- **Evidence:** synthetic fixture `S5_roof_slabs_untyped` (new): the two pitched slabs of S5 with no type give the same values as S5.
+- **Affects:** none of P05 to P08 (no warning on 27 November 2026).
+
+### No thickness from an inclined floor slab (B1 Should, Q76)
+
+- **Before:** every floor slab's vertical extent entered the thickness statistic.
+- **After:** a floor slab whose top surface is inclined by more than 1 degree over more than half of its plan area is left out (`SLAB_INCLINED`); the storey's thickness is `null` when the result would depend on it.
+- **Reason:** a vertical extent is not a thickness.
+- **Evidence:** tests that retype the S5 roof slabs as FLOOR.
+- **Affects:** none of P05 to P08 (no warning on 27 November 2026).
+
+### Windows and doors without a host wall attached by position (B8 Should, Q78)
+
+- **Before:** a window or door was attached only through its host-wall relationship.
+- **After:** one with no host-wall relationship at all is attached when its centre lies within 0.3 m of the segment's line, at medium confidence, with `attached_by: "geometry"`.
+- **Reason:** the addendum's Should; P08 has 390 windows and doors without the relationship.
+- **Evidence:** a test that removes the relationships from S1: all three openings are attached again at the same positions.
+- **Affects:** P08 (198 of 259 windows and 27 of 205 doors attached, against 5 and 0 after N6). P05 to P07 are unchanged: every window and door there has a host-wall relationship.

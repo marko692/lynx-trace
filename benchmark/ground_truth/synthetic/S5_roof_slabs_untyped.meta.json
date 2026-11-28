@@ -1,0 +1,242 @@
+{
+  "id": "S5_roof_slabs_untyped",
+  "class": "synthetic",
+  "base": "S5_roof_slabs",
+  "variant": "untyped",
+  "ifc_file": "benchmark/synthetic/S5_roof_slabs_untyped.ifc",
+  "sha256": "1b49ff3ff8075bded6f99247c214215e3bd9d8303ed43d19e43b29eab5526876",
+  "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
+  "date": "2026-11-26",
+  "tool": "LYNX TRACE fixture generator 0.1",
+  "scope": {
+    "building": true,
+    "storeys": true,
+    "columns": true,
+    "facade_segments": "all",
+    "facade_planes": "all",
+    "existing_openings": "all"
+  },
+  "scope_fixed_on": "2026-11-27",
+  "description": "Two storeys; the attic contains one FLOOR slab and two pitched slabs typed ROOF (35 degrees) with a 0.5 m overhang. Roof slabs are left out of storey slab values but set the building height and count as the slab above. Variant: the two roof slabs have no type (NOTDEFINED) and are not parts of an IfcRoof; their top surfaces are inclined by 35 degrees.",
+  "parameters": {
+    "id": "S5_roof_slabs_untyped",
+    "base_id": "S5_roof_slabs",
+    "variant": "untyped",
+    "description": "Two storeys; the attic contains one FLOOR slab and two pitched slabs typed ROOF (35 degrees) with a 0.5 m overhang. Roof slabs are left out of storey slab values but set the building height and count as the slab above. Variant: the two roof slabs have no type (NOTDEFINED) and are not parts of an IfcRoof; their top surfaces are inclined by 35 degrees.",
+    "storeys": [
+      {
+        "name": "Ground floor",
+        "elevation": 0.0,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                8
+              ],
+              [
+                0,
+                8
+              ]
+            ],
+            "thickness": 0.25,
+            "ptype": "BASESLAB",
+            "holes": [],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": ""
+          }
+        ],
+        "walls": [
+          {
+            "footprint": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                9.75,
+                0.0
+              ],
+              [
+                9.75,
+                0.25
+              ],
+              [
+                0.0,
+                0.25
+              ]
+            ],
+            "base": 0.0,
+            "height": 2.8,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                10.0,
+                0.0
+              ],
+              [
+                10.0,
+                7.75
+              ],
+              [
+                9.75,
+                7.75
+              ],
+              [
+                9.75,
+                0.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 2.8,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                10.0,
+                8.0
+              ],
+              [
+                0.25,
+                8.0
+              ],
+              [
+                0.25,
+                7.75
+              ],
+              [
+                10.0,
+                7.75
+              ]
+            ],
+            "base": 0.0,
+            "height": 2.8,
+            "external": true,
+            "openings": []
+          },
+          {
+            "footprint": [
+              [
+                0.0,
+                8.0
+              ],
+              [
+                0.0,
+                0.25
+              ],
+              [
+                0.25,
+                0.25
+              ],
+              [
+                0.25,
+                8.0
+              ]
+            ],
+            "base": 0.0,
+            "height": 2.8,
+            "external": true,
+            "openings": []
+          }
+        ],
+        "curtain_walls": [],
+        "columns": [],
+        "roof": null,
+        "terraces": [],
+        "pitched": [],
+        "expected": null
+      },
+      {
+        "name": "Attic",
+        "elevation": 3.0,
+        "slabs": [
+          {
+            "outline": [
+              [
+                0.1,
+                0.1
+              ],
+              [
+                9.9,
+                0.1
+              ],
+              [
+                9.9,
+                7.9
+              ],
+              [
+                0.1,
+                7.9
+              ]
+            ],
+            "thickness": 0.2,
+            "ptype": "FLOOR",
+            "holes": [],
+            "qto": false,
+            "z_offset": 0.0,
+            "note": ""
+          }
+        ],
+        "walls": [],
+        "curtain_walls": [],
+        "columns": [],
+        "roof": null,
+        "terraces": [],
+        "pitched": [
+          {
+            "x0": -0.5,
+            "x1": 10.5,
+            "ya": -0.5,
+            "yb": 4.0,
+            "za": 3.049896230895145,
+            "zb": 6.200830152838838,
+            "tv": 0.305193647190364,
+            "ptype": "NOTDEFINED",
+            "roof_part": false
+          },
+          {
+            "x0": -0.5,
+            "x1": 10.5,
+            "ya": 4.0,
+            "yb": 8.5,
+            "za": 6.200830152838838,
+            "zb": 3.049896230895145,
+            "tv": 0.305193647190364,
+            "ptype": "NOTDEFINED",
+            "roof_part": false
+          }
+        ],
+        "expected": null
+      }
+    ],
+    "schema": "IFC4",
+    "unit": "m",
+    "true_north": 0.0,
+    "site_rotation": 0.0,
+    "site_offset": [
+      0.0,
+      0.0
+    ],
+    "latlon": [
+      46.0569,
+      14.5058
+    ],
+    "site_elevation": 295.0,
+    "map_conversion": null,
+    "write_elevation": true
+  }
+}

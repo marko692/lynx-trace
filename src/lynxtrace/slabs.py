@@ -72,12 +72,15 @@ def roof_slabs(ctx, st) -> list[dict]:
     """Roof slabs contained in the storey, listed so that nothing disappears silently (addendum 2, B1)."""
     out = []
     for e in ctx.elements["slab"]:
-        if ctx.where.get(e.GlobalId) is not st or slab_class(e) != "roof":
+        if ctx.where.get(e.GlobalId) is not st or slab_class(e, ctx.inferred_roofs) != "roof":
             continue
         m = ctx.meshes.get(e.GlobalId)
         polys = G.plan_shape([m])[0] if m is not None and not m.empty else []
         ring = G.ccw(G.merge_collinear(list(polys[0].exterior.coords))) if polys else None
-        out.append({"global_id": e.GlobalId, "outline": [list(p) for p in ring] if ring else None})
+        item = {"global_id": e.GlobalId, "outline": [list(p) for p in ring] if ring else None}
+        if e.GlobalId in ctx.inferred_roofs:
+            item["inferred"] = True  # untyped, inclined top surface (addendum 2, B1 Should)
+        out.append(item)
     out.sort(key=lambda r: (round(min(p[1] for p in r["outline"]), 3) if r["outline"] else 0.0,
                             round(min(p[0] for p in r["outline"]), 3) if r["outline"] else 0.0, r["global_id"]))
     return out
@@ -86,7 +89,7 @@ def roof_slabs(ctx, st) -> list[dict]:
 def storey_slab(ctx, st):
     log = ctx.log
     mine = [e for e in ctx.elements["slab"] if ctx.where.get(e.GlobalId) is st]
-    classes = {e.GlobalId: slab_class(e) for e in mine}
+    classes = {e.GlobalId: slab_class(e, ctx.inferred_roofs) for e in mine}
     used = [e for e in mine if classes[e.GlobalId] == "floor"]
     nulls = lambda reason, ev: {k: null(reason, ev) for k in
                                 ("outline", "area", "gross_area", "length", "width", "thickness", "holes")}
@@ -108,6 +111,9 @@ def storey_slab(ctx, st):
     guids = [e.GlobalId for e in with_geom]
     untyped = [e for e in with_geom if slab_type(e) in UNTYPED]
     base_conf = C.for_triggers(["class_inferred"]) if untyped else C.HIGH
+    inferred_here = [e.GlobalId for e in mine if e.GlobalId in ctx.inferred_roofs]
+    if inferred_here:  # a roof slab inferred from geometry decides what the floor plate leaves out
+        base_conf = C.worst(base_conf, C.TRIGGERS["class_inferred"])
     if untyped:
         log.warn("SLAB_UNTYPED", f"{len(untyped)} slab(s) in storey {st.name!r} have no predefined type or "
                  "NOTDEFINED; they are included.", [e.GlobalId for e in untyped])
@@ -170,20 +176,43 @@ def storey_slab(ctx, st):
         m = ctx.meshes[g]
         own_gross = sum(Polygon(p.exterior).area for p in own[g])
         own_net = sum(p.area for p in own[g])
-        per.append({"guid": g, "t": m.zmax - m.zmin, "gross": own_gross, "net": own_net})
-    groups: list[list[dict]] = []
-    for p in sorted(per, key=lambda d: (d["t"], d["guid"])):
-        if groups and abs(p["t"] - groups[-1][0]["t"]) <= T.THICKNESS_GROUP:
-            groups[-1].append(p)
-        else:
-            groups.append([p])
-    best = max(groups, key=lambda gr: (sum(d["gross"] for d in gr), -gr[0]["t"]))
-    w = sum(d["gross"] for d in best)
-    thickness = sum(d["t"] * d["gross"] for d in best) / w if w > 0 else best[0]["t"]
-    t_all = [d["t"] for d in per]
-    if max(t_all) - min(t_all) > T.THICKNESS_SPREAD_WARN:
+        share = G.top_inclined_share(m, sum(p.area for p in own[g]), T.FLOOR_INCLINED_DEG)
+        per.append({"guid": g, "t": m.zmax - m.zmin, "gross": own_gross, "net": own_net,
+                    "inclined": share > T.INCLINED_SHARE, "share": share})
+    # a floor slab whose top surface is inclined has no thickness: a vertical extent is not one (B1 Should, Q76)
+    inclined = [d for d in per if d["inclined"]]
+    flat = [d for d in per if not d["inclined"]]
+    if inclined:
+        log.warn("SLAB_INCLINED", f"Storey {st.name!r}: {len(inclined)} floor slab(s) have a top surface inclined by "
+                 f"more than {T.FLOOR_INCLINED_DEG:g} degree over more than half of their plan area; their vertical "
+                 "extent is not a thickness and is left out of the storey's thickness.", [d["guid"] for d in inclined])
+    thickness, t_reason, best, second = None, None, None, 0.0
+    if flat:
+        groups: list[list[dict]] = []
+        for p in sorted(flat, key=lambda d: (d["t"], d["guid"])):
+            if groups and abs(p["t"] - groups[-1][0]["t"]) <= T.THICKNESS_GROUP:
+                groups[-1].append(p)
+            else:
+                groups.append([p])
+        ranked = sorted(groups, key=lambda gr: (-sum(d["gross"] for d in gr), gr[0]["t"]))
+        best = ranked[0]
+        second = sum(d["gross"] for d in ranked[1]) if len(ranked) > 1 else 0.0
+        w = sum(d["gross"] for d in best)
+        thickness = sum(d["t"] * d["gross"] for d in best) / w if w > 0 else best[0]["t"]
+        u = sum(d["gross"] for d in inclined)
+        if inclined and not w > second + u:
+            thickness, t_reason = None, (
+                f"{len(inclined)} floor slab(s) with a top surface inclined by more than {T.FLOOR_INCLINED_DEG:g} "
+                f"degree ({u:.2f} m2) have no thickness, and their area could decide which thickness covers most of "
+                "the storey's slab area")
+    else:
+        t_reason = (f"every floor slab of the storey has a top surface inclined by more than {T.FLOOR_INCLINED_DEG:g} "
+                    "degree over more than half of its plan area; a vertical extent is not a thickness")
+    t_all = [d["t"] for d in flat]
+    if t_all and max(t_all) - min(t_all) > T.THICKNESS_SPREAD_WARN:
         log.warn("SLAB_THICKNESS_VARIES", f"Storey {st.name!r}: slab thicknesses differ by more than "
-                 f"{T.THICKNESS_SPREAD_WARN * 1000:.0f} mm: " + ", ".join(f"{d['t']:.3f} m" for d in per), all_guids)
+                 f"{T.THICKNESS_SPREAD_WARN * 1000:.0f} mm: " + ", ".join(f"{d['t']:.3f} m" for d in flat),
+                 [d["guid"] for d in flat])
 
     t_conf, a_conf = base_conf, base_conf
     missing_qto, disagree_t, disagree_a = [], [], []
@@ -192,11 +221,11 @@ def storey_slab(ctx, st):
         if q is None:
             missing_qto.append(d["guid"])
             continue
-        if q["thickness"] is not None:
+        if q["thickness"] is not None and not d["inclined"]:
             qt = float(q["thickness"]) * ctx.scale
             if abs(qt - d["t"]) > T.QTO_LENGTH_TOL:
                 disagree_t.append((d["guid"], qt, d["t"]))
-        else:
+        elif q["thickness"] is None:
             missing_qto.append(d["guid"])
         for key in ("gross", "net"):
             if q[key] is not None:
@@ -235,8 +264,12 @@ def storey_slab(ctx, st):
                    if rect else null("the outline has no area", guids)),
         "width": (value(rect.short, "m", "short side of the minimum rotated rectangle of the outline", guids, base_conf)
                   if rect else null("the outline has no area", guids)),
-        "thickness": value(thickness, "m", "vertical extent of each slab mesh; area-weighted most common value "
-                           f"(groups within {T.THICKNESS_GROUP} m){xcheck}", all_guids, t_conf),
+        "thickness": (value(thickness, "m", "vertical extent of each slab mesh; area-weighted most common value "
+                            f"(groups within {T.THICKNESS_GROUP} m){xcheck}" + (
+                                f"; {len(inclined)} floor slab(s) with an inclined top surface left out, they cannot "
+                                "change the result" if inclined else ""), all_guids,
+                            C.worst(t_conf, C.TRIGGERS["class_inferred"]) if inclined else t_conf)
+                      if thickness is not None else null(t_reason, all_guids)),
         "holes": value({"count": len(holes), "area": float(sum(holes, 0.0))}, "m2", "interior rings of the largest union "
                        f"polygon, without rings below {T.HOLE_MIN_AREA} m2 or narrower than {T.HOLE_MIN_WIDTH} m: count "
                        "and total area", guids, base_conf),

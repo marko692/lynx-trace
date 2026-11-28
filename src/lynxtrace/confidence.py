@@ -24,6 +24,7 @@ TRIGGERS = {
     "geometry_repaired": LOW,
     "ambiguous": LOW,  # a value is not uniquely defined by the geometry (Q21), or slabs joined across a wall of unknown kind
     "slabs_joined_across_wall": MEDIUM,  # floor plate joined across a wall gap (addendum 2, B2)
+    "attached_by_geometry": MEDIUM,  # window or door without a host-wall relationship, attached by position (B8)
 }
 
 

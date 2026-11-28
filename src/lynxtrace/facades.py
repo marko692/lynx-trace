@@ -285,17 +285,21 @@ def _host_wall(el):
 
 
 def existing_openings(ctx, st, p, q, L, used_walls, slab_top, f2f) -> list:
-    """Windows and doors in the walls that support this segment (addendum A3, Should; Q48)."""
+    """Windows and doors in the walls that support this segment (addendum A3, Should; Q48). A window or door with no
+    host-wall relationship at all is attached when its centre lies within OPENING_ATTACH_DIST of the segment's line,
+    with medium confidence (addendum 2, B8 Should; Q78)."""
     hosts = {w.guid: w for w in used_walls}
-    if not hosts:
-        return []
+    hostmap = getattr(ctx, "_hostmap", None)  # host wall of every window and door, looked up once per file
+    if hostmap is None:
+        hostmap = {el.GlobalId: _host_wall(el) for el in ctx.elements["window"] + ctx.elements["door"]}
+        ctx._hostmap = hostmap
     ux, uy = (q[0] - p[0]) / L, (q[1] - p[1]) / L
     nx, ny = uy, -ux
     base = slab_top if slab_top is not None else st.elevation
     out = []
     for el in ctx.elements["window"] + ctx.elements["door"]:
-        host = _host_wall(el)
-        if host is None or host.GlobalId not in hosts:
+        host = hostmap[el.GlobalId]
+        if host is not None and host.GlobalId not in hosts:
             continue
         m = ctx.meshes.get(el.GlobalId)
         if m is None or m.empty:
@@ -310,14 +314,18 @@ def existing_openings(ctx, st, p, q, L, used_walls, slab_top, f2f) -> list:
         if base is not None and f2f is not None and not (base - 0.01 <= m.zmin < base + f2f - 0.01):
             continue
         dc = (float(dn.min()) + float(dn.max())) / 2
-        w = hosts[host.GlobalId]
+        if host is None and abs(dc) > T.OPENING_ATTACH_DIST:
+            continue
+        w = hosts[host.GlobalId] if host is not None else None
         out.append({
             "global_id": el.GlobalId, "ifc_class": el.is_a(),
             "center": [p[0] + ux * sc + nx * dc, p[1] + uy * sc + ny * dc],
             "position": sc, "start": smin, "end": smax, "width": smax - smin,
             "sill_height": (m.zmin - base) if base is not None else None, "height": m.zmax - m.zmin,
-            "evidence": [el.GlobalId, host.GlobalId],
-            "confidence": C.HIGH if w.external is True else C.for_triggers(["class_inferred"]),
+            "evidence": [el.GlobalId, host.GlobalId] if host is not None else [el.GlobalId],
+            "confidence": (C.for_triggers(["attached_by_geometry"]) if w is None else
+                           C.HIGH if w.external is True else C.for_triggers(["class_inferred"])),
+            "attached_by": "host wall" if host is not None else "geometry",
         })
     out.sort(key=lambda o: (round(o["position"], 3), o["global_id"]))
     return out

@@ -127,18 +127,40 @@ def is_roof_part(slab) -> bool:
     return False
 
 
-def slab_class(slab) -> str:
-    """'landing', 'roof' or 'floor' (addendum 2, B1). A roof slab is typed ROOF or is a part of an IfcRoof;
-    a floor slab is any other IfcSlab except LANDING."""
+def slab_class(slab, inferred=frozenset()) -> str:
+    """'landing', 'roof' or 'floor' (addendum 2, B1). A roof slab is typed ROOF, is a part of an IfcRoof, or is an
+    untyped slab inferred to be a roof from its inclined top surface (GlobalId in `inferred`, B1 Should); a floor
+    slab is any other IfcSlab except LANDING."""
     t = slab_type(slab)
     if t == "LANDING":
         return "landing"
-    if t == "ROOF" or is_roof_part(slab):
+    if t == "ROOF" or is_roof_part(slab) or slab.GlobalId in inferred:
         return "roof"
     return "floor"
 
 
-def building_height(slabs, roofs, meshes: dict, log: Log):
+def inferred_roofs(slabs, meshes: dict, log: Log) -> dict:
+    """Untyped slabs (no type or NOTDEFINED) whose top surface is inclined by more than ROOF_INFER_DEG over more
+    than INCLINED_SHARE of their plan area: {GlobalId: share}. They are treated as roof slabs with medium confidence
+    and a SLAB_INFERRED_ROOF warning (addendum 2, B1 Should; Q75)."""
+    from . import geometry as G
+    out = {}
+    for s in sorted(slabs, key=lambda e: e.GlobalId):
+        if slab_type(s) not in UNTYPED or is_roof_part(s):
+            continue
+        m = meshes.get(s.GlobalId)
+        if m is None or m.empty:
+            continue
+        share = G.top_inclined_share(m, G.plan_area(m), T.ROOF_INFER_DEG)
+        if share > T.INCLINED_SHARE:
+            out[s.GlobalId] = share
+            log.warn("SLAB_INFERRED_ROOF", f"Slab {s.Name!r} has no predefined type and its top surface is inclined by "
+                     f"more than {T.ROOF_INFER_DEG:g} degrees over {share:.0%} of its plan area; it is treated as a "
+                     "roof slab.", [s.GlobalId])
+    return out
+
+
+def building_height(slabs, roofs, meshes: dict, log: Log, inferred=frozenset()):
     """Return (height value object, z_top, z_top element GlobalId) per spec 7.2 and Q8 to Q10."""
     top_cands = [(meshes[e.GlobalId].zmax, e) for e in list(slabs) + list(roofs)
                  if e.GlobalId in meshes and not meshes[e.GlobalId].empty]
@@ -153,7 +175,7 @@ def building_height(slabs, roofs, meshes: dict, log: Log):
         t = slab_type(s)
         if t in FLOOR_TYPES:
             typed.append((m.zmax, s))
-        elif t in UNTYPED and slab_class(s) == "floor":
+        elif t in UNTYPED and slab_class(s, inferred) == "floor":
             untyped.append((m.zmax, s))
     if typed:
         z_base, base_el = min(typed, key=lambda t: (t[0], t[1].GlobalId))

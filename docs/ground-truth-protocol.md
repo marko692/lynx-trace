@@ -37,6 +37,10 @@ column.section.0,1,6.000,0.300,,,0.400,m,
 site.latitude,,,,,,46.0569000,deg,
 ```
 
+### A second measurer (optional)
+
+If a second architect measures the same building, they work from a fresh copy of the same template and hand in `<ID>.second.csv` and `<ID>.second.meta.json` (at least `measured_by` and `date`). They must not see the first architect's file, any extractor output, or each other's work until both have handed in. The scope is the one in `<ID>.meta.json`. RESULTS.md then shows how far the two architects differ, beside how far the extractor differs from the first architect. A difference between two architects is not a failure; it shows how precisely a value can be measured at all.
+
 ## Coordinates
 
 Measure all positions in the coordinate system **stored in the IFC file** (the project coordinate system), in metres, Z up. Do not use a survey, shared or site coordinate system that your tool may show instead. If your tool can only show another system, write down how the two relate in the `notes` of the metadata file.
@@ -54,7 +58,7 @@ All lengths in metres, areas in square metres, angles in degrees.
 | Parameter | What to measure |
 |---|---|
 | `building.height` | From the top of the lowest floor slab (ground floor or base slab) to the highest point of any slab or roof. |
-| `building.storey_count` | Storeys that contain at least one floor slab (stair landings and roof slabs do not count; a roof slab is a slab typed ROOF or a part of a roof). |
+| `building.storey_count` | Storeys that contain at least one floor slab (stair landings and roof slabs do not count; a roof slab is a slab typed ROOF, a part of a roof, or a slab with no type whose top surface slopes by more than 5 degrees over most of its area). |
 | `building.footprint.length`, `.width` | Lay all floor-slab outlines on top of each other. Draw the smallest rectangle, at any angle, that encloses them. Its long and short sides. |
 | `building.footprint.rotation` | The direction of that rectangle's long side, as a compass bearing from true north, 0 to 180 degrees. |
 | `project.true_north.angle` | The angle from the project's Y axis to true north, anticlockwise positive. Write `0` if the model has no true north, and say so in the note. |
@@ -66,7 +70,7 @@ All lengths in metres, areas in square metres, angles in degrees.
 | `slab.area` | The same, minus the openings that lie inside the outline (stair and shaft openings). Ignore slivers between slabs that are smaller than 0.01 m² or narrower than 5 mm: they are not openings. |
 | `slab.holes.count`, `.area` | Number of such openings and their total area. |
 | `slab.length`, `.width` | The smallest rectangle, at any angle, around the outline of the storey's floor plate: long side and short side. |
-| `slab.thickness` | The thickness of the floor slabs that covers most of the floor plate's area. |
+| `slab.thickness` | The thickness of the floor slabs that covers most of the floor plate's area. Leave out floor slabs whose top surface slopes by more than 1 degree over most of their area (ramps). If no flat floor slab is left, or the sloped ones could change the answer, write `null`. |
 | `facade.segment` | One row per straight edge of the outline of the storey's floor plate. `x1,y1` start, `x2,y2` end, walking anticlockwise seen from above; `value` = its length. Ignore edges shorter than 2 cm. |
 | `facade.azimuth` | For the same edge: the compass bearing (0 to 360, clockwise from true north) of the direction pointing **out of** the building, square to the edge. |
 | `facade.height` | For the same edge: the storey's floor-to-floor height. |

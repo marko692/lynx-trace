@@ -585,6 +585,13 @@ def variant(base, name):
                 ps.ptype = "NOTDEFINED"
                 ps.roof_part = True
         b.description += " Variant: the two roof slabs are untyped parts of an IfcRoof."
+    elif name == "untyped" and base.id == "S5_roof_slabs":
+        for st in b.storeys:
+            for ps in st.pitched:
+                ps.ptype = "NOTDEFINED"
+                ps.roof_part = False
+        b.description += (" Variant: the two roof slabs have no type (NOTDEFINED) and are not parts of an IfcRoof; "
+                          "their top surfaces are inclined by 35 degrees.")
     elif name == "untyped":
         for st in b.storeys:
             for s in st.slabs:
@@ -606,7 +613,7 @@ def all_buildings():
     out += [s3, s4]
     out += [variant(s4, v) for v in VARIANTS + ["setback"]]
     s5 = make_s5()
-    out += [s5, variant(s5, "roofparts")]
+    out += [s5, variant(s5, "roofparts"), variant(s5, "untyped")]
     out += [make_s6("base"), make_s6("noext"), make_s6("nowall")]
     return out
 

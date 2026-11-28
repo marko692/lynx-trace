@@ -804,7 +804,8 @@
                 "25nJxEpYf8LRDJNkMUVO0m",
                 "16DNNqzfP2thtfaOflvsKA"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             },
             {
               "global_id": "1M$gxUrX1Fiwe3P64ww7U5",
@@ -823,7 +824,8 @@
                 "1M$gxUrX1Fiwe3P64ww7U5",
                 "16DNNqzfP2thtfaOflvsKA"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             },
             {
               "global_id": "3BFcylCsX74PQAoRAe5fNv",
@@ -842,7 +844,8 @@
                 "3BFcylCsX74PQAoRAe5fNv",
                 "16DNNqzfP2thtfaOflvsKA"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             }
           ],
           "warnings": [
@@ -916,7 +919,8 @@
                 "2EQh_jhP1B_A_AMuSJc5E0",
                 "25fsbPyk15VvuXI$yNKenK"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             },
             {
               "global_id": "13aSY79zb8fP4HApEJ0z_e",
@@ -935,7 +939,8 @@
                 "13aSY79zb8fP4HApEJ0z_e",
                 "25fsbPyk15VvuXI$yNKenK"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             }
           ],
           "warnings": [
@@ -1009,7 +1014,8 @@
                 "1DiYqhfzH9xxuJdVHwXCNa",
                 "1bzfVsJqn8De5PukCrqylz"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             },
             {
               "global_id": "2Q9w7oRXP249jBobEMVqlZ",
@@ -1028,7 +1034,8 @@
                 "2Q9w7oRXP249jBobEMVqlZ",
                 "1bzfVsJqn8De5PukCrqylz"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             },
             {
               "global_id": "1TAI4ouKX4Xx4lBDZIu5qM",
@@ -1047,7 +1054,8 @@
                 "1TAI4ouKX4Xx4lBDZIu5qM",
                 "1bzfVsJqn8De5PukCrqylz"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             }
           ],
           "warnings": [
@@ -1121,7 +1129,8 @@
                 "1srAI$R4T8ihLXSNHmUSET",
                 "3rPX_Juz59peXXY6wDJl18"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             },
             {
               "global_id": "2jTRqchjf7oB0yhQ6462T0",
@@ -1140,7 +1149,8 @@
                 "2jTRqchjf7oB0yhQ6462T0",
                 "3rPX_Juz59peXXY6wDJl18"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             },
             {
               "global_id": "0B1RwEzzP3CfME5NR$Vqh5",
@@ -1159,7 +1169,8 @@
                 "0B1RwEzzP3CfME5NR$Vqh5",
                 "3rPX_Juz59peXXY6wDJl18"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             }
           ],
           "warnings": [
@@ -1505,7 +1516,8 @@
                 "2ACmFFQhT1Ouf0x4YRUh9m",
                 "3VCarUKgH1buLo22Ozxe6J"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             }
           ],
           "warnings": [
@@ -1633,7 +1645,8 @@
                 "1zOBw0Gej5Wf0QAJfHnOc0",
                 "0knNIAVBPBFvBy_m5QVHsU"
               ],
-              "confidence": "medium"
+              "confidence": "medium",
+              "attached_by": "host wall"
             }
           ],
           "warnings": [

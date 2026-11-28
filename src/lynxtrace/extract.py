@@ -29,6 +29,7 @@ class Ctx:
     where: dict = field(default_factory=dict)  # GlobalId -> StoreyInfo
     elements: dict = field(default_factory=dict)  # class group -> [entity]
     z_top: float | None = None
+    inferred_roofs: dict = field(default_factory=dict)  # GlobalId -> inclined share (addendum 2, B1 Should)
 
 
 def _parts(entities):
@@ -92,9 +93,11 @@ def extract(path, deterministic: bool = False) -> tuple[dict, object]:
 
     t2 = time.perf_counter()
     ctx.storeys = storeys.build(f, ctx.scale, log)
+    ctx.inferred_roofs = storeys.inferred_roofs(ctx.elements["slab"], ctx.meshes, log)
     ctx.where = storeys.assign(wanted, ctx.storeys, ctx.meshes, log)
     height_vo, ctx.z_top, z_top_guid = storeys.building_height(
-        ctx.elements["slab"], ctx.elements["roof"] + ctx.elements["roof_part"], ctx.meshes, log)
+        ctx.elements["slab"], ctx.elements["roof"] + ctx.elements["roof_part"], ctx.meshes, log,
+        ctx.inferred_roofs)
     storeys.floor_to_floor(ctx.storeys, ctx.z_top, z_top_guid, log)
     t["storeys"] = time.perf_counter() - t2
 

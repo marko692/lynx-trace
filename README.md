@@ -26,11 +26,11 @@ The table below is copied automatically from `results/RESULTS.md` by `lynxtrace 
 | KPI | Class S: synthetic | Class A: authored | Class P: public, development models | Class P: public, held-out models |
 |---|---|---|---|---|
 | Dimensional deviation | 0.000 / 0.024 / 0.665 mm; angles 0.0000 / 0.0000 / 0.0000 deg (median / 95th percentile / maximum) | not yet measured | not yet measured | not yet measured |
-| Completeness | 100.0 % (mean over 30 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) | not yet measured |
-| Traceability | 100.0 % (lowest of 30 models) | not yet measured | 100.0 % (lowest of 4 models) | not yet measured |
-| Processing time | 1.01 s median, 1.37 s slowest (30 models) | not yet measured | 3.47 s median, 14.28 s slowest (4 models) | not yet measured |
+| Completeness | 100.0 % (mean over 31 models, against ground truth) | not yet measured | self-declared: 90.5 % (mean over 4 models) | not yet measured |
+| Traceability | 100.0 % (lowest of 31 models) | not yet measured | 100.0 % (lowest of 4 models) | not yet measured |
+| Processing time | 0.83 s median, 2.20 s slowest (31 models) | not yet measured | 3.15 s median, 13.82 s slowest (4 models) | not yet measured |
 | Usability without programming | not automatable: see `docs/usability-test.md` | not yet measured (usability test not run) | not applicable | not applicable |
-| Tolerance of modelling conventions | 24 of 24 variants pass against their ground truth | not yet measured | not applicable | not applicable |
+| Tolerance of modelling conventions | 25 of 25 variants pass against their ground truth | not yet measured | not applicable | not applicable |
 
 P05 to P08 are development models: definitions B1 to B3 were revised on 27 November 2026 after inspecting extractor output on these models, before any ground truth existed.
 
@@ -96,7 +96,7 @@ Confidence levels and their triggers are in `docs/confidence.md`; every definiti
 | `schema/` | JSON Schema of the output |
 | `grasshopper/` | `core.py` (pure Python) and `lynxtrace_reader.py` (Rhino 8 Grasshopper script, untested in Rhino) |
 | `tools/` | fixture generator, public-model fetcher, ground-truth templates, `.3dm` export, comparison of result sets and the before-and-after table |
-| `benchmark/synthetic/` | 30 synthetic IFC models (S1 to S6 and variants) |
+| `benchmark/synthetic/` | 31 synthetic IFC models (S1 to S6 and variants) |
 | `benchmark/authored/` | empty: architects add A01 to A04 here |
 | `benchmark/public/` | `SOURCES.md`; the downloaded files are not committed |
 | `benchmark/public_heldout/` | the candidates and the human's choice of held-out models P09 and P10, their sources; the files are not committed and not opened before the definitions are frozen |

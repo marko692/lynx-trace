@@ -98,7 +98,7 @@ def _plan_svg(doc, st, frame: _Frame) -> str:
             continue
         pts = " ".join(f"{frame.p(x, y)[0]:.1f},{frame.p(x, y)[1]:.1f}" for x, y in rs["outline"])
         out.append(f'<polygon points="{pts}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4">'
-                   f'<title>roof slab {_e(rs["global_id"])} (not part of the floor plate)</title></polygon>')
+                   f'<title>roof slab {_e(rs["global_id"])}{" (no type: inferred from its inclined top surface)" if rs.get("inferred") else ""} (not part of the floor plate)</title></polygon>')
     ring = (st["slab"].get("outline") or {}).get("value")
     if ring:
         pts = " ".join(f"{frame.p(x, y)[0]:.1f},{frame.p(x, y)[1]:.1f}" for x, y in ring)

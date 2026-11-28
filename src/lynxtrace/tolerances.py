@@ -41,6 +41,15 @@ WALL_BRIDGE_MIN_COVER = 0.80  # share of a wall-gap bridge that wall footprints 
 EXTERNAL_SHARE_MAX = 0.5  # no bridge where external walls make up more than this share of the covered area
 # An element above a clear-height sample counts as inclined beyond this, degrees (addendum 2, B1).
 INCLINED_ABOVE_DEG = 1.0
+# Inclined slabs (addendum 2, B1 Shoulds): an untyped slab is a roof slab when its top surface is inclined by more
+# than ROOF_INFER_DEG over more than INCLINED_SHARE of its plan area; a floor slab has no thickness when its top
+# surface is inclined by more than FLOOR_INCLINED_DEG over more than INCLINED_SHARE of its plan area (Q75).
+ROOF_INFER_DEG = 5.0
+# A window or door without a host-wall relationship is attached to a segment when its centre lies within this
+# distance of the segment's line (addendum 2, B8 Should).
+OPENING_ATTACH_DIST = 0.3
+FLOOR_INCLINED_DEG = 1.0
+INCLINED_SHARE = 0.5
 # Footprint long axis is ambiguous when the sides differ by less than this (Q21).
 AXIS_AMBIGUITY = 0.001
 

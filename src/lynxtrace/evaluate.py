@@ -570,6 +570,7 @@ class ModelEval:
     deviations_deg: list = field(default_factory=list)
     note: str = ""
     scope: object = None
+    second: object = None  # HumanComparison with <ID>.second.csv (addendum 2, B5 Should)
 
 
 def non_null_values(doc: dict):
@@ -664,6 +665,86 @@ def evaluate_model(model_id: str, cls: str, doc: dict, rows: list[dict] | None, 
     if ifc_file is not None:
         me.traceability, _, _ = traceability(doc, ifc_file)
     return me
+
+
+@dataclass
+class HumanComparison:
+    """Two architects' measurements of one model compared row by row (addendum 2, B5 Should; Q77)."""
+    checks: list
+    only_first: int
+    only_second: int
+    measured_by: tuple = ("", "")
+
+    def deviations(self, unit):
+        return [c.deviation for c in self.checks if c.deviation is not None and c.dev_unit == unit
+                and KIND.get(c.parameter) != "latlon"]
+
+
+def _row_xy(r):
+    x1, y1, x2, y2 = (_f(r.get(k)) for k in ("x1", "y1", "x2", "y2"))
+    if x1 is None or y1 is None:
+        return None
+    if x2 is not None and y2 is not None:
+        return (x1 + x2) / 2.0, (y1 + y2) / 2.0
+    return x1, y1
+
+
+HUMAN_KIND = {"segment": "length", "plane": "length"}  # their value is a length; position decides the match
+
+
+def compare_humans(first: list[dict], second: list[dict]) -> HumanComparison:
+    """Compare the rows of two measurers. Rows match on parameter and storey; rows with coordinates also on position
+    (midpoint, or point), nearest first within MATCH_DIST. Values are compared with the same kinds and tolerances as
+    extractor against human; positions of columns and inclined-column points by the distance between them, in mm.
+    The first measurer's value is `expected`, the second's `actual`."""
+    def groups(rows):
+        out = {}
+        for r in rows:
+            out.setdefault((r["parameter"], (r.get("storey") or "").strip()), []).append(r)
+        return out
+    ga, gb = groups(first), groups(second)
+    checks, only_a, only_b = [], 0, 0
+    for key in sorted(set(ga) | set(gb)):
+        a, b = ga.get(key, []), gb.get(key, [])
+        par, storey = key
+        if a and _row_xy(a[0]) is not None:
+            a_xy = [r for r in a if _row_xy(r) is not None]
+            b_xy = [r for r in b if _row_xy(r) is not None]
+            pairs = _match(a_xy, b_xy, _row_xy, _row_xy)
+            matched = [(a_xy[i], b_xy[j]) for i, j in sorted(pairs.items())]
+            only_a += len(a) - len(matched)
+            only_b += len(b) - len(matched)
+        else:
+            n = min(len(a), len(b))
+            matched = list(zip(a[:n], b[:n]))
+            only_a += len(a) - n
+            only_b += len(b) - n
+        kind = HUMAN_KIND.get(KIND.get(par, "length"), KIND.get(par, "length"))
+        for ra, rb in matched:
+            where = ", ".join(ra.get(k) for k in ("x1", "y1", "x2", "y2") if (ra.get(k) or "").strip())
+            if kind in ("position", "point"):
+                pa, pb = _row_xy(ra), _row_xy(rb)
+                d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
+                checks.append(Check(par, storey, where, pa, pb, d * 1000.0, "mm", d <= TOL_LENGTH + EPS))
+                continue
+            if kind == "text":
+                va, vb = (ra.get("value") or "").strip(), (rb.get("value") or "").strip()
+                checks.append(Check(par, storey, where, va, vb, None, "", va == vb,
+                                    "" if va == vb else "the two measurers disagree"))
+                continue
+            na, nb = ((r.get("value") or "").strip().lower() == "null" for r in (ra, rb))
+            if na or nb:  # a value the measurer says does not exist
+                checks.append(Check(par, storey, where, ra.get("value"), rb.get("value"), None, "", na and nb,
+                                    "" if na and nb else "one measurer gives a value, the other null"))
+                continue
+            va, vb = _f(ra.get("value")), _f(rb.get("value"))
+            if va is None or vb is None:
+                checks.append(Check(par, storey, where, ra.get("value"), rb.get("value"), None, "", False,
+                                    "a value is missing or not a number"))
+                continue
+            dev, unit, ok = _compare_number(kind, va, vb)
+            checks.append(Check(par, storey, where, va, vb, dev, unit, ok))
+    return HumanComparison(checks, only_a, only_b)
 
 
 def load_result(path: Path) -> dict:

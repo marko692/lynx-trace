@@ -590,7 +590,8 @@
                 "01rdwjlZbLOxdV40T8b9C$",
                 "1RTfbmCfrRJPoyNXV9nVJ3"
               ],
-              "confidence": "high"
+              "confidence": "high",
+              "attached_by": "host wall"
             },
             {
               "global_id": "08mYV_1mLKOxT_wla_iGEr",
@@ -609,7 +610,8 @@
                 "08mYV_1mLKOxT_wla_iGEr",
                 "1RTfbmCfrRJPoyNXV9nVJ3"
               ],
-              "confidence": "high"
+              "confidence": "high",
+              "attached_by": "host wall"
             }
           ]
         },
@@ -680,7 +682,8 @@
                 "1FQXcQfKHQfQ41q1awikRo",
                 "1fdL9NEfrPhvTIvDAA$9Lc"
               ],
-              "confidence": "high"
+              "confidence": "high",
+              "attached_by": "host wall"
             }
           ]
         },

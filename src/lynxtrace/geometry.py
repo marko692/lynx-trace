@@ -74,6 +74,38 @@ class Mesh:
         return (z, slope[inside]) if return_slope else z
 
 
+def top_inclined_share(mesh: Mesh, plan_area: float, deg: float) -> float:
+    """Share of a plan area whose top surface (the faces seen from above) is inclined by more than deg degrees
+    (addendum 2, B1 Shoulds; Q75). Independent of the triangles' winding: a triangle counts when it is inclined by
+    more than deg (and is not vertical) and nothing of the same mesh lies above its centroid. Its plan area is half
+    the vertical component of its cross product."""
+    if mesh.empty or plan_area <= 0:
+        return 0.0
+    tri = mesh.verts[mesh.faces]
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    ln = np.linalg.norm(n, axis=1)
+    nz = np.abs(n[:, 2])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        slope = np.degrees(np.arccos(np.clip(np.where(ln > 0, nz / np.where(ln > 0, ln, 1.0), 1.0), 0.0, 1.0)))
+    plan = nz / 2.0
+    cand = (ln > 1e-14) & (slope > deg) & (plan > 1e-12)
+    if not cand.any():
+        return 0.0
+    area = 0.0
+    for c, a in zip(tri[cand].mean(axis=1), plan[cand]):
+        z = mesh.z_hits(float(c[0]), float(c[1]))
+        if len(z) and c[2] >= float(z.max()) - 1e-6:
+            area += float(a)
+    return min(1.0, area / plan_area)
+
+
+def plan_area(mesh: Mesh) -> float:
+    """Area of a mesh's plan projection (union of its projected triangles)."""
+    if mesh is None or mesh.empty:
+        return 0.0
+    return float(sum(p.area for p in plan_shape([mesh])[0]))
+
+
 def make_settings():
     s = ifcopenshell.geom.settings()
     s.set("use-world-coords", True)
