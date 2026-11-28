@@ -49,13 +49,13 @@ Choice: every IfcSlab of any type, every IfcRoof with its own body geometry, and
 **Q11. `storey_count`.** (open)
 "Storeys that contain at least one slab." Choice: slabs that enter the section 7.3 slab union, so a storey holding only a LANDING slab is not counted.
 
-**Q12. Roof slabs hosted on a floor storey.** (open)
+**Q12. Roof slabs hosted on a floor storey.** (replaced by addendum 2, B1, on 27 Nov 2026)
 Section 7.3 takes every IfcSlab in the storey except LANDING. A roof slab contained in the top floor storey is therefore merged into that storey's outline and thickness statistics.
 Choice: follow the specification literally. The synthetic fixtures model roofs as IfcRoof elements, so they do not exercise this case; real models may. Listed in `docs/known-limits.md`.
 
 ## Slabs
 
-**Q13. Which quantity names are cross-checked.** (open until M3)
+**Q13. Which quantity names are cross-checked.** (closed on 27 Nov 2026: see the Q13 update of N6)
 Section 7.3 asks for the buildingSMART names. To be looked up per schema in M3 and recorded here.
 
 **Q14. Per-slab cross-check against storey values.** (open)
@@ -139,14 +139,14 @@ The canonical tree shows both as value objects. Choice: `holes.value` is `{"coun
 
 ## Added during M5
 
-**Q35. P07 Duplex Apartment: the source page has gone.** (open, needs a human decision)
+**Q35. P07 Duplex Apartment: the source page has gone.** (decided by the project lead on 26 Nov 2026: see the Q35 update)
 The specification points to https://www.wbdg.org/node/9165. On 26 Nov 2026 that page returned "404 Page Not Found", and the WBDG site search found no Duplex files. The buildingSMART community repository (github.com/buildingsmart-community/Community-Sample-Test-Files, folder `IFC 2.3.0.1 (IFC 2x3)/Duplex Apartment`) holds `Duplex_A_20110907.ifc` and its README says the files were hosted by the US National Institute of Building Sciences from 2009 to 2020, were taken down, and are republished there under CC BY 4.0.
 Choice: `tools/fetch_public_models.py` points to that copy, because it is the same file by name and stated history, not another model. A human should confirm this, or remove P07 from the script.
 
 **Q36. P08 Schependomlaan: the repository has moved.** (closed by the source)
 github.com/openBIMstandards/DataSetSchependomlaan now holds only a README: "Schependomlaan has moved!", pointing to the buildingSMART sample-files repository, whose README in turn moved user-contributed files to buildingsmart-community/Community-Sample-Test-Files. The design model is `Design model IFC/IFC Schependomlaan.ifc` there, stored with Git LFS. The dataset README grants use "for scientific and academic purposes".
 
-**Q37. Public models not downloaded in this session.** (open)
+**Q37. Public models not downloaded in this session.** (closed: see the Q37 update)
 Running `tools/fetch_public_models.py` was refused by the permission check of the Claude Code session that built this proof of concept. No model was substituted. A human runs `python tools/fetch_public_models.py` and then `lynxtrace benchmark run`.
 
 ## Added after the public models were extracted (26 Nov 2026)
@@ -155,11 +155,11 @@ Running `tools/fetch_public_models.py` was refused by the permission check of th
 
 **Q37 update.** (closed) After the project lead's approval in the chat, `tools/fetch_public_models.py` ran on 26 Nov 2026 and downloaded all four models. Their SHA-256 hashes are now pinned in the script.
 
-**Q38. Sloped roof slabs in a floor storey.** (open, needs a human decision)
+**Q38. Sloped roof slabs in a floor storey.** (decided: see the two Q38 decisions below)
 In P05 (FZK-Haus) the pitched roof is modelled as IfcSlab elements contained in the attic storey "Dachgeschoss". Definition 7.3 takes every non-LANDING slab of the storey, so the roof joins that storey's outline (143 m² instead of the 120 m² floor), and "thickness" (the vertical extent of each mesh) becomes 3.406 m. A SLAB_THICKNESS_VARIES warning flags it.
 Choice: no change, because the specification is explicit and the ground truth has not been measured yet. Options for a human: exclude slabs typed ROOF from storey slab values (they still count for Z_top), and measure thickness perpendicular to the slab rather than vertically.
 
-**Q39. Tiny holes from gaps between slabs.** (open)
+**Q39. Tiny holes from gaps between slabs.** (closed by addendum 2, B3)
 In P07 (Duplex) one storey reports a hole whose area rounds to 0.00 m²: a sliver 56 mm long and 0.43 mm wide between two slabs. Snap rounding to the 0.5 mm grid did not close it, although it is narrower than the grid. Definition 7.3 counts every interior ring as a hole.
 Choice: no change. Option for a human: ignore holes below an area or width threshold, which the specification does not give.
 
