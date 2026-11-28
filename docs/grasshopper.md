@@ -14,6 +14,8 @@ Open `S2.3dm` in Rhino. The layers are Outlines, Facades, Panels 1.5 m, Columns,
 
 ## What you need
 
+**If you received the files as a zip, extract (unzip) the whole folder first, and open `lynxtrace.gh` from the extracted folder. Opened from inside the zip, the component cannot find `core.py`.**
+
 - Rhino 8 (the Script component with Python 3 exists from Rhino 8 onwards).
 - The `lynx-trace` folder, including `grasshopper/core.py` and `grasshopper/lynxtrace_reader.py`.
 - A result file, for example `results/synthetic/S2.json`.
@@ -30,7 +32,7 @@ Open `S2.3dm` in Rhino. The layers are Outlines, Facades, Panels 1.5 m, Columns,
    - `path`: add a **Panel** (double-click the canvas, type `Panel`), type the full path of the result file into it, for example `C:\Users\you\lynx-trace\results\synthetic\S2.json`, and connect it to `path`. Use the full path, not a relative one.
    - `json_text`: leave it unconnected (use it only when the JSON text itself comes from another component).
    - `module`: add a **Number Slider**, set it from 0.5 to 3.0 (right-click > Edit), value 1.5, and connect it.
-   - `storey`: add a Number Slider with integers from −1 to 10 and value −1 (−1 means all storeys), and connect it.
+   - `storey`: add a Number Slider with integers from 0 to 10 and value 0, and connect it. 0 shows all storeys. 1 to N shows that storey, counted from the lowest: `storey` = 3 shows the third storey.
    - `reload`: add a **Button** and connect it.
 8. Connect the outputs to see them: add a **Panel** to `info` to read the summary. The geometry outputs preview in the Rhino viewport automatically.
 
@@ -52,7 +54,7 @@ Move the `module` slider. The `panels` and `plane_panels` outputs are rebuilt at
 
 ## Checklist for S2 (what you should see)
 
-Use `results/synthetic/S2.json`, `module` = 1.5, `storey` = −1.
+Use `results/synthetic/S2.json`, `module` = 1.5, `storey` = 0 (all storeys).
 
 - [ ] The `info` panel starts with `file: S2.ifc (IFC4)` and lists 4 storeys, height `13.2 m [high]`.
 - [ ] `outlines`: 4 closed rectangles, 24 m by 12 m, at heights 0, 3.3, 6.6 and 9.9 m. The first corner of each is at (0, 0).
@@ -62,7 +64,7 @@ Use `results/synthetic/S2.json`, `module` = 1.5, `storey` = −1.
 - [ ] `north`: one line from the centre of the ground-floor outline pointing along +Y (true north is the project Y axis in S2).
 - [ ] `planes`: 4 vertical surfaces, 24 m or 12 m long and 13.2 m high. `plane_lines`: 22 lines (4 storey lines on each plane, and 3 column axes on each long plane). `plane_panels`: 192 panels at 1.5 m.
 - [ ] With `results/synthetic/S4_setback.json`: 5 plane surfaces; on the south plane the two top storeys' panels start at x = 4 m and then follow the joints of the storeys below.
-- [ ] Set `storey` to 2: one outline at 6.6 m, 4 façade rectangles, 9 columns.
+- [ ] Set `storey` to 3 (the third storey): one outline at 6.6 m, 4 façade rectangles, 9 columns. Set it back to 0: all four storeys return.
 - [ ] With `results/synthetic/S2_north30.json` the north line turns 30 degrees anticlockwise.
 - [ ] Re-export S2 (`lynxtrace extract benchmark/synthetic/S2.ifc --out results/synthetic/S2.json --deterministic`) while Grasshopper is open: the geometry recomputes by itself (file watcher) or after pressing `reload`.
 - [ ] Record the Rhino version, and any error message the component shows (right-click the component > Errors), in `docs/usability-test.md` or in an issue note.

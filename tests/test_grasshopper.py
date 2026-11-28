@@ -58,16 +58,16 @@ def test_outlines_and_facades_for_s2():
     outs = core.outlines(d)
     assert len(outs) == 4 and all(o[0] == o[-1] and len(o) == 5 for o in outs)
     assert [o[0][2] for o in outs] == [0.0, 3.3, 6.6, 9.9]
-    fac = core.facades(d, 0)
+    fac = core.facades(d, 1)
     assert len(fac) == 4
     assert fac[0][:4] == [(0.0, 0.0, 0.0), (24.0, 0.0, 0.0), (24.0, 0.0, 3.3), (0.0, 0.0, 3.3)]
 
 
 def test_panels_follow_the_module():
     d = doc()
-    p15 = core.panels(d, 1.5, 0)
+    p15 = core.panels(d, 1.5, 1)
     assert len(p15) == 2 * 16 + 2 * 8  # 24 m / 1.5 = 16, 12 m / 1.5 = 8
-    p5 = core.panels(d, 5.0, 0)
+    p5 = core.panels(d, 5.0, 1)
     # 24 m: 4 x 5 m + 4 m remainder; 12 m: 2 x 5 m + 2 m remainder
     assert len(p5) == 2 * 5 + 2 * 3
     widths = sorted({round(math.dist(r[0][:2], r[1][:2]), 6) for r in p5})
@@ -78,14 +78,20 @@ def test_panels_follow_the_module():
 
 def test_storey_selection():
     d = doc()
-    assert len(core.outlines(d, 2)) == 1 and core.outlines(d, 2)[0][0][2] == 6.6
+    # 1-based storey numbers, as `index` in the result: 0 (or None, or a negative value) shows all storeys
+    assert len(core.outlines(d, 0)) == 4 and len(core.outlines(d, None)) == 4 and len(core.outlines(d, -1)) == 4
+    assert len(core.outlines(d, 1)) == 1 and core.outlines(d, 1)[0][0][2] == 0.0
+    assert len(core.outlines(d, 3)) == 1 and core.outlines(d, 3)[0][0][2] == 6.6
+    assert core.outlines(d, 4)[0][0][2] == 9.9
+    with pytest.raises(IndexError):
+        core.outlines(d, 5)
     with pytest.raises(IndexError):
         core.outlines(d, 9)
 
 
 def test_columns_and_inclined_column():
     assert len(core.columns(doc("S2"))) == 36
-    cols = core.columns(doc("S4"), 0)
+    cols = core.columns(doc("S4"), 1)
     inclined = [c for c in cols if c[0][:2] != c[1][:2]]
     assert len(inclined) == 1
     a, b = inclined[0]
@@ -102,7 +108,7 @@ def test_north_arrow():
 def test_info_lines():
     lines = core.info(doc())
     assert lines[0].startswith("file: S2.ifc (IFC4)")
-    assert any(line.startswith("storey 3:") for line in lines)
+    assert [line.split(":")[0] for line in lines if line.startswith("storey ")] == ["storey 1", "storey 2", "storey 3", "storey 4"]
 
 
 def test_export_3dm_layers_and_objects(tmp_path):

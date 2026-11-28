@@ -54,7 +54,7 @@ _ = reload  # noqa: F821  any change of this input (a Button) re-runs the compon
 if path and not json_text:  # noqa: F821 (inputs are injected by the component)
     watch(os.path.abspath(path))  # noqa: F821
 doc = core.load(json_text=json_text, path=path)  # noqa: F821  read again on every solution
-level = -1 if storey is None else int(storey)  # noqa: F821
+level = 0 if storey is None else int(storey)  # noqa: F821  0 = all storeys, 1 to N = that storey
 width = float(module) if module else 1.5  # noqa: F821
 
 outlines = [polyline(r) for r in core.outlines(doc, level)]

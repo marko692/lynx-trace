@@ -29,14 +29,17 @@ def load(json_text: str | None = None, path: str | None = None) -> dict:
     return doc
 
 
-def storey_list(doc: dict, storey: int = -1) -> list[dict]:
-    """All storeys for storey = -1, otherwise the one at that 0-based index (lowest first)."""
+def storey_list(doc: dict, storey: int = 0) -> list[dict]:
+    """All storeys for storey = 0, otherwise storey number 1 to N, counted from the lowest.
+
+    The numbering is the 1-based `index` of the result (Q46). None or a negative value also gives all storeys.
+    """
     sts = doc.get("storeys", [])
-    if storey is None or storey < 0:
+    if storey is None or storey <= 0:
         return list(sts)
-    if storey >= len(sts):
-        raise IndexError(f"storey index {storey} out of range: the model has {len(sts)} storeys (0 to {len(sts) - 1})")
-    return [sts[storey]]
+    if storey > len(sts):
+        raise IndexError(f"storey {storey} out of range: the model has {len(sts)} storeys (1 to {len(sts)}; 0 shows all)")
+    return [sts[storey - 1]]
 
 
 def _elev(st: dict) -> float:
@@ -44,7 +47,7 @@ def _elev(st: dict) -> float:
     return float(v) if v is not None else 0.0
 
 
-def outlines(doc: dict, storey: int = -1) -> list[list[tuple]]:
+def outlines(doc: dict, storey: int = 0) -> list[list[tuple]]:
     """Closed slab outline per storey, at the storey elevation."""
     out = []
     for st in storey_list(doc, storey):
@@ -62,7 +65,7 @@ def _rect(p, q, z0, z1) -> list[tuple]:
     return [a, b, (q[0], q[1], z1), (p[0], p[1], z1), a]
 
 
-def facades(doc: dict, storey: int = -1) -> list[list[tuple]]:
+def facades(doc: dict, storey: int = 0) -> list[list[tuple]]:
     """One closed rectangle per façade segment: from the storey elevation up by the segment height."""
     out = []
     for st in storey_list(doc, storey):
@@ -74,7 +77,7 @@ def facades(doc: dict, storey: int = -1) -> list[list[tuple]]:
     return out
 
 
-def panels(doc: dict, module: float, storey: int = -1) -> list[list[tuple]]:
+def panels(doc: dict, module: float, storey: int = 0) -> list[list[tuple]]:
     """Façade rectangles divided into panels of width `module` (metres), from each segment's start.
     The last panel of a segment takes the remainder; a remainder below 1 mm is dropped."""
     module = float(module)
@@ -102,7 +105,7 @@ def panels(doc: dict, module: float, storey: int = -1) -> list[list[tuple]]:
     return out
 
 
-def columns(doc: dict, storey: int = -1) -> list[tuple]:
+def columns(doc: dict, storey: int = 0) -> list[tuple]:
     """One (base point, top point) pair per column. An inclined column runs between its two
     reported end points; a vertical one stands on its plan position."""
     out = []
@@ -157,7 +160,7 @@ def info(doc: dict) -> list[str]:
         f"true north: {val(doc.get('project', {}).get('true_north'))}",
         f"warnings: {len(doc.get('log', {}).get('warnings', []))}",
     ]
-    for i, st in enumerate(doc.get("storeys", [])):
+    for i, st in enumerate(doc.get("storeys", []), start=1):
         lines.append(f"storey {i}: {st.get('name')} at {val(st.get('elevation'), ' m')}, "
                      f"{len(st.get('facade_segments', []))} facade segments, {len(st.get('columns', []))} columns")
     return lines

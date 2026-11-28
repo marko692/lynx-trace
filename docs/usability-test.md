@@ -21,11 +21,11 @@ Do not demonstrate anything first.
 | 1. Reader component set up and outlines visible | | | | | |
 | 2. Panels at 1.5 m visible | | | | | |
 | 3. Panels changed to 1.2 m | | | | | |
-| 4. Third storey only | | | | | |
+| 4. Third storey only (`storey` = 3) | | | | | |
 | 5. Height and orientation of the long façade read correctly | | | | | |
 | **Total** | | | | | |
 
-Correct answers for S2: height 13.2 m; the long façades face 180 degrees (south) and 0 degrees (north).
+Correct answers for S2: height 13.2 m; the long façades face 180 degrees (south) and 0 degrees (north). The `storey` input counts from 1: 0 shows all storeys and 1 to N shows that storey, so the third storey is `storey` = 3, with its outline at 6.6 m.
 
 ## Observer's notes
 

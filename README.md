@@ -41,12 +41,29 @@ Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: [results/FAILUR
 
 ## Install
 
-Python 3.11 or 3.12. Tested here on Windows 11 with Python 3.12. An independent review on 27 November 2026 reran the 26 November version on Ubuntu with Python 3.12 (results in `docs/known-limits.md`); the current version has not yet been compared across systems (`.github/workflows/ci.yml` is written but has not run).
+Requires **Python 3.11 or 3.12** (do not use Python 3.13 or newer). Tested here on Windows 11 with Python 3.12. An independent review on 27 November 2026 reran the 26 November version on Ubuntu with Python 3.12 (results in `docs/known-limits.md`); the current version has not yet been compared across systems (`.github/workflows/ci.yml` is written but has not run).
+
+1. **Install Python 3.12** (if not already installed) from `https://www.python.org/downloads/release/python-31210/`. On Windows, tick **"Add python.exe to PATH"** on the first installer screen.
+2. **Open a terminal inside the `lynx-trace` folder:**
+   - **Windows:** unzip the folder, open it in File Explorer, click the address bar at the top, type `cmd`, and press Enter. (Use Command Prompt rather than PowerShell, which blocks `.venv\Scripts\activate` by default on Windows 11.)
+   - **macOS / Linux:** open Terminal and `cd` into the `lynx-trace` folder.
+3. **Create a virtual environment and install:**
+
+Windows (Command Prompt):
 
 ```
-python -m venv .venv
-.venv\Scripts\activate            (Windows)
-source .venv/bin/activate         (macOS, Linux)
+py -3.12 -m venv .venv
+.venv\Scripts\activate.bat
+pip install -e ".[test]"
+```
+
+If `py` is not recognised, replace the first line with `python -m venv .venv`. If you use PowerShell and activation is blocked, run `.venv\Scripts\python.exe -m pip install -e ".[test]"` and run commands as `.venv\Scripts\lynxtrace.exe ...`.
+
+macOS / Linux:
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e ".[test]"
 ```
 
@@ -63,7 +80,7 @@ lynxtrace benchmark pack --out DIR          (the folder the measuring architects
 
 - `--deterministic` leaves out the timestamp and timings, so repeated runs on one machine give byte-identical files.
 - `compare A.json B.json --tolerance` compares two results of the same model, for example from two operating systems: it ignores list order and reports only differences above 1 mm, 0.01 degrees or 0.01 m², and every difference in a count, label or null (exit code 4 when it finds any).
-- `--3dm` writes the geometry on named layers for Rhino; `--report` writes a single-file HTML plan report.
+- `--3dm` writes the geometry on named layers for Rhino; `--report` writes a single-file HTML plan report. For the live Rhino 8 Grasshopper reader, see `docs/grasshopper.md`.
 - Exit codes: 0 success, 1 usage error, 2 unreadable or not an IFC file, 3 unsupported schema, 4 `compare --tolerance` found differences.
 
 Supporting tools:
