@@ -127,14 +127,17 @@ def storey_slab(ctx, st):
         log.warn("SNAP_NOT_RESTORED", f"Storey {st.name!r}: restoring original vertices after the snap made the "
                  "outline invalid; the snapped outline is used.", guids)
 
-    # one floor plate from several slabs (addendum 2, B2)
+    # one floor plate from slab elements (addendum 2, B2, as revised by addendum 3, C1 and C2)
     own = {g: G.plan_shape([ctx.meshes[g]])[0] for g in guids}
     f2f = st.f2f_vo.get("value")
     walls = plates.band_walls(ctx, st.elevation, st.elevation + f2f if (st.elevation is not None and f2f) else None)
-    plate = plates.join(polys, walls, G.VertexIndex(G.plan_triangles(meshes).reshape(-1, 2)))
+    plate = plates.join([(g, q) for g in guids for q in own[g]], walls,
+                        G.VertexIndex(G.plan_triangles(meshes).reshape(-1, 2)))
+    if not plate.polygons:
+        return nulls("the slab geometry projects to no area in plan", [st.guid] + guids), None
     main, others = plate.polygons[0], plate.polygons[1:]
-    in_main = lambda g: any(q.intersection(main).area > 1e-6 for q in own[g])
-    all_guids, guids = guids, [g for g in guids if in_main(g)] or guids
+    in_plate = set(plate.guids_of(plate.plate_group))
+    all_guids, guids = guids, [g for g in guids if g in in_plate] or guids
     joints = [b for b in plate.bridges if b.kind == "joint" and b.poly.intersects(main)]
     wall_gaps = [b for b in plate.bridges if b.kind == "wall" and b.poly.intersects(main)]
     bridge_walls = sorted({g for b in wall_gaps for g in b.walls})
@@ -149,6 +152,17 @@ def storey_slab(ctx, st):
     bridges_ev = [{"poly": b.poly, "walls": b.walls,
                    "slabs": [g for g in all_guids if any(q.distance(b.poly) <= plates.TOUCH for q in own[g])]}
                   for b in wall_gaps]
+    cuts = plate.cuts
+    cut_walls = sorted({w for c in cuts for w in c.cut_walls})
+    pconf = base_conf  # confidence of the outline and every value derived from it
+    if plate.rival is not None:  # floor plates of comparable size (addendum 3, C2)
+        pconf = C.worst(base_conf, C.TRIGGERS["ambiguous"])
+        ga, gb = plate.groups[plate.plate_group], plate.groups[plate.rival]
+        log.warn("PLATE_NOT_UNIQUE", f"Storey {st.name!r}: the floor slabs form two groups of comparable size, "
+                 f"{ga.area:.2f} m2 and {gb.area:.2f} m2 ({gb.area / ga.area:.0%}); the first is the floor plate "
+                 f"(the larger, or, within {T.PLATE_TIE_AREA} m2, the one whose centroid has the smaller x, then y). "
+                 "The outline and the values derived from it are low confidence.",
+                 plate.guids_of(plate.plate_group) + plate.guids_of(plate.rival))
     ring = G.merge_collinear(list(main.exterior.coords))
     ring, collapsed = G.collapse_short_edges(ring)
     ring = G.start_lowest(G.ccw(ring))
@@ -157,8 +171,8 @@ def storey_slab(ctx, st):
                  f"{T.MIN_FACADE_SEGMENT} m collapsed to their midpoint.", guids)
     if others:
         log.warn("SLAB_SEVERAL_POLYGONS", f"Storey {st.name!r}: after joining, the floor slabs form "
-                 f"{len(plate.polygons)} separate polygons; the largest is the floor plate, the others are listed "
-                 "under outlines_other with the reason they were not joined.", all_guids)
+                 f"{len(plate.polygons)} separate polygons; the floor plate is the largest group, the others are "
+                 "listed under outlines_other with the reason they were not joined.", all_guids)
 
     gross = Polygon(main.exterior).area
     holes, kept_rings, ignored = filter_holes(main)
@@ -255,14 +269,15 @@ def storey_slab(ctx, st):
     union_txt = f"floor plate: union of the plan projections of {n} floor slab mesh{'es' if n > 1 else ''} (LANDING " \
                 f"and roof slabs excluded), snapped to {T.SNAP} m before the union{joined_txt}"
     outline_vo = value([list(p) for p in ring], "m", f"exterior ring of the largest polygon of the {union_txt}; "
-                       "counter-clockwise, collinear vertices merged", guids, base_conf)
+                       "counter-clockwise, collinear vertices merged", guids, pconf)
+    a_conf = C.worst(a_conf, pconf)
     block = {
         "outline": outline_vo,
         "area": value(net, "m2", f"area inside the exterior ring minus the holes; {union_txt}{xcheck}", guids, a_conf),
         "gross_area": value(gross, "m2", f"area inside the exterior ring; {union_txt}{xcheck}", guids, a_conf),
-        "length": (value(rect.long, "m", "long side of the minimum rotated rectangle of the outline", guids, base_conf)
+        "length": (value(rect.long, "m", "long side of the minimum rotated rectangle of the outline", guids, pconf)
                    if rect else null("the outline has no area", guids)),
-        "width": (value(rect.short, "m", "short side of the minimum rotated rectangle of the outline", guids, base_conf)
+        "width": (value(rect.short, "m", "short side of the minimum rotated rectangle of the outline", guids, pconf)
                   if rect else null("the outline has no area", guids)),
         "thickness": (value(thickness, "m", "vertical extent of each slab mesh; area-weighted most common value "
                             f"(groups within {T.THICKNESS_GROUP} m){xcheck}" + (
@@ -272,25 +287,36 @@ def storey_slab(ctx, st):
                       if thickness is not None else null(t_reason, all_guids)),
         "holes": value({"count": len(holes), "area": float(sum(holes, 0.0))}, "m2", "interior rings of the largest union "
                        f"polygon, without rings below {T.HOLE_MIN_AREA} m2 or narrower than {T.HOLE_MIN_WIDTH} m: count "
-                       "and total area", guids, base_conf),
+                       "and total area", guids, pconf),
     }
     block["joined"] = value(
         {"joints": len(joints), "wall_gaps": len(wall_gaps),
-         "largest_gap": max((b.width for b in joints + wall_gaps), default=None), "walls": bridge_walls},
-        "m", f"floor slabs joined into one floor plate: joints up to {T.SLAB_JOINT_MAX} m closed by a closing with "
-        f"mitre joins, keeping only added pieces that touch two or more slabs; wall gaps up to {T.SLAB_WALL_GAP_MAX} m "
-        f"closed where wall footprints cover at least {T.WALL_BRIDGE_MIN_COVER:.0%} of the gap and walls with IsExternal "
-        f"TRUE make up at most half of the covered area; largest_gap = short side of the widest bridge",
-        guids + bridge_walls, base_conf)
+         "largest_gap": max((b.width for b in joints + wall_gaps), default=None), "walls": bridge_walls,
+         "cut_at_external_walls": {"count": len(cuts), "walls": cut_walls}},
+        "m", f"floor slabs joined into one floor plate: slabs that overlap or touch, joints up to {T.SLAB_JOINT_MAX} m "
+        f"closed by a closing with mitre joins, and wall gaps up to {T.SLAB_WALL_GAP_MAX} m where wall footprints cover "
+        f"at least {T.WALL_BRIDGE_MIN_COVER:.0%} of the gap; a connection is cut where at least half of its contact "
+        f"zone lies within {T.WALL_SEARCH_DIST} m of walls with IsExternal TRUE and both slabs lie mostly outside "
+        f"those walls grown by {T.EDGE_STRIP_MARGIN} m; largest_gap = width of the widest bridge; "
+        "cut_at_external_walls = connections cut in this storey, with the walls",
+        guids + bridge_walls + cut_walls, pconf)
     if others:
-        items, ev_all = [], []
-        for p in others:
-            rel, rel_walls = plates.relation(p, plate)
-            ev = [g for g in all_guids if any(q.intersection(p).area > 1e-6 for q in own[g])] + rel_walls
+        items, ev_all, beyond = [], [], []
+        for i, p in enumerate(others, start=1):
+            rel, rel_walls = plates.relation(i, plate)
+            slabs_here = [g for g in all_guids if any(q.intersection(p).area > 1e-6 for q in own[g])]
+            ev = slabs_here + rel_walls
             ev_all += ev
+            if rel == "beyond an external wall":
+                beyond += [(g, sum(q.area for q in own[g])) for g in slabs_here]
             items.append({"ring": [list(c) for c in G.ccw(G.merge_collinear(list(p.exterior.coords)))],
                           "area": Polygon(p.exterior).area, "relation": rel, "evidence": ev or all_guids[:1]})
         block["outlines_other"] = value(items, "m", "polygons of the floor slabs that were not joined to the floor "
                                         "plate, with the reason (relation); area = area inside the ring",
-                                        list(dict.fromkeys(ev_all)) or all_guids, base_conf)
-    return block, SlabResult(main, others, ring, guids, base_conf, collapsed, bridges=bridges_ev)
+                                        list(dict.fromkeys(ev_all)) or all_guids, pconf)
+        beyond = list(dict.fromkeys(beyond))
+        if beyond:
+            log.warn("SLAB_BEYOND_EXTERNAL_WALL", f"Storey {st.name!r}: {len(beyond)} floor slab(s) beyond an external "
+                     "wall are left out of the floor plate: " + ", ".join(f"{g} ({a:.2f} m2)" for g, a in beyond),
+                     [g for g, _ in beyond] + cut_walls)
+    return block, SlabResult(main, others, ring, guids, pconf, collapsed, bridges=bridges_ev)

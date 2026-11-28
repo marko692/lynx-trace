@@ -38,7 +38,15 @@ HOLE_MIN_WIDTH = 0.005
 SLAB_JOINT_MAX = 0.05  # construction joints closed regardless of walls
 SLAB_WALL_GAP_MAX = 0.60  # gaps up to a thick party wall, closed only where walls cover them
 WALL_BRIDGE_MIN_COVER = 0.80  # share of a wall-gap bridge that wall footprints must cover
-EXTERNAL_SHARE_MAX = 0.5  # no bridge where external walls make up more than this share of the covered area
+# External walls separate slab elements, however they meet (addendum 3, C1; replaces B2's external-wall share).
+CUT_ZONE_SHARE = 0.5  # a connection is cut when this share of its contact zone lies within WALL_SEARCH_DIST of them
+SLAB_OUTSIDE_SHARE = 0.5  # ... and each slab has more than this share of its area outside them grown by:
+EDGE_STRIP_MARGIN = 0.10  # an edge strip under an external wall stays in the plate
+TOUCH_MIN_LENGTH = 0.02  # two slabs touch when their contact is at least this long; a point contact does not count
+BRIDGE_ZONE_TOL = 0.001  # contact zone of a bridge: the part of it within the two slabs' distance plus this
+# Floor plates of comparable size (addendum 3, C2).
+PLATE_TIE_AREA = 0.01  # groups whose areas differ by at most this (m2) are equal; the smaller centroid x, then y, wins
+PLATE_SIMILAR_SHARE = 0.9  # another group with at least this share of the plate's area: PLATE_NOT_UNIQUE
 # An element above a clear-height sample counts as inclined beyond this, degrees (addendum 2, B1).
 INCLINED_ABOVE_DEG = 1.0
 # Inclined slabs (addendum 2, B1 Shoulds): an untyped slab is a roof slab when its top surface is inclined by more

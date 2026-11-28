@@ -439,7 +439,10 @@ def make_s6(kind="base"):
     """One storey of precast strips with 10 mm joints, a second zone beyond a 0.2 m internal wall, a porch
     beyond a 0.3 m external wall, a 30 mm notch, a 50 by 50 mm hole and a 1.0 by 1.0 m shaft (addendum 2, B9).
     kind: "base", "noext" (no wall has IsExternal) or "nowall" (a 0.3 m gap with no wall instead of the
-    internal wall). The expected floor plate is written analytically from the same numbers."""
+    internal wall); addendum 3, C5: "balcony", "terrace", "edgestrip" (on top of the base) and "twoplates" (its own
+    plan). The expected floor plate is written analytically from the same numbers."""
+    if kind == "twoplates":
+        return make_s6_twoplates()
     t = 0.20
     strips = [(0.0, 2.495), (2.505, 5.495), (5.505, 8.495), (8.505, 12.0)]  # joints off the quarter points
     zb_x0 = 12.3 if kind == "nowall" else 12.2
@@ -465,7 +468,22 @@ def make_s6(kind="base"):
         walls.append(Wall(rect(12.0, 0.0, 12.2, 6.0), -t, 3.0 + t, internal))  # internal wall in the 0.2 m gap
     base_plate = [(0.0, 0.0), (notch[0], 0.0), (notch[0], notch[2]), (notch[1], notch[2]), (notch[1], 0.0),
                   (18.0, 0.0), (18.0, 6.0), (0.0, 6.0)]
-    if kind == "base":
+    if kind == "balcony":  # touches strips 2 and 3 along the south edge, under the external south wall
+        balcony = rect(4.0, -1.5, 8.0, 0.0)
+        slabs.append(Slab(balcony, t, "FLOOR", qto=False, note="balcony outside the external south wall"))
+        exp = {"plate": base_plate, "holes": [shaft], "joints": 3, "wall_gaps": 1, "largest_gap": 0.2, "cuts": 3,
+               "others": [(porch, "beyond an external wall"), (balcony, "beyond an external wall")]}
+    elif kind == "terrace":  # beyond a 10 mm joint under the external north wall, along strips 1 to 3
+        terrace = rect(1.0, 6.01, 7.0, 8.0)
+        slabs.append(Slab(terrace, t, "FLOOR", qto=False, note="terrace beyond a joint along the external north wall"))
+        exp = {"plate": base_plate, "holes": [shaft], "joints": 3, "wall_gaps": 1, "largest_gap": 0.2, "cuts": 4,
+               "others": [(porch, "beyond an external wall"), (terrace, "beyond an external wall")]}
+    elif kind == "edgestrip":  # 0.3 m wide under the external west wall, beyond a 10 mm joint
+        slabs.append(Slab(rect(-0.31, 0.0, -0.01, 6.0), t, "FLOOR", qto=False, note="edge strip under the west wall"))
+        plate = [(-0.31, 0.0)] + base_plate[1:7] + [(-0.31, 6.0)]
+        exp = {"plate": plate, "holes": [shaft], "joints": 4, "wall_gaps": 1, "largest_gap": 0.2, "cuts": 1,
+               "others": [(porch, "beyond an external wall")]}
+    elif kind == "base":
         exp = {"plate": base_plate, "holes": [shaft], "joints": 3, "wall_gaps": 1, "largest_gap": 0.2,
                "others": [(porch, "beyond an external wall")]}
     elif kind == "noext":
@@ -479,11 +497,39 @@ def make_s6(kind="base"):
     names = {"base": ("S6_split_slabs", "base", ""),
              "noext": ("S6_split_slabs_noext", "noext", " Variant: no wall carries an IsExternal property."),
              "nowall": ("S6_split_slabs_nowall", "nowall", " Variant: a 0.3 m gap with no wall instead of the "
-                                                            "internal wall.")}
+                                                            "internal wall."),
+             "balcony": ("S6_split_slabs_balcony", "balcony", " Variant: a separate FLOOR slab 4.0 by 1.5 m touches "
+                         "the strips' south edge under the external south wall (a balcony); it stays out."),
+             "terrace": ("S6_split_slabs_terrace", "terrace", " Variant: a FLOOR slab 6.0 by 1.99 m beyond a 10 mm joint "
+                         "that runs under the external north wall (a terrace); it stays out."),
+             "edgestrip": ("S6_split_slabs_edgestrip", "edgestrip", " Variant: an edge strip 0.3 m wide under the "
+                           "external west wall, beyond a 10 mm joint; it stays in.")}
     bid, var, extra = names[kind]
     return Building(bid, "S6_split_slabs", var, "One storey of four precast strips with 10 mm joints, a second zone "
                     "beyond a 0.2 m internal wall, a porch beyond a 0.3 m external wall, a 30 mm notch, a 50 by 50 mm "
                     "hole and a 1.0 by 1.0 m shaft." + extra, [st], true_north=0.0)
+
+
+def make_s6_twoplates():
+    """Two equal floor plates, 8.0 by 6.0 m each, on either side of a 0.2 m wall with IsExternal TRUE (a party wall
+    exported as external), each within its own external walls (addendum 3, C5). The tie rule decides: the plate is
+    the one whose centroid has the smaller x."""
+    t = 0.20
+    a, b = rect(0.0, 0.0, 8.0, 6.0), rect(8.2, 0.0, 16.2, 6.0)
+    slabs = [Slab(a, t, "FLOOR", qto=False, note="west dwelling"), Slab(b, t, "FLOOR", qto=False, note="east dwelling")]
+    walls = [
+        Wall(rect(-0.3, -0.3, 16.5, 0.0), -t, 3.0 + t, True),  # south
+        Wall(rect(-0.3, 6.0, 16.5, 6.3), -t, 3.0 + t, True),  # north
+        Wall(rect(-0.3, 0.0, 0.0, 6.0), -t, 3.0 + t, True),  # west
+        Wall(rect(16.2, 0.0, 16.5, 6.0), -t, 3.0 + t, True),  # east
+        Wall(rect(8.0, 0.0, 8.2, 6.0), -t, 3.0 + t, True),  # between the two dwellings
+    ]
+    st = Storey("Ground floor", 0.0, slabs=slabs, walls=walls, roof=Roof(rect(-0.3, -0.3, 16.5, 6.3), 0.30, 3.3))
+    st.expected = {"plate": a, "holes": [], "joints": 0, "wall_gaps": 0, "largest_gap": None, "cuts": 1,
+                   "others": [(b, "beyond an external wall")]}
+    return Building("S6_split_slabs_twoplates", "S6_split_slabs", "twoplates", "Two equal floor plates, 8.0 by 6.0 m, "
+                    "on either side of a 0.2 m wall with IsExternal TRUE. The plate is the one whose centroid has the "
+                    "smaller x (tie rule).", [st], true_north=0.0)
 
 
 def pinwheel_walls(outline, t, base, height):
@@ -615,6 +661,7 @@ def all_buildings():
     s5 = make_s5()
     out += [s5, variant(s5, "roofparts"), variant(s5, "untyped")]
     out += [make_s6("base"), make_s6("noext"), make_s6("nowall")]
+    out += [make_s6(k) for k in ("balcony", "terrace", "edgestrip", "twoplates")]
     return out
 
 
@@ -998,6 +1045,8 @@ class GT:
             self.add("slab.joined.wall_gaps", float(exp["wall_gaps"]), "1", idx)
             self.add("slab.joined.largest_gap", exp["largest_gap"] if exp["largest_gap"] is not None else "null",
                      "m", idx)
+            if "cuts" in exp:  # addendum 3, C1: connections cut at external walls (new variants only)
+                self.add("slab.joined.cut_at_external_walls", float(exp["cuts"]), "1", idx)
             self.add("slab.outlines_other.count", float(len(exp["others"])), "1", idx)
             for ring, rel in exp["others"]:
                 c = centroid(ring)

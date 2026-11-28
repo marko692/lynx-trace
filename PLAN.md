@@ -214,7 +214,7 @@ Specification: `SPEC.md`, `SPEC_ADDENDUM_1.md`, `SPEC_ADDENDUM_2.md`, `SPEC_ADDE
 
 | | Content (addendum section) | Status |
 |---|---|---|
-| N8 | External walls separate slab elements, however they meet (C1); floor plates of comparable size and the exact tie rule (C2); four new `S6_split_slabs` variants: `balcony`, `terrace`, `edgestrip`, `twoplates` | |
+| N8 | External walls separate slab elements, however they meet (C1); floor plates of comparable size and the exact tie rule (C2); four new `S6_split_slabs` variants: `balcony`, `terrace`, `edgestrip`, `twoplates` || done |
 | N9 | Protocol usable without the software (C3); second cross-platform comparison recorded and the P08 differences above 1 mm explained or marked unknown (C4); documents, version 0.2.1, full benchmark run, three-version before-and-after table (C5) | |
 
 One commit per milestone, tests with the code.
@@ -267,3 +267,4 @@ What counts as touching (strip width, minimum contact length 0.02 m, point conta
 ### v0.2.1 progress log
 
 - Plan (28 Nov 2026): N8 and N9 added. The changes made by hand on 28 November were committed first (`7c5b30d`).
+- N8 (28 Nov 2026): the floor plate is built from slab elements and their connections (`plates.py` rewritten: pass 1 finds overlaps, touches of at least 0.02 m, joint and wall-gap bridges and cuts them at external walls; pass 2 builds each group's polygon with the B2 joining); exact tie rule and `PLATE_NOT_UNIQUE` (C2); `slab.joined.cut_at_external_walls` and `SLAB_BEYOND_EXTERNAL_WALL`; B2's external-share tolerance removed. One deviation from the letter of C1, recorded as Q88: slabs whose overlap covers at least half of the smaller one are never cut. Fixtures `S6_split_slabs_balcony`, `_terrace`, `_edgestrip`, `_twoplates` with ground truth from the generator; the 31 earlier fixture files regenerate byte-identical and pass unchanged. 592 tests pass. Effect on P05 to P08 (not yet in `results/`, which N9 rewrites): P05 and P06 unchanged; P07 values unchanged, `PLATE_NOT_UNIQUE` on "Level 1" and "Level 2"; P08 "02 tweede verdieping" back to 235.59 m² gross (the five slabs joined along external walls are cut), "03 derde verdieping" 233.54 m² (the band is cut, Q89), "01 eerste verdieping" 345.79 m² (two edge strips under external walls now join, as C1 intends), "04 dak" 140.86 m² (a 0.044 m joint along an external wall is cut); façade planes 144 to 89. Questions Q74 closed, Q80 to Q89.

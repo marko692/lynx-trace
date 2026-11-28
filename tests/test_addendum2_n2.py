@@ -81,7 +81,9 @@ def test_join_unit_cases():
     assert len(_join([a, c], []).polygons) == 2
     assert len(_join([a, c], [_wall(5, 0, 5.4, 4, False)]).polygons) == 1
     p = _join([a, c], [_wall(5, 0, 5.4, 4, True)])
-    assert len(p.polygons) == 2 and p.rejected[0].reason == "external"
+    # addendum 3, C1 replaces B2's external-wall rule: the wall-gap connection is made, then cut at the wall
+    assert len(p.polygons) == 2 and not p.rejected and len(p.cuts) == 1
+    assert plates.relation(1, p) == ("beyond an external wall", ["w" * 22])
     # a wall covering less than 80 % of the gap does not justify a bridge
     p = _join([a, c], [_wall(5, 0, 5.4, 2, False)])
     assert len(p.polygons) == 2 and p.rejected[0].reason == "cover"

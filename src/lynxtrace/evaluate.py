@@ -37,7 +37,7 @@ KIND = {  # parameter -> kind of comparison
     "storey.elevation": "length", "storey.floor_to_floor": "length", "storey.roof_slabs.count": "count",
     "slab.area": "area", "slab.gross_area": "area", "slab.length": "length", "slab.width": "length",
     "slab.thickness": "length", "slab.holes.count": "count", "slab.holes.area": "area",
-    "slab.joined.joints": "count", "slab.joined.wall_gaps": "count", "slab.joined.largest_gap": "length",
+    "slab.joined.joints": "count", "slab.joined.wall_gaps": "count", "slab.joined.largest_gap": "length", "slab.joined.cut_at_external_walls": "count",
     "slab.outlines_other.count": "count", "slab.outline_other": "area", "slab.outline_other.relation": "text",
     "facade.segment": "segment", "facade.azimuth": "angle", "facade.height": "length",
     "facade.wall_coverage": "coverage", "facade.offset": "length",
@@ -155,7 +155,8 @@ def scalar_value(doc: dict, parameter: str, storey: str):
         return None if v is None else v.get(parameter.split(".")[-1])
     if parameter.startswith("slab.joined."):
         v = _vo(sl.get("joined"))
-        return None if v is None else v.get(parameter.split(".")[-1])
+        x = None if v is None else v.get(parameter.split(".")[-1])
+        return x.get("count") if isinstance(x, dict) else x  # cut_at_external_walls: {"count", "walls"}
     if parameter == "slab.outlines_other.count":
         if _vo(sl.get("outline")) is None:
             return None

@@ -299,3 +299,37 @@ Choice: only an IfcWindow or IfcDoor with no IfcRelFillsElement at all is attach
 
 **Q79. Storey numbering in the Grasshopper reader.** (closed; changed by hand on 28 November 2026, outside the addenda)
 The reader's `storey` input was a 0-based index with −1 for all storeys, while the result numbers storeys from 1 (`index`, Q46). The team instructions mixed the two. Choice: `storey` = 0 shows all storeys, and 1 to N shows that storey, counted from the lowest; None or a negative value also shows all. A number above N raises an IndexError that names the valid range. `info` lists the storeys from 1. Changed in `grasshopper/core.py`, `grasshopper/lynxtrace_reader.py`, `tests/test_grasshopper.py`, `docs/grasshopper.md` and `docs/usability-test.md`. No extraction definition and no result file changes.
+
+## Addendum 3 (v0.2.1), recorded in N8 (28 Nov 2026)
+
+**Q74 closed by addendum 3, C2.** Groups whose areas are within 0.01 m² of the largest are equal, and the one whose centroid has the smaller x, then the smaller y, is the floor plate. When another group has at least 90 % of the plate's area, `PLATE_NOT_UNIQUE` names both and the outline and the values derived from it are low confidence. P07 "Level 2" (two groups of 59.37 m²) and "Level 1" (64.91 and 64.78 m²) now carry the warning; their values did not change.
+
+**Q80. What counts as touching.** (open; addendum 3, C1)
+Choice: both elements are grown by half a millimetre (the snap grid, mitre joins) and intersected; that intersection is the contact zone of a direct connection (for an overlap, the overlap plus a thin rim; for a touch, a strip about 1 mm wide along the line where they meet). Its area divided by 1 mm is the contact length, which must be at least 0.02 m (`TOUCH_MIN_LENGTH`, the length below which outline edges are collapsed). Two corners meeting at a point are not a direct connection; the joint closing may still bridge them.
+
+**Q81. Slab elements.** (open; addendum 3, C1)
+Choice: an element is one connected polygon of a floor slab's plan projection. A slab whose plan has two separate polygons gives two elements with the same GlobalId. A single element that runs from inside to outside (a balcony cast with the floor) is never divided.
+
+**Q82. Bridges between elements.** (open; addendum 3, C1)
+Choice: the joint closing (0.05 m) and the wall-gap closing (0.60 m, kept where walls cover at least 80 %) run on the union as in B2. A closing piece connects two elements that are not yet connected (directly; for the wall-gap stage also not by a joint) and are at most the stage's gap apart (plus 1 mm). The contact zone of that connection is the part of the piece within the two elements' distance plus 1 mm of both. Why: one closing piece can run along several slabs (in `S6_split_slabs_terrace` the joints between the strips and the joint under the terrace form one piece), and only the part between two slabs decides whether their connection is cut. This refines B2's "a piece that touches two or more parts": a slot between two slabs that both touch a third slab is now a bridge, because the third slab can be cut away (`S6_split_slabs_balcony`).
+
+**Q83. Building each group's polygon.** (open; addendum 3, C1)
+Choice: pass 1 decides the groups; pass 2 builds each group's polygon with the B2 joining run on that group's elements alone (joints, then wall gaps covered by walls), skipping a piece that the cut rule would cut (the piece as contact zone, and at least two of the elements it touches lying mostly outside the external walls). `slab.joined` counts the joints and wall gaps of the plate's group, as in B2. Why: building the polygon from the pass-1 zones would add slivers of joints shared with slabs that were cut away.
+
+**Q84. Which external walls the cut uses.** (open; addendum 3, C1)
+Choice: every wall and curtain wall with IsExternal TRUE whose height overlaps the storey's band, whatever storey contains it (the walls B2 already used), for both conditions: the zone within 0.5 m of their footprints, and each slab more than half outside their footprints grown by 0.10 m. A cut's evidence is the external walls within 0.5 m of its contact zone.
+
+**Q85. Relation of a polygon that is not the floor plate.** (open; addendum 3, C1)
+Choice: its links to the floor plate's group decide first, then any link. A cut connection gives "beyond an external wall" (with the walls), a wall-gap piece rejected for lack of wall cover gives "gap not covered by a wall", otherwise "gap wider than 0.60 m". In `S6_split_slabs_nowall` the second zone is cut from the porch but separated from the plate by an uncovered gap, so it keeps "gap not covered by a wall".
+
+**Q86. The form of `cut_at_external_walls`.** (open; addendum 3, C1)
+Choice: `slab.joined.cut_at_external_walls` is `{"count": n, "walls": [GlobalIds]}`; it counts each cut pair of elements once, in the whole storey, including a cut between two slabs of the plate's group that stay connected by another path (P08 storey 3 has one). The evaluator checks `count` (parameter `slab.joined.cut_at_external_walls`). The ground truth of the four new variants has this row; the earlier fixtures' ground truth is unchanged, and unit tests check their counts.
+
+**Q87. Area and centroid of a group, and what "low" reaches.** (open; addendum 3, C2)
+Choice: a group's area is the area of its polygons (net of holes, as the earlier order used); its centroid is the centroid of its polygons, compared to 1 mm. The earlier order rounded areas to 0.01 m², which is not the same as "equal to 0.01 m²" (10.004 and 10.006 m² fell into different buckets); this is now exact and tested. The `ambiguous` trigger reaches the outline, areas, length, width, holes, `joined`, `outlines_other` and, through the outline, the storey's façade segments. The thickness, which comes from all floor slabs of the storey, keeps its confidence.
+
+**Q88. Slabs that lie one over the other are never cut.** (open; a deviation from the letter of C1, recorded as C1 asks)
+Read literally, C1 cuts an overlap whose area lies near an external wall even when one slab lies on top of the other (a finish layer, a thickening, two slabs modelled twice). No wall can stand between two such slabs, and the protocol (C3) leaves out only a slab that meets the rest along an external wall. On P08 the literal rule cut 41 connections, 23 of them between slabs whose overlap covers most of the smaller slab; on "04 dak" it split two slabs of 5.75 and 5.22 m² at the same place into two other polygons. Choice: a connection between two slabs whose overlap covers at least half of the smaller one is never cut. The five outcomes of C1 are kept: a balcony overlapping the plate by a strip under the wall is still cut (tested). With the choice, P08 has 18 cuts; the only value it changes against the literal rule is the number of other polygons on "04 dak" (2 to 1). A human should confirm the threshold of one half.
+
+**Q89. A short contact decides.** (open; addendum 3, C1)
+P08 "03 derde verdieping": a band of nine slabs (37.65 m²) around the inner floor touches it over about 0.03 m only, near external walls. The cut separates it, and the floor plate falls from 271.20 to 233.54 m² (gross). Before C1 the touch merged both in the union, which is what addendum 3 observed. The result does not hang on the 0.02 m threshold: with it raised to 0.05 m, so that this contact is no direct connection, the plate is still 233.54 m² (checked on 28 November 2026). Choice: as defined; the band is listed under `outlines_other`, "beyond an external wall".
