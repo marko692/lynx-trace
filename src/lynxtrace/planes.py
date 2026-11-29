@@ -102,6 +102,8 @@ def _plane_doc(ctx, pl: _Plane, storey_docs) -> dict:
         reasons["height"] = "a member segment has no floor-to-floor height or no slab level"
     if level_from_elevation:
         warnings.append("for at least one storey the slab top could not be sampled; its elevation is used")
+    if base is None:
+        warnings.append("no slab top or storey elevation available; plane origin Z is set to 0.0 (rule R3 flag)")
     areas = [s["length"] * s["height"] for _, _, s in pl.members if s.get("height") is not None]
     area = sum(areas) if len(areas) == len(pl.members) else None
     if area is None:

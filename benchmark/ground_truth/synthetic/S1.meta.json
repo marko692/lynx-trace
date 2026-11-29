@@ -4,7 +4,7 @@
   "base": "S1",
   "variant": "base",
   "ifc_file": "benchmark/synthetic/S1.ifc",
-  "sha256": "1d0409397e3363b5605b225c7b84fe1ccff1ca3d7e4ffa2ed1a5bcab78e424a2",
+  "sha256": "a1754ab240b577e25217226bfa2d42f3b413950fd193352f8a41d2e1681dbf27",
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",

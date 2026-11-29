@@ -70,3 +70,15 @@ ROUND_AREA = 2
 ROUND_ANGLE = 2
 ROUND_LATLON = 7
 ROUND_UNITLESS = 7
+
+# Evaluation tolerances: Class S (synthetic, spec 9.1) vs Class A/P (human ground truth, acceptance criterion 1).
+EVAL_SYNTH_LENGTH = 0.001  # 1 mm
+EVAL_SYNTH_ANGLE = 0.01  # 0.01 deg
+EVAL_SYNTH_AREA = 0.01  # 0.01 m2
+EVAL_HUMAN_LENGTH = 0.010  # 10 mm
+EVAL_HUMAN_ANGLE = 0.5  # 0.5 deg
+EVAL_HUMAN_AREA = 0.10  # 0.10 m2
+EVAL_EPS = 1e-6
+EVAL_MATCH_DIST = 0.5  # facade segments, planes, and columns matched within 0.5 m (spec 10)
+EVAL_LATLON_DEG = 1e-7
+EVAL_RATIO = 1e-6

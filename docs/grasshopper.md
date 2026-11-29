@@ -14,27 +14,27 @@ Open `S2.3dm` in Rhino. The layers are Outlines, Facades, Panels 1.5 m, Columns,
 
 ## What you need
 
-**If you received the files as a zip, extract (unzip) the whole folder first, and open `lynxtrace.gh` from the extracted folder. Opened from inside the zip, the component cannot find `core.py`.**
+**If you received the files as a zip, extract (unzip) the whole folder first. Do not open files directly from inside a zip preview, or the component will not find `core.py`.**
 
-- Rhino 8 (the Script component with Python 3 exists from Rhino 8 onwards).
+- Rhino 8 (the Script component with Python 3 exists from Rhino 8 onwards). When starting Rhino, pick a **Meters** template (e.g. *Large Objects - Meters*) because LYNX TRACE coordinates are in metres.
 - The `lynx-trace` folder, including `grasshopper/core.py` and `grasshopper/lynxtrace_reader.py`.
-- A result file, for example `results/synthetic/S2.json`.
+- A result file, for example `S2.json` (or `results/synthetic/S2.json`).
 
 ## Wiring, step by step
 
-1. Start Rhino 8. Type `Grasshopper` in the command line and press Enter. The Grasshopper window opens.
+1. Start Rhino 8 with a **Meters** template. Click in Rhino's top `Command:` box, type `Grasshopper`, and press Enter. The Grasshopper window opens.
 2. **Save first.** In Grasshopper choose File > Save Document As and save the empty definition as `lynxtrace.gh` **inside the `lynx-trace/grasshopper` folder**, next to `core.py`. The component finds `core.py` in the folder of the saved definition. (Alternative: set the Windows environment variable `LYNXTRACE_GH` to that folder and restart Rhino.)
-3. Add the Script component: double-click on the empty canvas, type `Script`, and pick the **Script** component from the search results. Double-click the component to open the editor. If it asks for a language, choose **Python 3**.
-4. In the editor, delete what is there, open `grasshopper/lynxtrace_reader.py` in a text editor, copy all of it, paste it into the script editor, and close the editor (the changes are kept).
+3. Add the Script component: double-click on the empty canvas, type `Python 3 Script` (or `Script`), and pick the **Python 3 Script** component. Double-click the component to open the editor.
+4. In the editor, delete what is there. In File Explorer, **right-click** `grasshopper/lynxtrace_reader.py` → **Open with** → **Notepad** (do not double-click a `.py` file). Copy all of it, paste it into the script editor, press **Run / F5** (or click the green play button) to save, and close the editor.
 5. Set the **inputs**. Zoom into the component until small ⊕ and ⊖ signs appear on its left edge. Use them until there are five inputs. Right-click each input, click its name and rename it, in this order: `json_text`, `path`, `module`, `storey`, `reload`. Then right-click each input again and set the type hint: `json_text` str, `path` str, `module` float, `storey` int, `reload` bool. All five use Item Access (the default).
-6. Set the **outputs** the same way on the right edge: nine outputs named `outlines`, `facades`, `panels`, `columns`, `north`, `info`, `planes`, `plane_lines`, `plane_panels`. The first six are per storey and per segment; the last three are per façade plane.
-7. Connect the inputs:
-   - `path`: add a **Panel** (double-click the canvas, type `Panel`), type the full path of the result file into it, for example `C:\Users\you\lynx-trace\results\synthetic\S2.json`, and connect it to `path`. Use the full path, not a relative one.
+6. Set the **outputs** the same way on the right edge (leaving `out` if shown, or removing it): nine outputs named `outlines`, `facades`, `panels`, `columns`, `north`, `info`, `planes`, `plane_lines`, `plane_panels`. The first six are per storey and per segment; the last three are per façade plane.
+7. Connect the inputs (drag from a component's right semicircle to the Script component's left semicircle):
+   - `path`: add a **Panel** (double-click the canvas, type `Panel`), double-click inside the Panel, type or paste the full path of the result file (for example `C:\Users\you\lynx-trace\S2.json`), click outside to finish, and connect it to `path`.
    - `json_text`: leave it unconnected (use it only when the JSON text itself comes from another component).
    - `module`: add a **Number Slider**, set it from 0.5 to 3.0 (right-click > Edit), value 1.5, and connect it.
-   - `storey`: add a Number Slider with integers from 0 to 10 and value 0, and connect it. 0 shows all storeys. 1 to N shows that storey, counted from the lowest: `storey` = 3 shows the third storey.
+   - `storey`: add a Number Slider, right-click > Edit > set Rounding to **N (Integer)**, range 0 to 10, value 0, and connect it. 0 shows all storeys. 1 to N shows that storey, counted from the lowest: `storey` = 3 shows the third storey.
    - `reload`: add a **Button** and connect it.
-8. Connect the outputs to see them: add a **Panel** to `info` to read the summary. The geometry outputs preview in the Rhino viewport automatically.
+8. Connect the outputs to see them: add a **Panel** to `info` to read the summary. The geometry outputs preview in the Rhino viewport automatically — if you do not see the building, click in the Rhino Perspective viewport, type `ZE` (Zoom Extents), and press Enter.
 
 ## How a changed file is re-read
 

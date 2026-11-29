@@ -88,7 +88,7 @@ def collect(results: Path, gt_dir: Path, bench_dir: Path) -> dict:
             if second is not None and second.exists():  # a second measurer (addendum 2, B5 Should)
                 rows2 = _measured(E.read_ground_truth(second))
                 if rows and rows2:
-                    me.second = E.compare_humans(rows, rows2)
+                    me.second = E.compare_humans(rows, rows2, tolerance_scale=E.profile_for_class(cls))
                     meta2 = _meta(gt_dir, gtp.stem + ".second", cls)
                     me.second.measured_by = (str(meta.get("measured_by", "")), str(meta2.get("measured_by", "")))
             if not me.note:

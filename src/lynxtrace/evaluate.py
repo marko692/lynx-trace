@@ -12,6 +12,7 @@ import statistics
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import tolerances as T
 from .orientation import north_angle
 from .scope import Scope
 
@@ -19,11 +20,29 @@ CLASSES = ("synthetic", "authored", "public", "public_heldout")
 CLASS_LETTER = {"synthetic": "S", "authored": "A", "public": "P (development)", "public_heldout": "P (held-out)"}
 
 # Synthetic tolerances (spec 9.1). EPS absorbs the six-decimal formatting of the ground truth.
-TOL_LENGTH = 0.001
-TOL_ANGLE = 0.01
-TOL_AREA = 0.01
-EPS = 1e-6
-MATCH_DIST = 0.5  # facade segments and columns are matched within 0.5 m (spec 10)
+TOL_LENGTH = T.EVAL_SYNTH_LENGTH
+TOL_ANGLE = T.EVAL_SYNTH_ANGLE
+TOL_AREA = T.EVAL_SYNTH_AREA
+EPS = T.EVAL_EPS
+MATCH_DIST = T.EVAL_MATCH_DIST
+
+
+@dataclass(frozen=True)
+class ToleranceProfile:
+    length: float
+    angle: float
+    area: float
+
+    def scaled(self, factor: float) -> "ToleranceProfile":
+        return ToleranceProfile(self.length * factor, self.angle * factor, self.area * factor)
+
+
+SYNTH_TOL = ToleranceProfile(T.EVAL_SYNTH_LENGTH, T.EVAL_SYNTH_ANGLE, T.EVAL_SYNTH_AREA)
+HUMAN_TOL = ToleranceProfile(T.EVAL_HUMAN_LENGTH, T.EVAL_HUMAN_ANGLE, T.EVAL_HUMAN_AREA)
+
+
+def profile_for_class(cls: str) -> ToleranceProfile:
+    return SYNTH_TOL if cls == "synthetic" else HUMAN_TOL
 
 KIND = {  # parameter -> kind of comparison
     "building.height": "length", "building.storey_count": "count",
@@ -88,6 +107,7 @@ class Check:
     dev_unit: str
     passed: bool
     cause: str = ""
+    extra_result: bool = False
 
 
 def read_ground_truth(path: Path) -> list[dict]:
@@ -176,33 +196,40 @@ def _storey(doc, storey):
     return sts[i - 1] if 0 < i <= len(sts) else None
 
 
+def _tol(ts) -> ToleranceProfile:
+    if isinstance(ts, ToleranceProfile):
+        return ts
+    return SYNTH_TOL.scaled(float(ts))
+
+
 def _compare_number(kind, expected, actual, tolerance_scale=1.0, length=None):
     """Return (deviation, unit, passed)."""
+    tol = _tol(tolerance_scale)
     if kind == "length":
         d = abs(actual - expected)
-        return d * 1000.0, "mm", d <= TOL_LENGTH * tolerance_scale + EPS
+        return d * 1000.0, "mm", d <= tol.length + EPS
     if kind == "area":
         d = abs(actual - expected)
-        return d, "m2", d <= TOL_AREA * tolerance_scale + EPS
+        return d, "m2", d <= tol.area + EPS
     if kind == "angle":
         d = abs((actual - expected + 180.0) % 360.0 - 180.0)
-        return d, "deg", d <= TOL_ANGLE * tolerance_scale + EPS
+        return d, "deg", d <= tol.angle + EPS
     if kind == "axis":
         d = abs((actual - expected + 90.0) % 180.0 - 90.0)
-        return d, "deg", d <= TOL_ANGLE * tolerance_scale + EPS
+        return d, "deg", d <= tol.angle + EPS
     if kind == "latlon":
         d = abs(actual - expected)
-        return d, "deg", d <= 1e-7 + EPS
+        return d, "deg", d <= T.EVAL_LATLON_DEG + EPS
     if kind == "count":
         d = abs(actual - expected)
         return d, "", d == 0
     if kind == "ratio":
         d = abs(actual - expected)
-        return d, "", d <= 1e-6
+        return d, "", d <= T.EVAL_RATIO
     if kind == "coverage":
-        # a coverage ratio is checked as the covered length: within 1 mm of the segment length
+        # a coverage ratio is checked as the covered length
         d = abs(actual - expected) * (length or 1.0)
-        return d * 1000.0, "mm", d <= TOL_LENGTH * tolerance_scale + EPS
+        return d * 1000.0, "mm", d <= tol.length + EPS
     raise ValueError(kind)
 
 
@@ -289,7 +316,7 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0, scope: Sc
             e = pl["extent"]
             checks.append(Check("facade.plane", "", f"({e['start'][0]:.3f}, {e['start'][1]:.3f})-({e['end'][0]:.3f}, "
                                 f"{e['end'][1]:.3f})", None, pl["height"], None, "", False,
-                                "plane in the result has no ground-truth plane within 0.5 m"))
+                                "plane in the result has no ground-truth plane within 0.5 m", extra_result=True))
     for sk, groups in sorted(oo_rows.items()):
         st = _storey(doc, sk)
         items = (_vo((st or {}).get("slab", {}).get("outlines_other")) or []) if st else []
@@ -324,7 +351,7 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0, scope: Sc
             if j not in set(m.values()):
                 checks.append(Check("facade.existing_opening", sk, f"({o['center'][0]:.3f}, {o['center'][1]:.3f})",
                                     None, o["width"], None, "", False,
-                                    "opening in the result has no ground-truth opening within 0.5 m"))
+                                    "opening in the result has no ground-truth opening within 0.5 m", extra_result=True))
     storey_keys = sorted(set(seg_rows) | set(col_rows) | {str(s.get("index")) for s in doc.get("storeys", [])},
                          key=lambda s: int(s) if s.isdigit() else 0)
     for sk in storey_keys:
@@ -345,7 +372,8 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0, scope: Sc
             if count_extra:
                 for s in extra:
                     checks.append(Check("facade.segment", sk, _seg_key(s), None, s["length"], None, "", False,
-                                        "segment in the result has no ground-truth segment within 0.5 m"))
+                                        "segment in the result has no ground-truth segment within 0.5 m",
+                                        extra_result=True))
         cols = st.get("columns", []) if st else []
         gcols = list(col_rows.get(sk, {}).items())
         if gcols or cols:
@@ -361,7 +389,8 @@ def compare(doc: dict, rows: list[dict], tolerance_scale: float = 1.0, scope: Sc
                 for c in extra:
                     checks.append(Check("column", sk, f"({c['position'][0]:.3f}, {c['position'][1]:.3f})", None,
                                         c["position"], None, "", False,
-                                        "column in the result has no ground-truth column within 0.5 m"))
+                                        "column in the result has no ground-truth column within 0.5 m",
+                                        extra_result=True))
     _derived_totals(doc, seg_rows, plane_rows, scope, checks, unmatched, tolerance_scale)
     return checks, unmatched
 
@@ -384,12 +413,12 @@ def _derived_totals(doc, seg_rows, plane_rows, scope, checks, info, ts):
         if lengths and all(v is not None for v in lengths):
             n = len(lengths)
             checks.append(_judge("facade.total_length (derived)", sk, "", "length", sum(lengths),
-                                 _vo(_get(st, "facade", "total_length")), ts * n))
+                                 _vo(_get(st, "facade", "total_length")), _tol(ts).scaled(n)))
             heights = [val(g, "facade.opening_height") for g in groups.values()]
             if all(h is not None for h in heights):
                 checks.append(_judge("facade.total_opening_area (derived)", sk, "", "area",
                                      sum(L * h for L, h in zip(lengths, heights)),
-                                     _vo(_get(st, "facade", "total_opening_area")), ts * n))
+                                     _vo(_get(st, "facade", "total_opening_area")), _tol(ts).scaled(n)))
             else:
                 info["not_evaluated"].append(f"facade.total_opening_area of storey {sk}: an opening height is missing")
     b = doc.get("building", {})
@@ -399,7 +428,7 @@ def _derived_totals(doc, seg_rows, plane_rows, scope, checks, info, ts):
         lengths = [val(g, "facade.plane.length") for g in plane_rows.values()]
         if all(v is not None for v in lengths):
             checks.append(_judge("building.open_facade.total_length (derived)", "", "", "length", sum(lengths),
-                                 _vo(_get(b, "open_facade", "total_length")), ts * len(lengths)))
+                                 _vo(_get(b, "open_facade", "total_length")), _tol(ts).scaled(len(lengths))))
     if scope is None or scope.segments != "all":
         info["not_evaluated"].append("building.open_facade.total_area: the scope does not cover every façade segment")
     elif seg_rows:
@@ -410,7 +439,7 @@ def _derived_totals(doc, seg_rows, plane_rows, scope, checks, info, ts):
                 terms.append(None if L is None or h is None else L * h)
         if all(t is not None for t in terms):
             checks.append(_judge("building.open_facade.total_area (derived)", "", "", "area", sum(terms),
-                                 _vo(_get(b, "open_facade", "total_area")), ts * len(terms)))
+                                 _vo(_get(b, "open_facade", "total_area")), _tol(ts).scaled(len(terms))))
 
 
 def _centroid(ring):
@@ -478,7 +507,7 @@ def _check_segment(r, key, seg, ts) -> Check:
         d_pos = max(math.hypot(seg["start"][0] - key[0], seg["start"][1] - key[1]),
                     math.hypot(seg["end"][0] - key[2], seg["end"][1] - key[3]))
         dev = max(d_len or 0.0, d_pos)
-        ok = dev <= TOL_LENGTH * ts + EPS
+        ok = dev <= _tol(ts).length + EPS
         cause = "" if ok else (f"end point off by {d_pos * 1000:.2f} mm" if d_pos > (d_len or 0) else
                                f"length off by {d_len * 1000:.2f} mm")
         return Check(p, sk, k, exp, seg["length"], dev * 1000.0, "mm", ok, cause)
@@ -499,7 +528,7 @@ def _check_existing_opening(r, key, o, ts) -> Check:
     if p == "facade.existing_opening":
         d = math.hypot(o["center"][0] - key[0], o["center"][1] - key[1])
         c = _judge(p, sk, k, "length", exp, act, ts)
-        if d > TOL_LENGTH * ts + EPS:
+        if d > _tol(ts).length + EPS:
             return Check(p, sk, k, exp, act, d * 1000.0, "mm", False, f"centre off by {d * 1000:.2f} mm")
         return c
     return _judge(p, sk, k, "length", exp, act, ts)
@@ -521,7 +550,7 @@ def _check_plane(r, key, pl, ts) -> Check:
         return Check(p, "", k, exp, None, d_pos * 1000.0, "mm", False, "the plane has no height (null)")
     d_h = abs(pl["height"] - exp) if exp not in (None, "null") else 0.0
     dev = max(d_pos, d_h)
-    ok = dev <= TOL_LENGTH * ts + EPS
+    ok = dev <= _tol(ts).length + EPS
     cause = "" if ok else (f"extent end point off by {d_pos * 1000:.2f} mm" if d_pos >= d_h else
                            f"height off by {d_h * 1000:.2f} mm")
     return Check(p, "", k, exp, pl["height"], dev * 1000.0, "mm", ok, cause)
@@ -535,7 +564,7 @@ def _check_column(r, key, col, ts) -> Check:
         return Check(p, sk, k, exp, None, None, "", False, "no result column within 0.5 m")
     if p == "column":
         d = math.hypot(col["position"][0] - key[0], col["position"][1] - key[1])
-        ok = d <= TOL_LENGTH * ts + EPS
+        ok = d <= _tol(ts).length + EPS
         return Check(p, sk, k, list(key), col["position"], d * 1000.0, "mm", ok,
                      "" if ok else f"position off by {d * 1000:.2f} mm")
     if p in ("column.inclined.bottom", "column.inclined.top"):
@@ -544,13 +573,13 @@ def _check_column(r, key, col, ts) -> Check:
         if pt is None:
             return Check(p, sk, k, [tx, ty], None, None, "", False, "the column is not reported as inclined")
         d = math.hypot(pt[0] - tx, pt[1] - ty)
-        ok = d <= TOL_LENGTH * ts + EPS
+        ok = d <= _tol(ts).length + EPS
         return Check(p, sk, k, [tx, ty], pt[:2], d * 1000.0, "mm", ok, "" if ok else f"off by {d * 1000:.2f} mm")
     act = {"column.base_z": col.get("base_z"), "column.top_z": col.get("top_z"),
            "column.section.0": col["section"][0] if col.get("section") else None,
            "column.section.1": col["section"][1] if col.get("section") else None,
            "column.shape": col.get("shape"),
-           "column.spans_storeys": len(col.get("spans_storeys", [])) or 1}[p]
+           "column.spans_storeys": len(col["spans_storeys"]) if "spans_storeys" in col else 1}[p]
     return _judge(p, sk, k, KIND[p], exp, act, ts)
 
 
@@ -624,8 +653,7 @@ def self_declared_completeness(doc: dict) -> tuple[float, int, int]:
 
 
 def ground_truth_completeness(checks: list[Check]) -> tuple[float | None, int, int]:
-    rows = [c for c in checks if c.expected != "null" and not c.cause.startswith("segment in the result")
-            and not c.cause.startswith("column in the result")]
+    rows = [c for c in checks if c.expected != "null" and not c.extra_result]
     if not rows:
         return None, 0, 0
     got = sum(1 for c in rows if c.actual is not None)
@@ -650,7 +678,7 @@ def evaluate_model(model_id: str, cls: str, doc: dict, rows: list[dict] | None, 
         me.note = scope.problem
         rows = None
     if rows:
-        me.checks, me.unmatched = compare(doc, rows, scope=scope)
+        me.checks, me.unmatched = compare(doc, rows, scope=scope, tolerance_scale=profile_for_class(cls))
         me.completeness, _, _ = ground_truth_completeness(me.checks)
         me.completeness_kind = "ground truth"
         for c in me.checks:
@@ -693,7 +721,7 @@ def _row_xy(r):
 HUMAN_KIND = {"segment": "length", "plane": "length"}  # their value is a length; position decides the match
 
 
-def compare_humans(first: list[dict], second: list[dict]) -> HumanComparison:
+def compare_humans(first: list[dict], second: list[dict], tolerance_scale=SYNTH_TOL) -> HumanComparison:
     """Compare the rows of two measurers. Rows match on parameter and storey; rows with coordinates also on position
     (midpoint, or point), nearest first within MATCH_DIST. Values are compared with the same kinds and tolerances as
     extractor against human; positions of columns and inclined-column points by the distance between them, in mm.
@@ -726,7 +754,7 @@ def compare_humans(first: list[dict], second: list[dict]) -> HumanComparison:
             if kind in ("position", "point"):
                 pa, pb = _row_xy(ra), _row_xy(rb)
                 d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
-                checks.append(Check(par, storey, where, pa, pb, d * 1000.0, "mm", d <= TOL_LENGTH + EPS))
+                checks.append(Check(par, storey, where, pa, pb, d * 1000.0, "mm", d <= _tol(tolerance_scale).length + EPS))
                 continue
             if kind == "text":
                 va, vb = (ra.get("value") or "").strip(), (rb.get("value") or "").strip()
@@ -743,7 +771,7 @@ def compare_humans(first: list[dict], second: list[dict]) -> HumanComparison:
                 checks.append(Check(par, storey, where, ra.get("value"), rb.get("value"), None, "", False,
                                     "a value is missing or not a number"))
                 continue
-            dev, unit, ok = _compare_number(kind, va, vb)
+            dev, unit, ok = _compare_number(kind, va, vb, tolerance_scale=tolerance_scale)
             checks.append(Check(par, storey, where, va, vb, dev, unit, ok))
     return HumanComparison(checks, only_a, only_b)
 

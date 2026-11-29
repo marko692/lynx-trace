@@ -4,7 +4,7 @@
   "base": "S6_split_slabs",
   "variant": "base",
   "ifc_file": "benchmark/synthetic/S6_split_slabs.ifc",
-  "sha256": "67ca9247632eace57248cdf4c5b87218e76f89f089c7fee1c76dc8d03a08f50f",
+  "sha256": "e38a71bdd9a8da20df1b5d20e26b7263e9ccc1fe8dc7a5df6b9c943ce7b5123d",
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",

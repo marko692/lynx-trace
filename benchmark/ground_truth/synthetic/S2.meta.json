@@ -4,7 +4,7 @@
   "base": "S2",
   "variant": "base",
   "ifc_file": "benchmark/synthetic/S2.ifc",
-  "sha256": "23ca3756a4c07e625319c0e838f586bb500bff8d461cf6644c60daa97acad18b",
+  "sha256": "9758523b1a31f3a3a712a7c5e3a4c916d8813d7b0474d4af9e61b9db6f81f643",
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",
@@ -756,7 +756,7 @@
               0.3
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,
@@ -774,7 +774,7 @@
               0.3
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,
@@ -792,7 +792,7 @@
               0.3
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,
@@ -810,7 +810,7 @@
               6.0
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,
@@ -828,7 +828,7 @@
               6.0
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,
@@ -846,7 +846,7 @@
               6.0
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,
@@ -864,7 +864,7 @@
               11.7
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,
@@ -882,7 +882,7 @@
               11.7
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,
@@ -900,7 +900,7 @@
               11.7
             ],
             "base": 6.6,
-            "top": 9.899999999999999,
+            "top": 9.9,
             "profile": [
               "rect",
               0.4,

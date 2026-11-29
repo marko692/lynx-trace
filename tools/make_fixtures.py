@@ -682,7 +682,7 @@ class Writer:
         return ifcopenshell.guid.compress(uuid.uuid5(NAMESPACE, f"{self.b.id}/{self.n}").hex)
 
     def L(self, v):
-        return float(v) * self.k
+        return round(float(v) * self.k, 6 if self.b.unit == "mm" else 9) + 0.0
 
     def e(self, cls, *args, **kw):
         return self.f.create_entity(cls, *args, **kw)
@@ -697,7 +697,7 @@ class Writer:
         return self.e("IfcCartesianPoint", Coordinates=(self.L(x), self.L(y)))
 
     def d(self, *v):
-        return self.e("IfcDirection", DirectionRatios=tuple(float(c) for c in v))
+        return self.e("IfcDirection", DirectionRatios=tuple(round(float(c), 12) + 0.0 for c in v))
 
     def ax3(self, origin=(0, 0, 0), xdir=None, zdir=None):
         if xdir is not None and zdir is None:
@@ -861,8 +861,8 @@ class Writer:
                 "Eastings": self.e("IfcLengthMeasure", mc["eastings"]),
                 "Northings": self.e("IfcLengthMeasure", mc["northings"]),
                 "OrthogonalHeight": self.e("IfcLengthMeasure", mc["orthogonal_height"]),
-                "XAxisAbscissa": self.e("IfcReal", math.cos(a)),
-                "XAxisOrdinate": self.e("IfcReal", math.sin(a)),
+                "XAxisAbscissa": self.e("IfcReal", round(math.cos(a), 12) + 0.0),
+                "XAxisOrdinate": self.e("IfcReal", round(math.sin(a), 12) + 0.0),
                 "Scale": self.e("IfcReal", mc["scale"]),
             })
             return
@@ -871,7 +871,7 @@ class Writer:
                      GeodeticDatum="D96", MapUnit=metre)
         self.e("IfcMapConversion", SourceCRS=self.ctx, TargetCRS=crs, Eastings=mc["eastings"],
                Northings=mc["northings"], OrthogonalHeight=mc["orthogonal_height"],
-               XAxisAbscissa=math.cos(a), XAxisOrdinate=math.sin(a), Scale=mc["scale"])
+               XAxisAbscissa=round(math.cos(a), 12) + 0.0, XAxisOrdinate=round(math.sin(a), 12) + 0.0, Scale=mc["scale"])
 
     def write_slab(self, s, s_lp, name):
         pl = self.lp(s_lp, (0, 0, s.z_offset))
@@ -883,8 +883,8 @@ class Writer:
                               [self.extrude(self.poly_profile(h), -s.thickness - 0.1, s.thickness + 0.2)], "OPENING")
             self.root("IfcRelVoidsElement", None, RelatingBuildingElement=el, RelatedOpeningElement=op)
         if s.qto and self.b.schema != "IFC2X3":
-            gross = area(s.outline)
-            net = gross - sum(area(h) for h in s.holes)
+            gross = round(area(s.outline), 9) + 0.0
+            net = round(gross - sum(area(h) for h in s.holes), 9) + 0.0
             self.qto(el, "Qto_SlabBaseQuantities", [
                 self.e("IfcQuantityLength", Name="Width", LengthValue=self.L(s.thickness)),
                 self.e("IfcQuantityArea", Name="GrossArea", AreaValue=gross),
@@ -1332,6 +1332,8 @@ def write_all(out_root: Path, only=None):
 
 
 def strip_private(d):
+    if isinstance(d, float):
+        return round(d, 12) + 0.0
     if isinstance(d, dict):
         return {k: strip_private(v) for k, v in d.items() if not k.startswith("_")}
     if isinstance(d, list):

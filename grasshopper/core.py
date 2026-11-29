@@ -15,12 +15,24 @@ import math
 PANEL_MIN = 0.001  # a remainder panel narrower than 1 mm is dropped
 
 
+def clean_path(raw_path: str | None) -> str:
+    """Strip Panel whitespace/newlines and surrounding quotes (e.g. Windows 'Copy as path')."""
+    if not raw_path:
+        return ""
+    text = str(raw_path).strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in ('"', "'"):
+        text = text[1:-1].strip()
+    return text
+
+
 def load(json_text: str | None = None, path: str | None = None) -> dict:
     """Parse a result document from text or from a file. Text wins when both are given."""
-    if json_text:
-        doc = json.loads(json_text)
-    elif path:
-        with open(path, encoding="utf-8") as fh:
+    text = json_text.strip() if isinstance(json_text, str) else ""
+    cleaned = clean_path(path)
+    if text:
+        doc = json.loads(text)
+    elif cleaned:
+        with open(cleaned, encoding="utf-8") as fh:
             doc = json.load(fh)
     else:
         raise ValueError("give json_text or path")

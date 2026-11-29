@@ -4,7 +4,7 @@
   "base": "S6_split_slabs",
   "variant": "edgestrip",
   "ifc_file": "benchmark/synthetic/S6_split_slabs_edgestrip.ifc",
-  "sha256": "6178f162bb28bc2955c51e9967f45c1fbb2623cf8eb13603080874dfccf9fbbc",
+  "sha256": "fcba75b8d3b7eb9dc11b79fe820276d51d21844523981a4b50ae321c75f7e32e",
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",

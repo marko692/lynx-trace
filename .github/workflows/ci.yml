@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest, macos-latest]
-        python: ["3.11", "3.12"]
+        python: ["3.12"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -73,12 +73,12 @@ jobs:
         with:
           path: sets
 
-      - name: Compare Windows and macOS with Ubuntu (Python 3.12 and 3.11)
+      - name: Compare Windows and macOS with Ubuntu (Python 3.12)
         shell: bash
         run: |
           set +e
           status=0
-          for py in 3.12 3.11; do
+          for py in 3.12; do
             python tools/compare_result_sets.py "sets/results-ubuntu-latest-py$py/synthetic" \
               "sets/results-windows-latest-py$py/synthetic" "sets/results-macos-latest-py$py/synthetic" \
               --out "cross-platform-py$py.md" || status=1

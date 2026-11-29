@@ -4,7 +4,7 @@
   "base": "S3",
   "variant": "base",
   "ifc_file": "benchmark/synthetic/S3.ifc",
-  "sha256": "ac15dfe4e186564346a1d28959f3a200cd3f38128d610c14d94e4706925103e4",
+  "sha256": "5aef3565d8195f52919f8b6ff9a8208b3354b6bd231f9c40acb8711d6403b1b9",
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",
@@ -863,7 +863,7 @@
               6
             ],
             "base": 6.4,
-            "top": 9.600000000000001,
+            "top": 9.6,
             "profile": [
               "rect",
               0.35,
@@ -881,7 +881,7 @@
               6
             ],
             "base": 6.4,
-            "top": 9.600000000000001,
+            "top": 9.6,
             "profile": [
               "rect",
               0.35,
@@ -899,7 +899,7 @@
               6
             ],
             "base": 6.4,
-            "top": 9.600000000000001,
+            "top": 9.6,
             "profile": [
               "rect",
               0.35,
@@ -917,7 +917,7 @@
               18
             ],
             "base": 6.4,
-            "top": 9.600000000000001,
+            "top": 9.6,
             "profile": [
               "rect",
               0.35,
@@ -935,7 +935,7 @@
               6
             ],
             "base": 6.4,
-            "top": 9.600000000000001,
+            "top": 9.6,
             "profile": [
               "circle",
               0.25
@@ -1332,7 +1332,7 @@
               ]
             ],
             "base": 0.0,
-            "height": 2.9000000000000004,
+            "height": 2.9,
             "external": true,
             "openings": []
           },
@@ -1356,7 +1356,7 @@
               ]
             ],
             "base": 0.0,
-            "height": 2.9000000000000004,
+            "height": 2.9,
             "external": true,
             "openings": []
           },
@@ -1380,7 +1380,7 @@
               ]
             ],
             "base": 0.0,
-            "height": 2.9000000000000004,
+            "height": 2.9,
             "external": true,
             "openings": []
           },
@@ -1404,7 +1404,7 @@
               ]
             ],
             "base": 0.0,
-            "height": 2.9000000000000004,
+            "height": 2.9,
             "external": true,
             "openings": []
           },
@@ -1428,7 +1428,7 @@
               ]
             ],
             "base": 0.0,
-            "height": 2.9000000000000004,
+            "height": 2.9,
             "external": true,
             "openings": []
           },
@@ -1452,7 +1452,7 @@
               ]
             ],
             "base": 0.0,
-            "height": 2.9000000000000004,
+            "height": 2.9,
             "external": true,
             "openings": []
           }

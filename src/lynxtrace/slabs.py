@@ -184,9 +184,9 @@ def storey_slab(ctx, st):
     net = gross - sum(holes)
     rect = G.min_rect(Polygon(ring))
 
-    # thickness: area-weighted most common value (Q15) and per-slab cross-check (Q14)
+    # thickness: area-weighted most common value on floor-plate slabs (Q15) and per-slab cross-check (Q14)
     per = []
-    for g in all_guids:
+    for g in guids:
         m = ctx.meshes[g]
         own_gross = sum(Polygon(p.exterior).area for p in own[g])
         own_net = sum(p.area for p in own[g])
@@ -229,26 +229,33 @@ def storey_slab(ctx, st):
                  [d["guid"] for d in flat])
 
     t_conf, a_conf = base_conf, base_conf
-    missing_qto, disagree_t, disagree_a = [], [], []
-    for d, e in zip(per, [ctx.f.by_guid(g) for g in all_guids]):
+    missing_qto_t, missing_qto_a, disagree_t, disagree_a = [], [], [], []
+    for d in per:
+        e = ctx.f.by_guid(d["guid"])
         q = _qto(e, ctx.f.schema)
         if q is None:
-            missing_qto.append(d["guid"])
+            missing_qto_t.append(d["guid"])
+            missing_qto_a.append(d["guid"])
             continue
         if q["thickness"] is not None and not d["inclined"]:
             qt = float(q["thickness"]) * ctx.scale
             if abs(qt - d["t"]) > T.QTO_LENGTH_TOL:
                 disagree_t.append((d["guid"], qt, d["t"]))
         elif q["thickness"] is None:
-            missing_qto.append(d["guid"])
+            missing_qto_t.append(d["guid"])
+        has_area_qto = False
         for key in ("gross", "net"):
             if q[key] is not None:
+                has_area_qto = True
                 qa = float(q[key]) * ctx.area_scale
                 ref = d[key]
                 if ref > 0 and abs(qa - ref) / ref > T.QTO_AREA_REL_TOL:
                     disagree_a.append((d["guid"], key, qa, ref))
-    if missing_qto:
+        if not has_area_qto:
+            missing_qto_a.append(d["guid"])
+    if missing_qto_t:
         t_conf = C.worst(t_conf, C.TRIGGERS["no_cross_check"])
+    if missing_qto_a:
         a_conf = C.worst(a_conf, C.TRIGGERS["no_cross_check"])
     for g, qt, gt in disagree_t:
         log.warn("QTO_THICKNESS_DISAGREES", f"Slab thickness from geometry {gt:.3f} m, quantity set {qt:.3f} m.", [g])
@@ -258,9 +265,12 @@ def storey_slab(ctx, st):
         t_conf = C.worst(t_conf, C.TRIGGERS["cross_check_disagrees"])
     if disagree_a:
         a_conf = C.worst(a_conf, C.TRIGGERS["cross_check_disagrees"])
-    xcheck = ("; cross-checked against the slab quantity set" if not missing_qto else
-              "; no quantity-set cross-check available for " + ("all slabs" if len(missing_qto) == len(per)
-                                                               else f"{len(missing_qto)} of {len(per)} slabs"))
+    xcheck_a = ("; cross-checked against the slab quantity set" if not missing_qto_a else
+                "; no quantity-set cross-check available for " + ("all slabs" if len(missing_qto_a) == len(per)
+                                                                  else f"{len(missing_qto_a)} of {len(per)} slabs"))
+    xcheck_t = ("; cross-checked against the slab quantity set" if not missing_qto_t else
+                "; no quantity-set cross-check available for " + ("all slabs" if len(missing_qto_t) == len(per)
+                                                                  else f"{len(missing_qto_t)} of {len(per)} slabs"))
     n = len(guids)
     joined_txt = ""
     if joints or wall_gaps:
@@ -273,18 +283,18 @@ def storey_slab(ctx, st):
     a_conf = C.worst(a_conf, pconf)
     block = {
         "outline": outline_vo,
-        "area": value(net, "m2", f"area inside the exterior ring minus the holes; {union_txt}{xcheck}", guids, a_conf),
-        "gross_area": value(gross, "m2", f"area inside the exterior ring; {union_txt}{xcheck}", guids, a_conf),
+        "area": value(net, "m2", f"area inside the exterior ring minus the holes; {union_txt}{xcheck_a}", guids, a_conf),
+        "gross_area": value(gross, "m2", f"area inside the exterior ring; {union_txt}{xcheck_a}", guids, a_conf),
         "length": (value(rect.long, "m", "long side of the minimum rotated rectangle of the outline", guids, pconf)
                    if rect else null("the outline has no area", guids)),
         "width": (value(rect.short, "m", "short side of the minimum rotated rectangle of the outline", guids, pconf)
                   if rect else null("the outline has no area", guids)),
         "thickness": (value(thickness, "m", "vertical extent of each slab mesh; area-weighted most common value "
-                            f"(groups within {T.THICKNESS_GROUP} m){xcheck}" + (
+                            f"(groups within {T.THICKNESS_GROUP} m){xcheck_t}" + (
                                 f"; {len(inclined)} floor slab(s) with an inclined top surface left out, they cannot "
-                                "change the result" if inclined else ""), all_guids,
+                                "change the result" if inclined else ""), guids,
                             C.worst(t_conf, C.TRIGGERS["class_inferred"]) if inclined else t_conf)
-                      if thickness is not None else null(t_reason, all_guids)),
+                      if thickness is not None else null(t_reason, guids)),
         "holes": value({"count": len(holes), "area": float(sum(holes, 0.0))}, "m2", "interior rings of the largest union "
                        f"polygon, without rings below {T.HOLE_MIN_AREA} m2 or narrower than {T.HOLE_MIN_WIDTH} m: count "
                        "and total area", guids, pconf),

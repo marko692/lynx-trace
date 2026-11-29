@@ -71,7 +71,7 @@ def test_sort_keys_ignore_floating_point_noise():
 
 def test_ci_workflow_runs_three_systems_and_never_fetches_models():
     text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    for needle in ("windows-latest", "ubuntu-latest", "macos-latest", '"3.11"', '"3.12"', "pytest",
+    for needle in ("windows-latest", "ubuntu-latest", "macos-latest", '"3.12"', "pytest",
                    "make_fixtures.py --out", "diff -r", "benchmark run", "compare_result_sets.py"):
         assert needle in text, needle
     assert "fetch_public_models" not in text and "public_heldout" not in text and "--final" not in text

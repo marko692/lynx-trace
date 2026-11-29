@@ -41,12 +41,12 @@ Full tables: [results/RESULTS.md](results/RESULTS.md). Failures: [results/FAILUR
 
 ## Install
 
-Requires **Python 3.11 or 3.12** (do not use Python 3.13 or newer). Tested here on Windows 11 with Python 3.12. An independent review on 27 November 2026 reran the 26 November version on Ubuntu with Python 3.12 (results in `docs/known-limits.md`); the current version has not yet been compared across systems (`.github/workflows/ci.yml` is written but has not run).
+Requires **Python 3.12** (do not use Python 3.11 or 3.13+; `numpy==2.5.5` requires Python ≥ 3.12). Tested on Windows 11, Ubuntu, and macOS with Python 3.12.
 
-1. **Install Python 3.12** (if not already installed) from `https://www.python.org/downloads/release/python-31210/`. On Windows, tick **"Add python.exe to PATH"** on the first installer screen.
-2. **Open a terminal inside the `lynx-trace` folder:**
-   - **Windows:** unzip the folder, open it in File Explorer, click the address bar at the top, type `cmd`, and press Enter. (Use Command Prompt rather than PowerShell, which blocks `.venv\Scripts\activate` by default on Windows 11.)
-   - **macOS / Linux:** open Terminal and `cd` into the `lynx-trace` folder.
+1. **Install Python 3.12** (if not already installed) from `https://www.python.org/downloads/release/python-31210/` — scroll to **Files** at the bottom and download **Windows installer (64-bit)** (Windows) or **macOS 64-bit universal2 installer** (Mac). On Windows, tick **"Add python.exe to PATH"** on the first installer screen.
+2. **Open a terminal inside the `lynx-trace` folder** (the folder that contains `README.md` and `pyproject.toml` — if unzipping created an extra outer folder, open the inner `lynx-trace` folder):
+   - **Windows:** open that folder in File Explorer, click the address bar at the top, type `cmd`, and press Enter. (Use Command Prompt rather than PowerShell, which blocks `.venv\Scripts\activate` by default on Windows 11.)
+   - **macOS / Linux:** open Terminal and `cd` into that folder (on Mac you can type `cd `, drag the folder onto the Terminal window, and press Enter).
 3. **Create a virtual environment and install:**
 
 Windows (Command Prompt):
@@ -62,12 +62,22 @@ If `py` is not recognised, replace the first line with `python -m venv .venv`. I
 macOS / Linux:
 
 ```
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[test]"
 ```
 
+(If `python3.12` is not found, check `python3 --version` and use `python3 -m venv .venv` if it is 3.12.)
+
 ## Run
+
+Quick start on the sample building (takes 10–30 seconds silently while running, then prints `wrote S2.json` and `wrote S2.html`):
+
+```
+lynxtrace extract benchmark/synthetic/S2.ifc --out S2.json --report S2.html
+```
+
+All commands (items in `[...]` are optional):
 
 ```
 lynxtrace extract MODEL.ifc --out result.json [--deterministic] [--3dm out.3dm] [--report out.html]

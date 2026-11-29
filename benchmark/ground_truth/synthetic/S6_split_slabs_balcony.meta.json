@@ -4,7 +4,7 @@
   "base": "S6_split_slabs",
   "variant": "balcony",
   "ifc_file": "benchmark/synthetic/S6_split_slabs_balcony.ifc",
-  "sha256": "b128239e15a749bcaaf8484e4dc11e134f133ace8d5a7116379a21f123a9a79d",
+  "sha256": "a8aa91dd35f96ddb7dbd7d68c6b36ce4538eafc543ddd07825b938b4ac11281a",
   "measured_by": "tools/make_fixtures.py: analytical ground truth from the generator's own parameters (rule R7)",
   "date": "2026-11-26",
   "tool": "LYNX TRACE fixture generator 0.1",

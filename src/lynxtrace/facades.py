@@ -140,8 +140,14 @@ def storey_segments(ctx, st, res):
             warnings.append("supported by wall(s) without an IsExternal property, accepted by the geometric "
                             "support test (QUESTIONS.md Q17)")
         reasons = {}
+        if elev is None:
+            warnings.append("storey elevation is missing; plane origin Z is set to 0.0 (rule R3 flag)")
         if off is None:
-            reasons["offset_slab_to_wall"] = "no supporting wall or curtain wall within 0.5 m of this segment"
+            reasons["offset_slab_to_wall"] = (
+                "storey has no elevation or floor-to-floor height, so no wall band could be searched"
+                if (band_lo is None or band_hi is None)
+                else f"no supporting wall or curtain wall within {T.WALL_SEARCH_DIST} m of this segment"
+            )
         if f2f is None:
             reasons["height"] = "the storey's floor_to_floor could not be computed: " + st.f2f_vo.get("reason", "")
         ev = list(res.guids) + [g for w in used for g in w.evidence] + [ctx.project.GlobalId]
@@ -311,7 +317,10 @@ def existing_openings(ctx, st, p, q, L, used_walls, slab_top, f2f) -> list:
         sc = (smin + smax) / 2
         if not (0.0 <= sc <= L):
             continue
-        if base is not None and f2f is not None and not (base - 0.01 <= m.zmin < base + f2f - 0.01):
+        band_base = st.elevation if st.elevation is not None else base
+        if host is None and (band_base is None or f2f is None):
+            continue
+        if band_base is not None and f2f is not None and not (band_base - T.SPAN_TOL <= m.zmin < band_base + f2f - T.SPAN_TOL):
             continue
         dc = (float(dn.min()) + float(dn.max())) / 2
         if host is None and abs(dc) > T.OPENING_ATTACH_DIST:
@@ -343,7 +352,7 @@ def opening_counts(ctx, st, segs) -> dict:
     for key, els in (("windows", ctx.elements["window"]), ("doors", ctx.elements["door"])):
         for el in els:
             m = ctx.meshes.get(el.GlobalId)
-            if m is None or m.empty or not (st.elevation - 0.01 <= m.zmin < st.elevation + f2f - 0.01):
+            if m is None or m.empty or not (st.elevation - T.SPAN_TOL <= m.zmin < st.elevation + f2f - T.SPAN_TOL):
                 continue
             counts[f"{key}_in_band"] += 1
             if el.GlobalId in attached:

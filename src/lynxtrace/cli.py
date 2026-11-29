@@ -20,6 +20,7 @@ import os
 import sys
 from pathlib import Path
 
+from . import __version__
 from .io import EXIT_OK, EXIT_UNREADABLE, EXIT_USAGE, LynxError
 
 EXIT_DIFFERENT = 4  # compare --tolerance found differences
@@ -35,7 +36,8 @@ class _Parser(argparse.ArgumentParser):
 
 
 def build_parser():
-    p = _Parser(prog="lynxtrace", description="LYNX TRACE v0.1: building parameters from IFC geometry.")
+    p = _Parser(prog="lynxtrace", description=f"LYNX TRACE v{__version__}: building parameters from IFC geometry.")
+    p.add_argument("--version", action="version", version=f"lynxtrace {__version__}")
     sub = p.add_subparsers(dest="command", required=True, parser_class=_Parser)
 
     e = sub.add_parser("extract", help="extract parameters from one IFC file")
@@ -102,6 +104,10 @@ def cmd_extract(a) -> int:
         write_report(doc, a.report)
     n_warn = len(doc["log"]["warnings"])
     print(f"wrote {a.out} ({len(doc['storeys'])} storeys, {n_warn} warnings)")
+    if a.rhino:
+        print(f"wrote {a.rhino}")
+    if a.report:
+        print(f"wrote {a.report}")
     return EXIT_OK
 
 
@@ -124,6 +130,7 @@ def cmd_compare(a) -> int:
         items = compare_tolerant(da, db)
         md = tol_md(items, a.a.name, a.b.name)
         if a.out:
+            a.out.parent.mkdir(parents=True, exist_ok=True)
             a.out.write_text(md, encoding="utf-8", newline="\n")
         print(md)
         return EXIT_OK if not items else EXIT_DIFFERENT
@@ -131,6 +138,7 @@ def cmd_compare(a) -> int:
     rows = compare_documents(da, db)
     md = to_markdown(rows, a.a.name, a.b.name)
     if a.out:
+        a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(md, encoding="utf-8", newline="\n")
     print(md)
     return EXIT_OK
@@ -147,6 +155,8 @@ def cmd_benchmark(a) -> int:
     if a.action == "pack":
         from .benchmark import pack
         return pack(a.root, a.out)
+    if a.runs < 1:
+        raise LynxError(EXIT_USAGE, "--runs must be at least 1")
     from .benchmark import run
     return run(a.root, runs=a.runs, final=a.final)
 
